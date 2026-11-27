@@ -1,0 +1,657 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="dark light">
+<title>Future Admiral — Northline Apex Terminal</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+<symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12 19 5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 14h2M20 14h2"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+<symbol id="i-command" viewBox="0 0 24 24"><path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></symbol>
+</defs></svg>
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <img class="brand-logo-img" src="assets/logo.png" alt="Future Admiral Investment">
+      <div>
+        <div class="brand-name">FUTURE ADMIRAL</div>
+        <div class="brand-sub">Northline Apex · <span id="ver-tag">v5.2</span></div>
+      </div>
+    </div>
+    <div class="nav-scroll">
+      <div class="nav-group">Market Desk</div>
+      <button class="nav-item active" data-tab="cmd"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-bolt"/></svg></span>Command Center</span><span class="nav-badge" id="nb-setups">0</span></button>
+      <button class="nav-item" data-tab="watchlist"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-list"/></svg></span>Watchlist Desk</span><span class="nav-badge">20</span></button>
+      <button class="nav-item" data-tab="radar"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-radar"/></svg></span>DeepPocket Radar</span><span class="nav-badge" id="nb-regime">—</span></button>
+      <button class="nav-item" data-tab="liquidity"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-layers"/></svg></span>Liquidity &amp; OI</span><span class="nav-badge">12</span></button>
+      <button class="nav-item" data-tab="warroom"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-bot"/></svg></span>AI War Room</span><span class="nav-badge">6</span></button>
+
+      <div class="nav-group">Quant Engine</div>
+      <button class="nav-item" data-tab="selector"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-trophy"/></svg></span>Auto-Selector</span><span class="nav-badge">13</span></button>
+      <button class="nav-item" data-tab="backtest"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-flask"/></svg></span>Backtest Lab</span></button>
+      <button class="nav-item" data-tab="portfolio"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-chart"/></svg></span>Portfolio &amp; Journal</span><span class="nav-badge" id="nb-open">0</span></button>
+      <button class="nav-item" data-tab="risk"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-calc"/></svg></span>Risk Desk</span></button>
+
+      <div class="nav-group">System &amp; Cloud</div>
+      <button class="nav-item" data-tab="settings"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-key"/></svg></span>Settings &amp; Keys</span></button>
+      <button class="nav-item" data-tab="system"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-shield"/></svg></span>System &amp; Security</span><span class="nav-badge" id="nb-sys">—</span></button>
+    </div>
+    <div class="sidebar-foot">
+      <div class="status-row"><span><span class="dot green"></span>Feed</span><b class="mono cy" id="prov-name">CDN</b></div>
+      <div class="status-row"><span><span class="dot cyan"></span>Session</span><b id="sess-name">—</b></div>
+      <div class="status-row"><span><span class="dot amber"></span>Mode</span><b class="mono" id="mode-name">SIGNAL_ONLY</b></div>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="menu-btn" data-act="toggleSidebar()" title="Toggle Sidebar">☰</button>
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="quick-search" placeholder="Search coin (BTC, SOL, ETH)..." autocomplete="off">
+        </div>
+        <button class="btn btn-sm kbd-btn" data-act="openPalette" title="Command palette"><svg class="ico"><use href="#i-command"/></svg> <span class="kbd">Ctrl K</span></button>
+        <div class="clock-pill">PKT <b id="clk-pkt">--:--:--</b> &nbsp;|&nbsp; UTC <b id="clk-utc">--:--:--</b></div>
+        <span class="pill cyan" id="cloud-pill" style="display:none">☁️ CLOUD 24/7 LIVE</span>
+      </div>
+      <div class="top-actions">
+        <select class="sel-sm" id="auto-refresh" data-change="setAutoRefresh" title="Auto-refresh the current view"><option value="0">Auto-refresh: off</option><option value="30">30 s</option><option value="60">60 s</option><option value="300">5 min</option></select>
+        <button class="btn btn-amber" data-act="openGuide()">📖 Guide (Urdu)</button>
+        <button class="btn" id="theme-btn" data-act="toggleTheme()">☀️ Light Mode</button>
+        <button class="btn btn-purple" id="btn-briefing" data-act="sendBriefing()">📣 Discord Briefing</button>
+        <button class="btn" id="btn-scan" data-act="triggerScan(false)">▶ Run Scan</button>
+        <button class="btn btn-primary" id="btn-rerank" data-act="triggerScan(true)">⟳ Force Re-Rank</button>
+      </div>
+    </header>
+
+    <div class="ribbon" id="mode-ribbon" hidden></div>
+    <div class="ticker-strip" id="ticker-strip">
+      <span class="mono" style="color:var(--dim);font-size:13px">Loading live Binance 24h tape...</span>
+    </div>
+
+    <main class="content">
+      <!-- ==================== TAB 1: COMMAND CENTER ==================== -->
+      <section class="tab-pane active" id="tab-cmd">
+        <!-- INSTANT MARKET PULSE VERDICT (BULLISH vs BEARISH) + COIN LIQUIDITY MAGNET -->
+        <div class="pulse-grid">
+          <div class="pulse-card">
+            <div class="pulse-top">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">⚡ Overall Market Bias (News + ETF + Macro + BTC + Funding)</div>
+                <div class="pulse-verdict" id="pulse-verdict"><span class="pill cyan" style="font-size:15px;padding:6px 14px">ANALYZING...</span></div>
+              </div>
+              <div style="text-align:right">
+                <div class="mono" style="font-size:15px;font-weight:800"><span class="up" id="pulse-bull-pct">50% BULL</span> &nbsp;vs&nbsp; <span class="dn" id="pulse-bear-pct">50% BEAR</span></div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:2px" id="pulse-advice">Computing 7 institutional market factors...</div>
+              </div>
+            </div>
+            <div class="tug-bar"><div class="tug-bull" id="tug-bull" style="width:50%"></div><div class="tug-bear" id="tug-bear" style="width:50%"></div></div>
+            <div class="pulse-chips" id="pulse-chips"></div>
+          </div>
+
+          <div class="pulse-card">
+            <div class="pulse-top">
+              <div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">🧲 <span id="lm-sym">BTCUSDT</span> Liquidity &amp; Derivatives</div>
+                <div style="font-size:13px;color:var(--accent);font-weight:700;margin-top:2px" id="lm-magnet">Scanning upper &amp; lower pools...</div>
+              </div>
+              <button class="btn btn-sm" data-act="switchTab('liquidity')">Full 12-Coin Map →</button>
+            </div>
+            <div class="liq-mini-grid">
+              <div class="liq-box"><span>🔴 Upper Liquidity (Short Liqs)</span><b class="dn" id="lm-upper">—</b></div>
+              <div class="liq-box"><span>🟢 Lower Liquidity (Long Liqs)</span><b class="up" id="lm-lower">—</b></div>
+              <div class="liq-box"><span>💸 Funding Rate (8H)</span><b id="lm-fund">—</b></div>
+              <div class="liq-box"><span>📊 Open Interest</span><b class="cy" id="lm-oi">—</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CRYSTAL-CLEAR ACTIONABLE TRADE IDEAS (READY TO TAKE NOW) -->
+        <div class="card" style="margin-bottom:18px;border-color:var(--border-hi)">
+          <div class="card-hd">
+            <div>
+              <div class="card-title">🎯 Ready-to-Take Trade Signals (Actionable Now)</div>
+              <div class="card-sub">Seedha dekh kar trade lo — exact Entry, Stop Loss, TP1 &amp; TP2 (click <b>Load in Calculator</b> for exact $ size)</div>
+            </div>
+            <span class="pill cyan" id="act-count">Scanning...</span>
+          </div>
+          <div class="card-bd" id="actionable-strip">
+            <div style="color:var(--muted);font-size:13.5px">Checking live signals &amp; Tier A/B setups...</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-lbl">Qualified Setups</div><div class="kpi-val cy" id="k-sel">—</div><div class="kpi-sub" id="k-sel-sub">Waiting for leaderboard</div></div>
+          <div class="kpi"><div class="kpi-lbl">7-Factor Market Regime</div><div class="kpi-val" id="k-reg">—</div><div class="kpi-sub" id="k-reg-sub">Loading macro &amp; BTC...</div></div>
+          <div class="kpi"><div class="kpi-lbl">BTC Spot ETF Flow (1D)</div><div class="kpi-val" id="k-etf">—</div><div class="kpi-sub" id="k-etf-sub">CryptoETF / Farside</div></div>
+          <div class="kpi"><div class="kpi-lbl">Active Open Signals</div><div class="kpi-val" id="k-open">—</div><div class="kpi-sub">Max 6 concurrent trades</div></div>
+          <div class="kpi"><div class="kpi-lbl">Forward Win Rate</div><div class="kpi-val up" id="k-wr">—</div><div class="kpi-sub" id="k-wr-sub">0 closed trades</div></div>
+          <div class="kpi"><div class="kpi-lbl">Forward Total R</div><div class="kpi-val" id="k-totr">—</div><div class="kpi-sub">Net of fees &amp; slippage</div></div>
+        </div>
+
+        <div class="grid-12">
+          <!-- DUAL INTERACTIVE CHART (TRADINGVIEW PRO + ZOOMABLE APEX QUANT) -->
+          <div class="card col-8">
+            <div class="card-hd">
+              <div>
+                <div class="card-title">
+                  <span id="ch-title" class="mono cy">BTCUSDT</span>
+                  <span class="pill cyan" id="ch-tf-badge">1H</span>
+                  <span id="ch-chg" class="mono" style="font-size:14px"></span>
+                </div>
+                <div class="card-sub" id="ch-meta">Interactive TradingView Chart + Zoomable Apex Quant Overlay</div>
+              </div>
+              <div class="chart-toolbar">
+                <div class="seg-tabs" style="padding:2px">
+                  <button class="seg-btn active" id="cm-tv" data-act="setChartMode('tv')" style="padding:5px 10px">📺 TradingView</button>
+                  <button class="seg-btn" id="cm-quant" data-act="setChartMode('quant')" style="padding:5px 10px">📈 Apex Quant</button>
+                </div>
+                <select id="ch-sym" class="sel sel-sm"></select>
+                <select id="ch-tf" class="sel sel-sm">
+                  <option value="15m">15m</option>
+                  <option value="1h" selected>1h</option>
+                  <option value="4h">4h</option>
+                  <option value="1d">1d</option>
+                </select>
+                <button class="btn btn-sm btn-purple" data-act="openAiForCurrent()">🤖 AI Debate</button>
+              </div>
+            </div>
+            <div class="card-bd" style="padding:14px">
+              <!-- Quant Controls Bar (visible in Apex Quant mode) -->
+              <div id="quant-controls" style="display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+                <div style="display:flex;gap:6px;flex-wrap:wrap">
+                  <button class="tog on" id="tog-ema" data-act="toggleInd('ema')">EMA 20/50/200</button>
+                  <button class="tog" id="tog-bb" data-act="toggleInd('bb')">BB(20)</button>
+                  <button class="tog on" id="tog-osc" data-act="cycleOsc()">RSI(14)</button>
+                </div>
+                <div style="display:flex;gap:6px;align-items:center">
+                  <span style="font-size:12px;color:var(--muted)">Scroll to Zoom · Drag to Pan</span>
+                  <button class="btn btn-sm" data-act="zoomChart(0.75)">➕ Zoom In</button>
+                  <button class="btn btn-sm" data-act="zoomChart(1.33)">➖ Zoom Out</button>
+                  <button class="btn btn-sm" data-act="resetZoom()">↺ Reset</button>
+                </div>
+              </div>
+
+              <!-- TradingView Container -->
+              <div class="chart-box" id="tv-wrap">
+                <div id="tv-container" style="width:100%;height:100%"></div>
+              </div>
+
+              <!-- Apex Quant Zoomable Canvas Container -->
+              <div class="chart-box" id="quant-wrap" style="display:none">
+                <div class="chart-hud" id="ch-hud">Hover chart for OHLCV, EMA &amp; Indicator values</div>
+                <canvas id="main-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT DESK: LIVE ORDERBOOK L2 & RISK CALCULATOR -->
+          <div class="card col-4">
+            <div class="card-hd" style="padding:12px 14px">
+              <div class="seg-tabs" style="width:100%">
+                <button class="seg-btn active" id="desk-ob-btn" data-act="switchDesk('ob')">📚 Live Orderbook L2</button>
+                <button class="seg-btn" id="desk-calc-btn" data-act="switchDesk('calc')">🎯 Trade Calculator</button>
+              </div>
+            </div>
+            <div class="card-bd" id="desk-ob">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <span class="pill cyan" id="ob-bias">Connecting live book...</span>
+                <span class="mono" style="font-size:12.5px;color:var(--muted)" id="ob-spread">Spread: —</span>
+              </div>
+              <div class="imb-track"><div class="imb-bid" id="ob-imb-b" style="width:50%"></div><div class="imb-ask" id="ob-imb-a" style="width:50%"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:10px">
+                <span class="up mono" id="ob-bid-tot">Bids: —</span>
+                <span class="dn mono" id="ob-ask-tot">Asks: —</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;font-size:11px;color:var(--dim);padding:0 9px 5px;text-transform:uppercase;font-weight:700">
+                <span>Price</span><span style="text-align:right">Qty</span><span style="text-align:right">Notional</span>
+              </div>
+              <div id="ob-asks"></div>
+              <div class="ob-mid"><span id="ob-mid-px" class="cy" style="font-weight:800">—</span><span style="font-size:11.5px;color:var(--muted)" id="ob-prov">—</span></div>
+              <div id="ob-bids"></div>
+              <div style="margin-top:12px;padding:11px 12px;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:12.5px;color:var(--muted)" id="ob-walls">
+                Streaming live Binance liquidity walls...
+              </div>
+            </div>
+
+            <div class="card-bd" id="desk-calc" style="display:none">
+              <div class="side-switch">
+                <button class="side-btn long active" id="tt-long" data-act="setTicketSide('LONG')">▲ LONG</button>
+                <button class="side-btn short" id="tt-short" data-act="setTicketSide('SHORT')">▼ SHORT</button>
+              </div>
+              <div class="form-grid">
+                <div class="fld"><label>Account Equity ($)</label><input class="inp mono" id="tt-eq" type="number" value="1000" step="50" data-input="recalcTicket()"></div>
+                <div class="fld"><label>Risk Per Trade (%)</label><input class="inp mono" id="tt-risk" type="number" value="1.0" step="0.25" data-input="recalcTicket()"></div>
+                <div class="fld"><label>Entry Price</label><input class="inp mono" id="tt-entry" type="number" step="any" data-input="recalcTicket()"></div>
+                <div class="fld"><label>Stop Loss</label><input class="inp mono" id="tt-sl" type="number" step="any" data-input="recalcTicket()"></div>
+                <div class="fld"><label>Take Profit 1</label><input class="inp mono" id="tt-tp1" type="number" step="any" data-input="recalcTicket()"></div>
+                <div class="fld"><label>Take Profit 2</label><input class="inp mono" id="tt-tp2" type="number" step="any" data-input="recalcTicket()"></div>
+                <div class="fld"><label>Leverage (x)</label><input class="inp mono" id="tt-lev" type="number" value="5" min="1" max="50" data-input="recalcTicket()"></div>
+                <div class="fld"><label>Auto ATR Levels</label><button class="btn btn-sm" style="height:40px;justify-content:center" data-act="autoFillAtr()">⚡ Auto Fill</button></div>
+              </div>
+              <div class="calc-summary">
+                <div class="cs-item"><span>Position Size</span><b class="cy" id="cs-pos">—</b></div>
+                <div class="cs-item"><span>Margin Needed</span><b id="cs-mgn">—</b></div>
+                <div class="cs-item"><span>Max Loss (SL)</span><b class="dn" id="cs-rsk">—</b></div>
+                <div class="cs-item"><span>TP2 Profit / R:R</span><b class="up" id="cs-rew">—</b></div>
+                <div class="cs-item"><span>Coins / Qty</span><b id="cs-qty">—</b></div>
+                <div class="cs-item"><span>Est. Liq Price</span><b class="warn" id="cs-liq">—</b></div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:14px">
+                <button class="btn btn-emerald" style="flex:1;justify-content:center" data-act="trackTicket">📌 Track Trade</button>
+                <button class="btn btn-purple" style="flex:1;justify-content:center" data-act="postTicketDiscord">📣 Discord + Track</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BOTTOM ROW -->
+        <div class="grid-12">
+          <div class="card col-7">
+            <div class="card-hd">
+              <div><div class="card-title">🏆 Top Qualified Setups (Passed All Statistical Gates)</div><div class="card-sub">Click any coin to open its chart &amp; trade levels</div></div>
+              <span class="mono" style="font-size:12.5px;color:var(--muted)" id="board-ts">—</span>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Symbol</th><th>TF</th><th>Strategy</th><th>Origin</th><th>Win Rate</th><th>Wilson LB</th><th>PF</th><th>Exp (R)</th><th>Holdout</th></tr></thead>
+                <tbody id="cmd-setups-body"><tr><td colspan="9" style="color:var(--muted)">Loading setups...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card col-5">
+            <div class="card-hd">
+              <div><div class="card-title">⚡ Active Open Signals</div><div class="card-sub">Live forward-tracked trades</div></div>
+              <span class="pill cyan" id="cmd-open-pill">0 active</span>
+            </div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Coin</th><th>Side</th><th>Strategy</th><th>Entry</th><th>SL / TP</th><th>Close</th></tr></thead>
+                <tbody id="cmd-open-body"><tr><td colspan="5" style="color:var(--muted)">No open signals right now. Click <b>Run Scan</b> above.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2: WATCHLIST DESK ==================== -->
+      <section class="tab-pane" id="tab-watchlist">
+        <div class="card">
+          <div class="card-hd">
+            <div><div class="card-title">📋 Future Admiral 20-Pair Institutional Watchlist Desk</div><div class="card-sub">1D / 4H / 1H Trend Alignment, 4H ADX, 1H RSI &amp; High-Alert Radar</div></div>
+            <div style="display:flex;gap:8px">
+              <select id="wl-filter" class="sel sel-sm" data-change="renderWatchlist()">
+                <option value="ALL">All 20 Pairs</option><option value="ALERT">High-Alert Only</option><option value="BULL">Bullish Only</option><option value="BEAR">Bearish Only</option>
+              </select>
+              <button class="btn btn-sm btn-primary" data-act="loadWatchlist(true)">⟳ Refresh 20 Pairs</button>
+            </div>
+          </div>
+          <div class="card-bd">
+            <div id="wl-breadth" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px">Loading 20-pair breadth...</div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Pair</th><th>Price</th><th>1D</th><th>4H</th><th>1H</th><th>4H ADX</th><th>1H RSI</th><th>EMA20 Dist</th><th>Desk Note</th><th>Action</th></tr></thead>
+                <tbody id="wl-body"><tr><td colspan="10" style="color:var(--muted)">Scanning 20 pairs...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3: DEEPPOCKET RADAR ==================== -->
+      <section class="tab-pane" id="tab-radar">
+        <div class="grid-12">
+          <div class="card col-6">
+            <div class="card-hd">
+              <div><div class="card-title">🛰️ 7-Factor Market Regime (-100 to +100)</div><div class="card-sub">BTC Momentum, News RSS, FRED Macro, US10Y, Fear &amp; Greed, Global MCap, Funding</div></div>
+              <div style="display:flex;gap:8px">
+                <select id="dp-tf" class="sel sel-sm" data-change="loadDeepPocket(true)"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option></select>
+                <button class="btn btn-sm btn-primary" data-act="loadDeepPocket(true)">⟳ Scan Now</button>
+              </div>
+            </div>
+            <div class="card-bd">
+              <div style="display:flex;align-items:center;gap:20px;margin-bottom:16px">
+                <div style="text-align:center;min-width:130px;padding:16px;border-radius:12px;background:var(--bg);border:1px solid var(--border)">
+                  <div class="mono" style="font-size:34px;font-weight:800" id="dp-score">—</div>
+                  <div style="font-size:12.5px;font-weight:700;margin-top:3px" id="dp-label">LOADING</div>
+                </div>
+                <div style="flex:1;font-size:13.5px;color:var(--muted)" id="dp-macro-tape">Loading global macro tape...</div>
+              </div>
+              <div id="dp-factors"></div>
+            </div>
+          </div>
+
+          <div class="card col-6">
+            <div class="card-hd">
+              <div><div class="card-title">🏦 Institutional Spot ETF Flows &amp; Catalyst News</div><div class="card-sub">CryptoETF.today API + Farside Public Fallback · Crypto News Radar</div></div>
+            </div>
+            <div class="card-bd">
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px" id="dp-etf-cards"></div>
+              <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:8px">Live Headlines</div>
+              <div id="dp-news" style="max-height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:9px"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd"><div class="card-title">🐋 Smart Money &amp; Whale Quality Screener (0–100 · Tier A / B / C)</div></div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Symbol</th><th>Price</th><th>Bias</th><th>Tier</th><th>Score</th><th>Vol Ratio</th><th>RSI</th><th>Active Triggers</th><th>SL / TP1 / TP2</th><th>Action</th></tr></thead>
+              <tbody id="dp-screener-body"><tr><td colspan="10" style="color:var(--muted)">Loading Smart Money screener...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3B: LIQUIDITY & DERIVATIVES ==================== -->
+      <section class="tab-pane" id="tab-liquidity">
+        <div class="kpi-grid" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+          <div class="kpi"><div class="kpi-lbl">Avg Funding Rate (8H)</div><div class="kpi-val" id="d-avg-fr">—</div><div class="kpi-sub">Positive = Longs pay Shorts</div></div>
+          <div class="kpi"><div class="kpi-lbl">Total Tracked Open Interest</div><div class="kpi-val cy" id="d-tot-oi">—</div><div class="kpi-sub">Top 12 USDT Perpetuals</div></div>
+          <div class="kpi"><div class="kpi-lbl">Closer Upper Pool</div><div class="kpi-val dn" id="d-up-cnt">—</div><div class="kpi-sub">Estimated short-liq pool nearer</div></div>
+          <div class="kpi"><div class="kpi-lbl">Closer Lower Pool</div><div class="kpi-val up" id="d-dn-cnt">—</div><div class="kpi-sub">Estimated long-liq pool nearer</div></div>
+        </div>
+        <div class="card">
+          <div class="card-hd">
+            <div><div class="card-title">🧲 Derivatives &amp; Liquidity Estimates (Funding · Open Interest · Upper / Lower Pools)</div><div class="card-sub">ESTIMATES from swing highs/lows + 25x/50x liquidation-distance maths. Not exchange liquidation-heatmap data.</div></div>
+            <button class="btn btn-sm btn-primary" data-act="loadDerivatives(true)">⟳ Refresh Liquidity Map</button>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Coin</th><th>Price</th><th>Funding (8H / Ann)</th><th>Positioning</th><th>Open Interest</th><th>🔴 Upper Liquidity (Near / Major)</th><th>🟢 Lower Liquidity (Near / Major)</th><th>Nearer Pool</th></tr></thead>
+              <tbody id="deriv-body"><tr><td colspan="8" style="color:var(--muted)">Loading Funding Rates, Open Interest &amp; Liquidity Pools...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4: AI WAR ROOM ==================== -->
+      <section class="tab-pane" id="tab-warroom">
+        <div class="card">
+          <div class="card-hd">
+            <div><div class="card-title">🤖 TradingAgents 6-Agent AI War Room</div><div class="card-sub">Technical/SMC · Macro Regime · Bull Case · Bear Case · Trader Plan · Risk Manager Verdict</div></div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="ai-sym" class="sel sel-sm"></select>
+              <select id="ai-tf" class="sel sel-sm"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option></select>
+              <button class="btn btn-primary" id="btn-run-ai" data-act="runWarRoom()">⚡ Launch 6-Agent Debate</button>
+            </div>
+          </div>
+          <div class="card-bd" id="ai-output">
+            <div style="padding:40px;text-align:center;color:var(--muted)">Select any coin above and click <b>Launch 6-Agent Debate</b> to get an instant institutional APPROVE / CAUTION / VETO verdict + Entry/SL/TP levels.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 5: AUTO-SELECTOR ==================== -->
+      <section class="tab-pane" id="tab-selector">
+        <div class="grid-12">
+          <div class="card col-6">
+            <div class="card-hd"><div class="card-title up">✅ Active Live Strategies</div></div>
+            <div class="tbl-wrap"><table><thead><tr><th>Strategy</th><th>Passed</th><th>Win Rate</th><th>PF</th><th>Avg Exp (R)</th></tr></thead><tbody id="sel-active"></tbody></table></div>
+          </div>
+          <div class="card col-6">
+            <div class="card-hd"><div class="card-title dn">⛔ Kicked-Out / Underperforming</div></div>
+            <div class="tbl-wrap"><table><thead><tr><th>Strategy</th><th>Passed</th><th>Win Rate</th><th>PF</th><th>Avg Exp (R)</th></tr></thead><tbody id="sel-kicked"></tbody></table></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">📚 Complete 13-Strategy Registry (Zero Look-Ahead Verified)</div></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Strategy ID</th><th>Origin Engine</th><th>Warmup</th><th>Logic</th></tr></thead><tbody id="sel-registry"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 6: BACKTEST LAB ==================== -->
+      <section class="tab-pane" id="tab-backtest">
+        <div class="card">
+          <div class="card-hd">
+            <div><div class="card-title">🧪 Backtest Lab (All 13 Strategies · 1,000 Candles)</div><div class="card-sub">Next-bar open entry, taker fees + slippage, 30% out-of-sample holdout check</div></div>
+            <div style="display:flex;gap:8px">
+              <select id="bt-sym" class="sel sel-sm"></select>
+              <select id="bt-tf" class="sel sel-sm"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option><option value="1d">1d</option></select>
+              <button class="btn btn-primary" id="btn-run-bt" data-act="runBacktest()">▶ Run 13-Strategy Backtest</button>
+            </div>
+          </div>
+          <div class="card-bd">
+            <div style="height:220px;background:var(--chart-bg);border:1px solid var(--border);border-radius:11px;padding:10px;margin-bottom:16px"><canvas id="bt-curve"></canvas></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Strategy</th><th>Origin</th><th>Status</th><th>Trades</th><th>Win Rate</th><th>Wilson LB</th><th>PF</th><th>Total R</th><th>Max DD</th><th>Holdout PF</th></tr></thead>
+                <tbody id="bt-body"><tr><td colspan="10" style="color:var(--muted)">Choose a coin &amp; click Run 13-Strategy Backtest.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 7: PORTFOLIO & JOURNAL ==================== -->
+      <section class="tab-pane" id="tab-portfolio">
+        <div class="kpi-grid" id="pf-kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+        <div class="grid-12">
+          <div class="card col-8">
+            <div class="card-hd">
+              <div><div class="card-title">📈 Forward Portfolio Equity Curve (Cumulative R)</div><div class="card-sub" id="an-summary">Live forward-tracked performance</div></div>
+              <div style="display:flex;gap:8px">
+                <button class="btn btn-sm btn-emerald" data-act="exportCsv">⬇ Export CSV (Excel)</button>
+                <button class="btn btn-sm" data-act="loadAnalytics()">⟳ Refresh</button>
+              </div>
+            </div>
+            <div class="card-bd"><div style="height:230px;background:var(--chart-bg);border:1px solid var(--border);border-radius:11px;padding:10px"><canvas id="port-curve"></canvas></div></div>
+          </div>
+          <div class="card col-4">
+            <div class="card-hd"><div class="card-title">🪙 Coin-by-Coin P&amp;L</div></div>
+            <div class="tbl-wrap"><table><thead><tr><th>Coin</th><th>Trades</th><th>Win %</th><th>Total R</th></tr></thead><tbody id="an-coins"><tr><td colspan="4" style="color:var(--muted)">No closed trades yet.</td></tr></tbody></table></div>
+          </div>
+        </div>
+        <div class="grid-12">
+          <div class="card col-6"><div class="card-hd"><div class="card-title">🧠 By Strategy</div></div><div class="tbl-wrap"><table><thead><tr><th>Strategy</th><th>Trades</th><th>Win %</th><th>Avg R</th><th>Total R</th></tr></thead><tbody id="an-strats"><tr><td colspan="5" class="empty">No closed trades yet.</td></tr></tbody></table></div></div>
+          <div class="card col-6"><div class="card-hd"><div class="card-title">🎯 Exit Mix &amp; Side</div></div><div class="card-bd" id="an-mix"><div class="empty">No closed trades yet.</div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-hd"><div class="card-title">📜 Closed Signal History</div></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Symbol</th><th>TF</th><th>Side</th><th>Strategy</th><th>Entry</th><th>SL / TP</th><th>Outcome</th><th>Result R</th></tr></thead><tbody id="hist-body"><tr><td colspan="8" style="color:var(--muted)">No closed signals yet.</td></tr></tbody></table></div>
+        </div>
+      </section>
+
+
+      <!-- ==================== RISK DESK ==================== -->
+      <section class="tab-pane" id="tab-risk">
+        <div class="grid-12">
+          <div class="card col-5">
+            <div class="card-hd"><div><div class="card-title">🧮 Position Size Calculator</div><div class="card-sub">Risk is measured <b>including</b> fees &amp; slippage, capped by leverage. Computed by the server engine.</div></div></div>
+            <div class="card-bd">
+              <div class="form-grid">
+                <label>Account equity ($)<input id="rk-equity" type="number" value="1000" min="1" step="any" data-input="calcRisk"></label>
+                <label>Risk per trade (%)<input id="rk-risk" type="number" value="1" min="0.01" max="10" step="0.05" data-input="calcRisk"></label>
+                <label>Leverage (x)<input id="rk-lev" type="number" value="5" min="1" max="125" step="1" data-input="calcRisk"></label>
+                <label>Entry<input id="rk-entry" type="number" step="any" data-input="calcRisk"></label>
+                <label>Stop loss<input id="rk-stop" type="number" step="any" data-input="calcRisk"></label>
+                <label>Take profit (optional)<input id="rk-tp" type="number" step="any" data-input="calcRisk"></label>
+              </div>
+              <div class="row-gap">
+                <select id="rk-load" class="sel-sm" data-change="loadRiskFromSignal"><option value="">Load from an open signal…</option></select>
+                <label class="chk"><input type="checkbox" id="rk-caps" data-change="calcRisk"> apply my execution caps</label>
+              </div>
+              <div id="rk-out" class="rk-out"><div class="empty">Enter entry and stop to see the size.</div></div>
+            </div>
+          </div>
+          <div class="card col-7">
+            <div class="card-hd">
+              <div><div class="card-title">🕸️ Correlation Matrix (log returns)</div><div class="card-sub">Highly correlated positions behave like one bet. Check this before stacking trades.</div></div>
+              <div class="row-gap"><select id="cr-tf" class="sel-sm" data-change="loadCorrelation(true)"><option value="1h">1H</option><option value="4h">4H</option><option value="1d">1D</option></select>
+              <button class="btn btn-sm" data-act="loadCorrelation(true)">⟳ Refresh</button></div>
+            </div>
+            <div class="card-bd"><div id="cr-warn"></div><div id="cr-grid" class="corr-wrap"><div class="empty">Loading…</div></div><div id="cr-pairs" class="cr-pairs"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SYSTEM & SECURITY ==================== -->
+      <section class="tab-pane" id="tab-system">
+        <div class="kpi-grid" id="sy-kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+        <div class="grid-12">
+          <div class="card col-6"><div class="card-hd"><div class="card-title">📡 Data Providers</div><button class="btn btn-sm" data-act="loadSystem">⟳ Refresh</button></div><div class="tbl-wrap"><table><thead><tr><th>Provider</th><th>Status</th><th>Detail</th></tr></thead><tbody id="sy-providers"></tbody></table></div></div>
+          <div class="card col-6"><div class="card-hd"><div class="card-title">🔌 Integrations &amp; Safety</div><button class="btn btn-sm btn-primary" data-act="runSelfTest" id="btn-selftest">▶ Run Self-Test</button></div><div class="card-bd" id="sy-integr"></div></div>
+        </div>
+        <div class="card"><div class="card-hd"><div><div class="card-title">🧾 Audit Log</div><div class="card-sub">Every scan, settings change and Discord post. Secret values are never written here.</div></div></div><div class="tbl-wrap"><table><thead><tr><th>Time (UTC)</th><th>Action</th><th>Result</th><th>Client</th><th>Detail</th></tr></thead><tbody id="sy-audit"></tbody></table></div></div>
+      </section>
+
+      <!-- ==================== TAB 8: SETTINGS & KEYS ==================== -->
+      <section class="tab-pane" id="tab-settings">
+        <div class="card">
+          <div class="card-hd">
+            <div><div class="card-title">🔑 Key Manager (Live .env Editor — No Restart Needed)</div><div class="card-sub">Paste your keys once &amp; click Save &amp; Apply Live. Leave blank to keep existing saved value.</div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" data-act="checkConnections(false)">🩺 Test Connections</button>
+              <button class="btn btn-purple" data-act="checkConnections(true)">📣 Test Discord Ping</button>
+              <button class="btn btn-primary" data-act="saveSettings()">💾 Save &amp; Apply Live</button>
+            </div>
+          </div>
+          <div class="card-bd">
+            <div class="key-grid">
+              <div class="key-box">
+                <div class="key-hd"><b>Discord Webhook URL</b><span class="pill" id="st-DISCORD_WEBHOOK_URL">—</span></div>
+                <div class="key-desc">Receives live trade signals, daily briefings &amp; custom Trade Calculator setups.</div>
+                <input class="inp" style="width:100%" id="in-DISCORD_WEBHOOK_URL" type="password" placeholder="https://discord.com/api/webhooks/...">
+              </div>
+              <div class="key-box">
+                <div class="key-hd"><b>CryptoETF.today API Key</b><span class="pill" id="st-CRYPTOETF_API_KEY">—</span></div>
+                <div class="key-desc">Optional: BTC/ETH/SOL ETF flows (public Farside fallback works without a key).</div>
+                <input class="inp" style="width:100%" id="in-CRYPTOETF_API_KEY" type="password" placeholder="Paste CryptoETF API key...">
+              </div>
+              <div class="key-box">
+                <div class="key-hd"><b>OpenRouter API Key (Free AI)</b><span class="pill" id="st-OPENROUTER_API_KEY">—</span></div>
+                <div class="key-desc">Powers the 6-Agent AI War Room with free Llama/DeepSeek/Gemini models.</div>
+                <input class="inp" style="width:100%" id="in-OPENROUTER_API_KEY" type="password" placeholder="sk-or-v1-...">
+              </div>
+              <div class="key-box">
+                <div class="key-hd"><b>Google Gemini API Key</b><span class="pill" id="st-GOOGLE_API_KEY">—</span></div>
+                <div class="key-desc">Alternative AI engine for the 6-Agent War Room (Google AI Studio).</div>
+                <input class="inp" style="width:100%" id="in-GOOGLE_API_KEY" type="password" placeholder="AIza...">
+              </div>
+              <div class="key-box">
+                <div class="key-hd"><b>OpenAI API Key</b><span class="pill" id="st-OPENAI_API_KEY">—</span></div>
+                <div class="key-desc">Optional GPT-4o-mini engine for the 6-Agent War Room.</div>
+                <input class="inp" style="width:100%" id="in-OPENAI_API_KEY" type="password" placeholder="sk-...">
+              </div>
+              <div class="key-box">
+                <div class="key-hd"><b>Binance Futures DEMO Keys (Testnet Only)</b><span class="pill" id="st-BINANCE_API_KEY">—</span></div>
+                <div class="key-desc">From testnet.binancefuture.com (virtual USDT only; real-money trading is permanently locked off).</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                  <input class="inp" id="in-BINANCE_API_KEY" type="password" placeholder="Demo API Key">
+                  <input class="inp" id="in-BINANCE_API_SECRET" type="password" placeholder="Demo API Secret">
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13.5px;cursor:pointer">
+                  <input type="checkbox" id="in-EXECUTE"> Enable Auto-Execution on Binance Futures DEMO Account
+                </label>
+              </div>
+            </div>
+            <div style="margin-top:18px;padding:16px;border-radius:12px;background:var(--panel2);border:1px solid var(--border-hi)">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+                <div>
+                  <b style="font-size:15px">☁️ Cloud Remote Re-Scan (Zero-PC Mode on Cloudflare .pages.dev)</b>
+                  <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Laptop band ho tab bhi phone ya browser se <b>Run Scan / Force Re-Rank</b> chalane ke liye apni GitHub repo aur fine-grained Token (Actions: Read &amp; Write) yahan save karein. Sirf aapke apne browser mein save hota hai.</div>
+                </div>
+                <span class="pill cyan" id="st-gh-remote">OPTIONAL</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px;align-items:center">
+                <input class="inp" id="in-gh-repo" placeholder="username/northline-apex">
+                <input class="inp" id="in-gh-token" type="password" placeholder="github_pat_... (Actions: Read & Write)">
+                <button class="btn btn-primary" data-act="saveCloudRemote">💾 Save Cloud Trigger</button>
+              </div>
+            </div>
+            <div id="conn-results" style="margin-top:18px"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ROMAN URDU A-TO-Z GUIDE MODAL -->
+<div class="modal-bg" id="guide-modal" data-act="closeGuide" data-self="1">
+  <div class="modal">
+    <div class="card-hd">
+      <div class="card-title">📖 Northline Apex — A-to-Z Guide (Roman Urdu)</div>
+      <button class="btn btn-sm" data-act="closeGuide()">✕ Close</button>
+    </div>
+    <div class="card-bd">
+      <div class="guide-step">
+        <h4>Step 1: Market Ka Mood Samjho (Regime &amp; ETF)</h4>
+        <p>Command Center par sab se upar <b>7-Factor Market Regime</b> (-100 se +100) aur <b>BTC Spot ETF Flow</b> dekho. Agar Regime <b>+15 ya zyada (Green)</b> hai toh LONG setups best rehte hain. Agar <b>-15 ya kam (Red)</b> hai toh SHORT ya chhota risk rakho.</p>
+      </div>
+      <div class="guide-step">
+        <h4>Step 2: High-Probability Coin Chuno (3 Tareeqe)</h4>
+        <p>1) <b>Top Qualified Setups</b> table (neeche) — yeh woh coins hain jo 1,000 candles backtest + 30% holdout test pass kar chuke hain.<br>
+           2) <b>Watchlist Desk (20 Pairs)</b> — jahan <b>HIGH ALERT</b> likha ho, wahan 1H entry ban rahi hoti hai.<br>
+           3) <b>DeepPocket Radar</b> — jahan <b>TIER A</b> ya <b>TIER B</b> aur score 60+ ho.</p>
+      </div>
+      <div class="guide-step">
+        <h4>Step 3: 6-Agent AI War Room Se Confirm Karo</h4>
+        <p>Kisi bhi coin par click karo aur upar <b>🤖 AI Debate</b> dabao. 6 institutional agents (Technical, Macro, Bull, Bear, Trader, Risk Manager) us coin ko check kar ke <b>APPROVE / CAUTION / VETO</b> verdict aur exact <b>Entry, SL, TP1, TP2</b> denge. Agar <b>APPROVE</b> aaye toh <b>🎯 Load into Trade Ticket</b> daba do!</p>
+      </div>
+      <div class="guide-step">
+        <h4>Step 4: Position Size Calculate Karo &amp; Trade Lagao</h4>
+        <p>Chart ke right side par <b>🎯 Trade Calculator</b> kholo. Apna <b>Account Equity ($)</b> aur <b>Risk % (1% recommend hai)</b> dalo. System khud bata dega kitne dollar ki position leni hai, kitna margin lagega, aur Liq Price kya hogi. Phir Binance par exact wahi Entry / SL / TP laga lo (ya <b>Run Scan</b> dabao taake auto-signals Discord par aayein).</p>
+      </div>
+      <div class="guide-step">
+        <h4>Step 5: GitHub + Cloudflare Par 24/7 Free Kaise Chalana Hai?</h4>
+        <p><b>GitHub Actions (24/7 Free Auto-Scan):</b> Is folder ko GitHub repo par upload karo, Settings → Secrets mein <code>DISCORD_WEBHOOK_URL</code> dalo — har 30 min PC band hone par bhi khud scan chal kar Discord par signals bhejega!<br>
+        <b>Cloudflare (Mobile/Web Access):</b> Cloudflare Pages ko apni GitHub repo se connect karo (Output directory: <code>site</code>) — free <code>.pages.dev</code> dashboard live rahega! Ya PC par <b><code>start_cloudflare_tunnel.bat</code></b> double-click karo aur poora live terminal phone par kholo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="conn-banner" id="conn-banner" hidden></div>
+
+<div class="lock-bg" id="lock-overlay" hidden>
+  <div class="lock-card">
+    <div class="brand-logo" style="margin:0 auto 14px">NA</div>
+    <h2>Northline Apex</h2>
+    <p>This terminal is protected. Enter your access key to continue.</p>
+    <input id="lock-token" type="password" placeholder="Access key" autocomplete="current-password">
+    <button class="btn btn-primary" data-act="unlock" style="width:100%;justify-content:center">Unlock terminal</button>
+    <div class="lock-err" id="lock-err"></div>
+    <small>Key = <code>APEX_ACCESS_TOKEN</code> in your <code>.env</code>. Run <code>python -m unified token --save</code> to create one.</small>
+  </div>
+</div>
+
+<div class="palette-bg" id="palette" hidden data-act="closePalette" data-self="1">
+  <div class="palette" role="dialog" aria-label="Command palette">
+    <input id="palette-input" placeholder="Jump to a view, a coin (e.g. SOL) or run an action…" autocomplete="off">
+    <div id="palette-list" class="palette-list"></div>
+    <div class="palette-foot"><span><span class="kbd">↑↓</span> navigate</span><span><span class="kbd">Enter</span> run</span><span><span class="kbd">Esc</span> close</span></div>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/views.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
