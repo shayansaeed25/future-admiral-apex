@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.corrupt
+node_modules/
+state/.lock
+state/*.tmp
+state/demo/
+state/audit.log*

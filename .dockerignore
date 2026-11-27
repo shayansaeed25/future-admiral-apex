@@ -1,0 +1,10 @@
+.env
+.git
+state
+site
+tests
+tools
+docs
+__pycache__
+*.pyc
+node_modules

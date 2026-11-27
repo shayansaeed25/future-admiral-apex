@@ -1,0 +1,65 @@
+# Northline Apex v4.0. Secrets are NOT stored here: use .env, the in-app Settings tab, or GitHub Secrets.
+# Env overrides: DISCORD_WEBHOOK_URL, CRYPTOETF_API_KEY, OPENROUTER_API_KEY, GOOGLE_API_KEY,
+#                OPENAI_API_KEY, BINANCE_API_KEY, BINANCE_API_SECRET, EXECUTE (true/false)
+
+[universe]
+top_n = 20                       # most liquid USDT pairs by 24h volume
+fallback = ["BTCUSDT","ETHUSDT","SOLUSDT","BNBUSDT","XRPUSDT","DOGEUSDT","ADAUSDT","AVAXUSDT","LINKUSDT","SUIUSDT",
+            "LTCUSDT","DOTUSDT","NEARUSDT","TRXUSDT","BCHUSDT","APTUSDT","ARBUSDT","OPUSDT","ATOMUSDT","INJUSDT"]
+exclude = ["USDCUSDT","FDUSDUSDT","TUSDUSDT","BUSDUSDT"]
+timeframes = ["1h", "4h"]
+history_bars = 1000              # candles used for ranking (1000 x 1h ~ 42 days, 1000 x 4h ~ 166 days)
+# binance_spot (CloudFront CDN) -> bybit_perps -> binance_futures (separate candle & orderbook cooldowns)
+data_providers = ["binance_spot", "bybit_perps", "binance_futures"]
+strategies = []                  # empty = all 13 unified strategies
+
+[backtest]
+atr_mult = 1.5
+rr = 2.0
+fee_bps = 4.0
+slippage_bps = 2.0
+max_hold_bars = 48
+
+[gates]
+min_trades = 12
+min_win_rate = 0.45
+min_wilson = 0.33
+min_profit_factor = 1.2
+min_expectancy_r = 0.05
+max_drawdown_r = 8.0
+holdout_fraction = 0.30
+min_holdout_trades = 3
+min_holdout_pf = 1.0
+min_ins_pf = 1.0
+min_pooled_trades = 60
+min_pooled_pf = 1.15
+min_pooled_expectancy = 0.05
+min_pooled_tstat = 2.5            # pooled mean-R t-statistic: multiple-testing guard (noise tops out near 1.9)
+top_k = 8
+max_per_symbol = 2
+
+[live]
+rank_ttl_hours = 12
+signal_max_age_minutes = 90
+stale_atr = 0.5
+max_signals_per_run = 3
+max_open_signals = 6
+max_same_side = 4
+symbol_cooldown_hours = 6
+signal_expiry_bars = 48
+live_gate_min_trades = 8
+live_gate_min_win_rate = 0.30
+heartbeat = "always"
+
+[execution]                      # Binance demo only. Live trading is not implemented on purpose.
+enabled = false                  # or EXECUTE=true
+environment = "demo"             # demo -> https://demo-fapi.binance.com
+risk_per_trade = 0.005
+max_leverage = 5
+max_notional_usdt = 25000
+max_open_positions = 4
+margin_type = "ISOLATED"
+daily_loss_pct = 0.03
+
+[cloud]                              # static Cloudflare Pages / GitHub Actions dashboard
+publish_journal = true               # false = hide per-trade rows (open/closed signals, CSV) from the PUBLIC site

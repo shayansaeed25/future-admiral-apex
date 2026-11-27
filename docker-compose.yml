@@ -1,0 +1,27 @@
+# docker compose up -d            -> 24/7 scanner (signals + Discord)
+# docker compose --profile web up -> also the secured web terminal on 127.0.0.1:43123
+# The web terminal REFUSES to start without APEX_ACCESS_TOKEN in .env (python -m unified token --save).
+services:
+  engine:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./state:/data
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  terminal:
+    profiles: ["web"]
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    command: ["python", "-m", "unified", "serve", "--host", "0.0.0.0", "--port", "43123"]
+    ports:
+      - "127.0.0.1:43123:43123"      # publish through a reverse proxy / tunnel with TLS, never raw to the internet
+    volumes:
+      - ./state:/data
+    read_only: true
+    tmpfs: ["/tmp"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]

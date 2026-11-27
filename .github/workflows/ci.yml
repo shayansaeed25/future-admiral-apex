@@ -1,0 +1,43 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -t . -v
+      - run: PYTHONPATH=src python -m unified selftest
+      - run: PYTHONPATH=src python tools/calibrate_fdr.py 12 18
+  ui:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      - run: cd tools && npm install --no-save jsdom@24
+      - name: UI smoke (demo + token + cloud)
+        run: |
+          export PYTHONPATH=src STATE_DIR=$RUNNER_TEMP/state
+          python -m unified serve --demo-data --port 43991 & sleep 8
+          (cd tools && node ui_smoke.mjs live http://127.0.0.1:43991)
+          pkill -f "unified serve" || true
+          APEX_ACCESS_TOKEN=Tok3nTok3nTok3nTok3nTok3nTok3n12 python -m unified serve --demo-data --port 43992 & sleep 8
+          (cd tools && node ui_smoke.mjs token http://127.0.0.1:43992 Tok3nTok3nTok3nTok3nTok3nTok3n12)
+          pkill -f "unified serve" || true
+          python -m unified cloud-build --demo-data --out $RUNNER_TEMP/site
+          (cd $RUNNER_TEMP/site && python -m http.server 43993 --bind 127.0.0.1 &) ; sleep 2
+          (cd tools && node ui_smoke.mjs cloud http://127.0.0.1:43993)
