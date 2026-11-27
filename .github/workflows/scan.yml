@@ -41,7 +41,7 @@ jobs:
           PYTHONPATH: src
         run: |
           python -m unified scan ${{ inputs.force_rank && '--force-rank' || '' }}
-          python -m unified cloud-build --out site
+          python -m unified cloud-build --out docs
       - name: Commit State & Trigger Cloudflare Pages Auto-Deploy
         if: success()   # never publish partial/failed runs
         run: |
