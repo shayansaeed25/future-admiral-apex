@@ -146,15 +146,55 @@ def _fetch_fear_greed() -> tuple[float | None, str]:
 
 
 def _fetch_btc_derivatives() -> tuple[float | None, str]:
-    try:
-        r = requests.get("https://fapi.binance.com/fapi/v1/premiumIndex", params={"symbol": "BTCUSDT"}, headers=USER_AGENT, timeout=6)
-        r.raise_for_status()
-        rate = float(r.json().get("lastFundingRate", 0.0))
-        bps = rate * 10_000
+    """Fetch BTC 8h funding rate with US-friendly fallbacks (Binance -> Hyperliquid -> Bybit -> Kraken)."""
+    def _score_rate(rate_8h: float, src_lbl: str) -> tuple[float, str]:
+        bps = rate_8h * 10_000
         sc = -35.0 if bps > 6.0 else (25.0 if bps < -4.0 else _clamp(bps * 10.0, -40.0, 40.0))
-        return round(sc, 1), f"funding {rate * 100:+.4f}% ({bps:+.2f} bps)"
+        return round(sc, 1), f"funding {rate_8h * 100:+.4f}% ({bps:+.2f} bps · {src_lbl})"
+
+    # 1. Binance Futures
+    try:
+        r = requests.get("https://fapi.binance.com/fapi/v1/premiumIndex", params={"symbol": "BTCUSDT"}, headers=USER_AGENT, timeout=4.5)
+        if r.ok and "lastFundingRate" in r.json():
+            return _score_rate(float(r.json()["lastFundingRate"]), "Binance")
     except Exception:
-        return None, "Unavailable"
+        pass
+
+    # 2. Hyperliquid (100% US-accessible on GitHub Actions, hourly funding -> x8 for 8h equivalent)
+    try:
+        r = requests.post("https://api.hyperliquid.xyz/info", json={"type": "metaAndAssetCtxs"}, headers=USER_AGENT, timeout=5.5)
+        if r.ok:
+            data = r.json()
+            uni = data[0].get("universe", [])
+            ctxs = data[1]
+            for meta, ctx in zip(uni, ctxs):
+                if meta.get("name") == "BTC":
+                    rate_8h = float(ctx.get("funding", 0.0)) * 8.0
+                    return _score_rate(rate_8h, "Hyperliquid")
+    except Exception:
+        pass
+
+    # 3. Bybit Linear
+    try:
+        r = requests.get("https://api.bybit.com/v5/market/tickers", params={"category": "linear", "symbol": "BTCUSDT"}, headers=USER_AGENT, timeout=5.0)
+        if r.ok:
+            lst = r.json().get("result", {}).get("list", [])
+            if lst and lst[0].get("fundingRate"):
+                return _score_rate(float(lst[0]["fundingRate"]), "Bybit")
+    except Exception:
+        pass
+
+    # 4. Kraken Futures (100% US-accessible)
+    try:
+        r = requests.get("https://futures.kraken.com/derivatives/api/v3/tickers", headers=USER_AGENT, timeout=5.5)
+        if r.ok:
+            for t in r.json().get("tickers", []):
+                if t.get("symbol") == "PF_XBTUSD" and t.get("fundingRate") is not None:
+                    return _score_rate(float(t["fundingRate"]) * 8.0, "Kraken")
+    except Exception:
+        pass
+
+    return None, "Unavailable"
 
 
 def compute_market_regime(feed: Feed, demo_data: bool = False, etf_api_key: str = "") -> dict[str, Any]:

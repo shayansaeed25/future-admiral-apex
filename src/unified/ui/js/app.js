@@ -22,7 +22,7 @@ function applyModeChrome() {
   } else if (readOnly()) {
     lockBtns.forEach(id => { const b = $(id); if (b) { b.disabled = true; b.title = "Read-only deployment"; } });
   }
-  document.querySelectorAll('[data-act="saveSettings"],[data-act^="checkConnections"],[data-act="runSelfTest"],[data-act="postTicketDiscord"]').forEach(b => { b.disabled = !!readOnly(); });
+  document.querySelectorAll('[data-act="saveSettings"],[data-act^="checkConnections"],[data-act="runSelfTest"]').forEach(b => { b.disabled = !!readOnly(); });
 }
 
 /* ---------------- command palette ---------------- */

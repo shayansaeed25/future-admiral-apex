@@ -43,7 +43,7 @@ ok(await until(() => rows("cmd-setups-body") > 0), "qualified setups table has r
 ok(!d.querySelector("[onclick],[oninput],[onchange]"), "no inline event handlers in DOM");
 if (mode === "cloud") {
   ok(!$("mode-ribbon").hidden && /cloud/i.test($("mode-ribbon").textContent), "cloud ribbon visible");
-  ok($("btn-scan").disabled && $("btn-rerank").disabled, "write actions disabled in cloud mode");
+  ok($("btn-briefing").disabled, "local-only discord briefing disabled in cloud mode");
 }
 if (mode === "live") ok(/DEMO MODE/.test($("mode-ribbon").textContent), "demo ribbon visible");
 

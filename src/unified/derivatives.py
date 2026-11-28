@@ -89,6 +89,38 @@ def _fetch_funding_oi_map(symbols: list[str], demo_data: bool = False) -> dict[s
         except Exception as exc:  # noqa: BLE001
             log.debug("binance premiumIndex fetch failed: %s", exc)
 
+    # 3. Hyperliquid metaAndAssetCtxs (100% US-accessible on GitHub Actions! Gives live Funding + OI for all coins)
+    missing = [s for s in symbols if s not in out or out[s].get("oi_usd_m") is None]
+    if missing:
+        try:
+            r = requests.post(
+                "https://api.hyperliquid.xyz/info",
+                json={"type": "metaAndAssetCtxs"},
+                timeout=6.0,
+                headers={"User-Agent": "NorthlineApex/5.4"},
+            )
+            if r.ok:
+                data = r.json()
+                uni = data[0].get("universe", [])
+                ctxs = data[1]
+                hl_map = {m.get("name", "").upper(): c for m, c in zip(uni, ctxs)}
+                for sym in missing:
+                    coin = sym.replace("USDT", "")
+                    ctx = hl_map.get(coin)
+                    if ctx:
+                        # Hyperliquid funding is 1h -> multiply by 8 for standard 8h % rate
+                        fr_pct = round(float(ctx.get("funding") or 0.0) * 8.0 * 100.0, 4)
+                        mark = float(ctx.get("markPx") or 0.0)
+                        oi_coins = float(ctx.get("openInterest") or 0.0)
+                        oi_m = round((oi_coins * mark) / 1e6, 2) if (mark > 0 and oi_coins > 0) else None
+                        out[sym] = {
+                            "funding_pct": fr_pct,
+                            "oi_usd_m": oi_m,
+                            "source": "hyperliquid",
+                        }
+        except Exception:
+            pass
+
     return out
 
 
