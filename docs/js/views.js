@@ -123,7 +123,7 @@ async function loadOverview() {
 function renderOverview(d) {
   const s = d.summary;
   setText("prov-name", String(d.active_provider || "cdn").toUpperCase().slice(0, 16)); setText("sess-name", d.session ? d.session.name : "—"); setText("mode-name", d.mode);
-  setText("ver-tag", "v" + (d.version || "5.3")); setText("k-sel", s.selected_count); setText("nb-setups", s.selected_count); setText("k-sel-sub", `${s.passed} passed / ${s.tested} tested`);
+  setText("ver-tag", "v" + (d.version || "5.4")); setText("k-sel", s.selected_count); setText("nb-setups", s.selected_count); setText("k-sel-sub", `${s.passed} passed / ${s.tested} tested`);
   setText("k-open", s.open_signals); setText("nb-open", s.open_signals); setText("cmd-open-pill", `${s.open_signals} active`);
   setText("k-wr", s.forward_win_rate === null ? "—" : (s.forward_win_rate * 100).toFixed(1) + "%"); setText("k-wr-sub", `${s.forward_wins}/${s.closed_signals} closed trades`);
   setText("k-totr", `${sgn(s.forward_total_r)}R`); $("k-totr").className = "kpi-val " + cls(s.forward_total_r);
@@ -323,6 +323,14 @@ function recalcTicket() {
 }
 ACT.recalcTicket = recalcTicket;
 ACT.postTicketDiscord = async () => {
+  if (NL.cloud) {
+    await ACT.trackTicket();
+    const sym = STATE.sym, side = STATE.ticketSide, e = $("tt-entry").value, sl = $("tt-sl").value, tp1 = $("tt-tp1").value, tp2 = $("tt-tp2").value;
+    const msg = `🎯 **${side} ${sym}** (Future Admiral)\nEntry: \`${e}\` | SL: \`${sl}\` | TP1: \`${tp1}\` | TP2: \`${tp2}\``;
+    try { await navigator.clipboard.writeText(msg); toast("✅ Trade tracked! Discord message copied to clipboard (paste in Discord).", "ok"); }
+    catch (_) { toast("✅ Trade tracked in Active Open Signals!", "ok"); }
+    return;
+  }
   const r = STATE.ticketCalc; if (!r) { toast("Enter valid entry / stop levels first.", "warn"); return; }
   const res = await post("/api/signal/discord", { symbol: STATE.sym, side: STATE.ticketSide, entry: num($("tt-entry").value), sl: num($("tt-sl").value), tp1: num($("tt-tp1").value), tp2: num($("tt-tp2").value), rr: r.rr || 0, risk_usd: r.risk_amount.toFixed(2), pos_usd: r.notional.toFixed(0), leverage: num($("tt-lev").value) || 1 });
   toast(res.ok ? "Trade setup posted to Discord." : (res.detail || "Discord post failed"), res.ok ? "ok" : "err");
@@ -578,7 +586,7 @@ ACT.trackTicket = async () => {
     loc.open = [rec, ...(loc.open || []).filter(x => x.symbol !== STATE.sym)];
     saveCloudLocalBook(loc);
     if (STATE.overview) renderOverview(STATE.overview);
-    toast(`✅ ${STATE.sym} ${STATE.ticketSide} saved in Active Open Signals (Cloud)!`, "ok");
+    const merged = { open: mergeCloudSignals((STATE.overview && STATE.overview.signals && STATE.overview.signals.open) || []), history: [...(loc.history || []), ...((STATE.overview && STATE.overview.signals && STATE.overview.signals.history) || [])].slice(0, 400), seen: {} }; syncBookToGithub(merged).then(ok => { if (ok) toast("☁️ Synced to GitHub state/signals.json too!", "ok"); }); toast(`✅ ${STATE.sym} ${STATE.ticketSide} saved in Active Open Signals!`, "ok");
     return;
   }
   try {
@@ -612,3 +620,22 @@ ACT.closeSig = async el => {
     loadOverview(); loadAnalytics();
   } catch (e) { reportError("Close signal", e); }
 };
+
+async function syncBookToGithub(bookObj) {
+  const repo = localStorage.getItem("na_gh_repo") || "";
+  const tok = localStorage.getItem("na_gh_token") || "";
+  if (!repo || !tok) return false;
+  try {
+    const apiUrl = `https://api.github.com/repos/${repo}/contents/state/signals.json`;
+    const hdrs = { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${tok}`, "Content-Type": "application/json" };
+    let sha = undefined;
+    const cur = await fetch(apiUrl, { headers: hdrs });
+    if (cur.ok) { const j = await cur.json(); sha = j.sha; }
+    const content = btoa(unescape(encodeURIComponent(JSON.stringify(bookObj, null, 1) + "\n")));
+    const put = await fetch(apiUrl, {
+      method: "PUT", headers: hdrs,
+      body: JSON.stringify({ message: "cloud-ui: sync tracked signal", content, ...(sha ? { sha } : {}) }),
+    });
+    return put.ok;
+  } catch (_) { return false; }
+}
