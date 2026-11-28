@@ -9,13 +9,13 @@ const STATE = {
   symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XRPUSDT", "DOGEUSDT", "ADAUSDT", "AVAXUSDT", "LINKUSDT", "SUIUSDT"],
 };
 const isLight = () => STATE.theme === "light";
-const COL = { up: "#10b981", dn: "#f43f5e", cy: "#0ea5e9", am: "#f59e0b", pu: "#a855f7" };
+const COL = { up: "#0ecb81", dn: "#f6465d", cy: "#f0b90b", am: "#3b82f6", pu: "#a855f7" };
 
 /* ---------------- TradingView embed (iframe, allowed by CSP frame-src) ---------------- */
 function renderTradingView() {
   const box = $("tv-container"); if (!box) return;
   const interval = { "15m": "15", "1h": "60", "4h": "240", "1d": "D" }[STATE.tf] || "60";
-  const theme = isLight() ? "light" : "dark", bg = isLight() ? "#ffffff" : "#0d1526";
+  const theme = isLight() ? "light" : "dark", bg = isLight() ? "#ffffff" : "#0b0e11";
   box.textContent = "";
   const f = document.createElement("iframe");
   f.style.cssText = "width:100%;height:100%;border:0;";
@@ -62,7 +62,7 @@ function drawChart() {
     ctx.fillStyle = muted; ctx.fillText(fmt(hi - (hi - lo) * (i / 5)), W - PAD.r + 6, y + 4);
   }
   const volH = mainH * 0.18;
-  bars.forEach((b, i) => { const vh = maxV ? b.v / maxV * volH : 0; ctx.fillStyle = b.c >= b.o ? "rgba(16,185,129,.22)" : "rgba(244,63,94,.22)"; ctx.fillRect(xOf(i) - cw / 2, PAD.t + mainH - vh, cw, vh); });
+  bars.forEach((b, i) => { const vh = maxV ? b.v / maxV * volH : 0; ctx.fillStyle = b.c >= b.o ? "rgba(14,203,129,.24)" : "rgba(246,70,93,.24)"; ctx.fillRect(xOf(i) - cw / 2, PAD.t + mainH - vh, cw, vh); });
   const line = (key, col, w, dash) => {
     ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = w; if (dash) ctx.setLineDash(dash); ctx.beginPath(); let s = false;
     bars.forEach((b, i) => { if (b[key] == null) return; const x = xOf(i), y = yOf(b[key]); if (!s) { ctx.moveTo(x, y); s = true; } else ctx.lineTo(x, y); });
@@ -75,6 +75,30 @@ function drawChart() {
     const top = yOf(Math.max(b.o, b.c)), bot = yOf(Math.min(b.o, b.c)); ctx.fillRect(x - cw / 2, top, cw, Math.max(1.5, bot - top));
   });
   if (STATE.ind.ema) { line("ema20", COL.cy, 1.7); line("ema50", COL.am, 1.7); line("ema200", COL.pu, 1.7); }
+
+  // Trade Ticket Entry / SL / TP1 / TP2 horizontal overlays
+  const drawLvl = (pxVal, label, col, dash) => {
+    const v = num(pxVal);
+    if (!v || v < lo || v > hi) return;
+    const y = yOf(v);
+    ctx.save();
+    ctx.strokeStyle = col; ctx.lineWidth = 1.25; ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(W - PAD.r, y); ctx.stroke();
+    ctx.setLineDash([]);
+    const tag = `${label} ${fmt(v)}`;
+    const tw = Math.max(66, ctx.measureText(tag).width + 10);
+    ctx.fillStyle = col; ctx.fillRect(PAD.l + 4, y - 9, tw, 17);
+    ctx.fillStyle = "#0b0e11"; ctx.font = "bold 10.5px 'JetBrains Mono', monospace";
+    ctx.fillText(tag, PAD.l + 9, y + 3.5);
+    ctx.restore();
+  };
+  const elE = $("tt-entry"), elSL = $("tt-sl"), elT1 = $("tt-tp1"), elT2 = $("tt-tp2");
+  if (elE && elSL) {
+    drawLvl(elE.value, "ENTRY", "#f0b90b", [4, 3]);
+    drawLvl(elSL.value, "SL", "#f6465d", [5, 3]);
+    if (elT1) drawLvl(elT1.value, "TP1", "#0ecb81", [3, 4]);
+    if (elT2) drawLvl(elT2.value, "TP2", "#0ecb81", [6, 3]);
+  }
 
   // last-price line + tag
   const lastC = bars[n - 1].c, yl = yOf(lastC);

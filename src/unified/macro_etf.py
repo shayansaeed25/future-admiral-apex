@@ -38,6 +38,8 @@ FARSIDE_PAGES = {
 FOMC_DECISIONS_UTC = [
     "2026-01-28T19:00", "2026-03-18T18:00", "2026-04-29T18:00", "2026-06-17T18:00",
     "2026-07-29T18:00", "2026-09-16T18:00", "2026-10-28T18:00", "2026-12-09T19:00",
+    "2027-01-27T19:00", "2027-03-17T18:00", "2027-04-28T18:00", "2027-06-09T18:00",
+    "2027-07-28T18:00", "2027-09-22T18:00", "2027-11-03T18:00", "2027-12-15T19:00",
 ]
 
 # Multi-provider symbol mapping for all 5 institutional macro series
@@ -278,6 +280,16 @@ def fomc_blackout_now(now: datetime | None = None) -> tuple[bool, str]:
     return False, "No active FOMC blackout"
 
 
+def next_fomc(now: datetime | None = None) -> dict[str, Any]:
+    now = now or datetime.now(timezone.utc)
+    for ts in FOMC_DECISIONS_UTC:
+        t = datetime.fromisoformat(ts).replace(tzinfo=timezone.utc)
+        if t + timedelta(hours=3) >= now:
+            hrs = round((t - now).total_seconds() / 3600.0, 1)
+            return {"at_utc": t.strftime("%Y-%m-%d %H:%M UTC"), "hours_away": hrs, "imminent": -3.0 <= hrs <= 24.0}
+    return {"at_utc": None, "hours_away": None, "imminent": False}
+
+
 def fetch_global_macro(demo_data: bool = False) -> dict[str, Any]:
     """Fetch macro series (US10Y, DXY, Oil, VIX, Nasdaq) via Yahoo/Stooq/FRED + CoinGecko global."""
     blackout, blackout_msg = fomc_blackout_now()
@@ -294,6 +306,7 @@ def fetch_global_macro(demo_data: bool = False) -> dict[str, Any]:
             "global_detail": "MCap -1.1% 24h · BTC Dom 57.4%",
             "fomc_blackout": blackout,
             "fomc_note": blackout_msg,
+            "next_fomc": next_fomc(),
         }
 
     series: dict[str, list[float]] = {}
@@ -397,4 +410,5 @@ def fetch_global_macro(demo_data: bool = False) -> dict[str, Any]:
         "global_detail": global_detail,
         "fomc_blackout": blackout,
         "fomc_note": blackout_msg,
+            "next_fomc": next_fomc(),
     }

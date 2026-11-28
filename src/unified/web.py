@@ -426,26 +426,46 @@ class TerminalApp:
             feed = self._feed()
             bars = feed.candles(sym, tf, int(self.cfg.universe.get("history_bars", 1000)))
             results = []
+            partial_params = dataclasses.replace(self.cfg.backtest, partial_tp_r=min(1.2, self.cfg.backtest.rr * 0.6))
             for s in get_strategies(None):
+                sig_arr = s.fn(bars)
                 card = ranking.evaluate(bars, s, self.cfg.backtest, self.cfg.gates)
-                trades = bt_run(bars, s.fn(bars), self.cfg.backtest)
-                st = bt_stats(trades)
-                curve, acc = [0.0], 0.0
+                trades = bt_run(bars, sig_arr, self.cfg.backtest)
+                trades_p = bt_run(bars, sig_arr, partial_params)
+                st, stp = bt_stats(trades), bt_stats(trades_p)
+                curve, dd_curve, acc, pk = [0.0], [0.0], 0.0, 0.0
                 for t in trades:
                     acc += float(t.r)
+                    pk = max(pk, acc)
                     curve.append(round(acc, 3))
+                    dd_curve.append(round(acc - pk, 3))
+                sample_trades = [
+                    {"side": "LONG" if t.side == 1 else "SHORT", "entry": round(t.entry, 6), "exit": round(t.exit, 6),
+                     "stop": round(t.stop, 6), "tp": round(t.tp, 6), "r": round(t.r, 2), "reason": t.reason,
+                     "ts_entry": t.ts_entry, "ts_exit": t.ts_exit}
+                    for t in trades[-15:]
+                ]
                 results.append({"strategy": s.id, "origin": s.origin, "description": s.description, "passed": card.passed,
                                 "reasons": card.reasons, "n": st["n"], "wins": st["wins"], "win_rate": st["win_rate"],
                                 "wilson": st["wilson"], "pf": st["pf"], "expectancy": st["expectancy"], "total_r": st["total_r"],
-                                "max_dd_r": st["max_dd_r"], "holdout_pf": card.hold.get("pf", 0.0), "holdout_n": card.hold.get("n", 0),
-                                "equity_curve": curve})
+                                "max_dd_r": st["max_dd_r"], "sharpe_r": st.get("sharpe_r", 0.0),
+                                "partial_tp_total_r": round(stp["total_r"], 2), "partial_tp_dd_r": round(stp["max_dd_r"], 2),
+                                "ins_pf": card.ins.get("pf", 0.0), "ins_n": card.ins.get("n", 0),
+                                "holdout_pf": card.hold.get("pf", 0.0), "holdout_n": card.hold.get("n", 0),
+                                "equity_curve": curve, "drawdown_curve": dd_curve, "sample_trades": list(reversed(sample_trades))})
             results.sort(key=lambda x: (x["passed"], x["wilson"], x["pf"]), reverse=True)
             return {"symbol": sym, "tf": tf, "provider": getattr(feed.active, "name", "synthetic"), "bars_tested": len(bars), "results": results}
 
         return self._cached(("backtest", sym, tf), 120.0, build)
 
     def war_room(self, symbol: str, tf: str) -> dict:
-        return agents_mod.run_war_room(self.cfg, self._feed(), valid_symbol(symbol), tf=valid_tf(tf), demo_data=self.demo_data)
+        cached_regime = None
+        try:
+            cached_regime = self.deeppocket_radar(tf="1h").get("regime")
+        except Exception:  # noqa: BLE001
+            cached_regime = None
+        return agents_mod.run_war_room(self.cfg, self._feed(), valid_symbol(symbol), tf=valid_tf(tf),
+                                       demo_data=self.demo_data, regime=cached_regime)
 
     def risk(self, body: dict) -> dict:
         ex = self.cfg.execution
@@ -561,12 +581,26 @@ class TerminalApp:
             self.store.write("signals.json", book)
         return sig.to_dict()
 
+    @staticmethod
+    def _validate_levels(side: str, entry: float, sl: float, tp: float | None = None) -> None:
+        if side == "LONG":
+            if sl >= entry:
+                raise HttpError(400, "For a LONG trade, Stop Loss must be strictly below Entry.")
+            if tp is not None and tp > 0 and tp <= entry:
+                raise HttpError(400, "For a LONG trade, Take Profit must be strictly above Entry.")
+        else:
+            if sl <= entry:
+                raise HttpError(400, "For a SHORT trade, Stop Loss must be strictly above Entry.")
+            if tp is not None and tp > 0 and tp >= entry:
+                raise HttpError(400, "For a SHORT trade, Take Profit must be strictly below Entry.")
+
     def track_signal(self, body: dict) -> dict:
         sym = valid_symbol(body.get("symbol"))
         side = "SHORT" if str(body.get("side", "LONG")).upper() == "SHORT" else "LONG"
         entry = to_float(body.get("entry"), "entry", lo=1e-12)
         sl = to_float(body.get("sl"), "sl", lo=1e-12)
         tp = to_float(body.get("tp2") or body.get("tp1") or body.get("tp"), "tp", lo=1e-12)
+        self._validate_levels(side, entry, sl, tp)
         tf = valid_tf(body.get("tf") or "1h")
         rec = self._record_manual_signal(sym, side, entry, sl, tp, tf=tf)
         return {"ok": True, "signal": rec, "detail": f"{sym} {side} added to Active Open Signals & Portfolio tracker."}
@@ -604,6 +638,7 @@ class TerminalApp:
         side = "SHORT" if str(body.get("side", "LONG")).upper() == "SHORT" else "LONG"
         entry, sl = to_float(body.get("entry"), "entry", lo=1e-12), to_float(body.get("sl"), "sl", lo=1e-12)
         tp1, tp2 = to_float(body.get("tp1"), "tp1", 0.0, lo=0), to_float(body.get("tp2"), "tp2", 0.0, lo=0)
+        self._validate_levels(side, entry, sl, tp2 or tp1 or None)
         rr = to_float(body.get("rr"), "rr", 0.0, lo=0, hi=1000)
         risk_usd, pos_usd = to_float(body.get("risk_usd"), "risk_usd", 0.0, lo=0), to_float(body.get("pos_usd"), "pos_usd", 0.0, lo=0)
         lev = to_float(body.get("leverage"), "leverage", 1.0, lo=1, hi=125)
@@ -636,7 +671,7 @@ class TerminalApp:
                                 f"**Session:** {regime['session']['name']} ({regime['session']['quality']})",
                  "fields": [{"name": "🌍 Global Macro Tape", "value": str(regime["macro"].get("tape", "—"))[:1000], "inline": False},
                             {"name": "🏦 Spot ETF Flows (BTC)", "value": etf_txt, "inline": False},
-                            {"name": "📊 7-Factor Regime", "value": "\n".join(comp)[:1000], "inline": False}]}
+                            {"name": "📊 10-Factor Regime", "value": "\n".join(comp)[:1000], "inline": False}]}
         ok = Discord(self.cfg.discord_webhook).post(embed)
         return {"ok": ok, "detail": "Briefing posted to Discord." if ok else "Discord webhook failed"}
 
@@ -769,11 +804,17 @@ def make_handler(app: TerminalApp):
             self._send(status, json.dumps(_clean(payload), separators=(",", ":")).encode("utf-8"), "application/json; charset=utf-8")
 
         def _read_json(self) -> dict:
+            self._body_read = True
             try:
                 length = int(self.headers.get("Content-Length", "0") or 0)
             except ValueError:
                 raise HttpError(400, "Bad Content-Length.") from None
             if length > MAX_JSON_BYTES:
+                if length <= 262_144:
+                    try:
+                        self.rfile.read(length)
+                    except Exception:  # noqa: BLE001
+                        pass
                 raise HttpError(413, "Request body too large.")
             if length <= 0:
                 return {}
@@ -822,6 +863,13 @@ def make_handler(app: TerminalApp):
                     return self._send(200, out.body, out.ctype, out.headers)
                 self._json(out)
             except HttpError as exc:
+                if not getattr(self, "_body_read", False):
+                    try:
+                        cl = int(self.headers.get("Content-Length", "0") or 0)
+                        if 0 < cl <= 262_144:
+                            self.rfile.read(cl)
+                    except Exception:  # noqa: BLE001
+                        pass
                 self._json({"error": exc.message}, exc.status)
             except DataError as exc:
                 self._json({"error": "Market data unavailable: " + app.safe(exc)[:200]}, 502)
@@ -841,6 +889,12 @@ def make_handler(app: TerminalApp):
             self._handle("POST")
 
         def _deny(self) -> None:
+            try:
+                cl = int(self.headers.get("Content-Length", "0") or 0)
+                if 0 < cl <= MAX_JSON_BYTES:
+                    self.rfile.read(cl)
+            except Exception:  # noqa: BLE001
+                pass
             self._json({"error": "Method not allowed."}, 405)
 
         do_PUT = do_DELETE = do_PATCH = do_OPTIONS = _deny  # noqa: N815

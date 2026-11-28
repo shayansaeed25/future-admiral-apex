@@ -1,5 +1,34 @@
 {
  "history": [],
- "open": [],
+ "open": [
+  {
+   "atr": 0.001182,
+   "bar_ts": 1795882607420,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1795882607420,
+   "entry": 0.05646,
+   "executed": false,
+   "grade": "A",
+   "key": "MANUAL|DOGEUSDT|SHORT|1795882607420",
+   "order_info": {},
+   "origin": "FutureAdmiral",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.058233,
+   "strategy": "desk_manual",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.052204,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  }
+ ],
  "seen": {}
 }

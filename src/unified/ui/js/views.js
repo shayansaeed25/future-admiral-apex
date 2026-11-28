@@ -194,8 +194,17 @@ function renderMarketPulse(r) {
   else { v = `<span class="pill amber" style="font-size:15px;padding:6px 14px">🟡 MIXED / CHOPPY (${sgn(sc, 1)})</span>`; a = "Market range-bound hai — sirf Tier A setups aur AI APPROVE trades hi lein."; }
   $("pulse-verdict").innerHTML = v; setText("pulse-advice", a);
   const chips = Object.values(r.components || {}).map(c => `<span class="pill ${c.score >= 12 ? "green" : c.score <= -12 ? "rose" : "muted"}" title="${esc(c.detail)}">${esc(c.label)}: ${sgn(Math.round(c.score), 0)}</span>`);
-  const be = r.etf?.BTC?.latest_usd_m; if (be != null) chips.push(`<span class="pill ${be >= 0 ? "green" : "rose"}">BTC ETF: ${usdM(be, 0)}</span>`);
+  if (r.volatility && r.volatility.state && r.volatility.state !== "UNKNOWN") {
+    const vc = r.volatility.state === "SQUEEZE" ? "amber" : r.volatility.state === "EXPANSION" ? "rose" : "cyan";
+    chips.push(`<span class="pill ${vc}" title="${esc(r.volatility.note || "")}">VOL: ${esc(r.volatility.state)}</span>`);
+  }
+  const nf = r.macro?.next_fomc;
+  if (r.macro?.fomc_blackout) chips.push(`<span class="pill rose">🚨 FOMC BLACKOUT</span>`);
+  else if (nf && nf.hours_away != null && nf.hours_away <= 168) chips.push(`<span class="pill ${nf.imminent ? "rose" : "amber"}" title="${esc(nf.at_utc || "")}">FOMC in ${Math.max(0, Math.round(nf.hours_away))}h</span>`);
   $("pulse-chips").innerHTML = chips.join("");
+  const pb = r.playbook;
+  const pbHtml = pb ? `<div class="playbook-hd"><span class="playbook-title">🧭 ${esc(pb.headline)}</span><span class="pill amber">RISK: ${esc(pb.risk_mode)}</span></div><div class="playbook-action">${esc(pb.action)}</div>${(pb.warnings && pb.warnings.length) ? `<div class="playbook-warns">${pb.warnings.map(w => `<span class="pill rose">⚠ ${esc(w)}</span>`).join("")}</div>` : ""}` : "";
+  ["pulse-playbook", "dp-playbook"].forEach(id => { const el = $(id); if (!el) return; if (pbHtml) { el.innerHTML = pbHtml; el.hidden = false; } else { el.hidden = true; } });
 }
 
 /* ---------------- Derivatives & liquidity (ESTIMATES) ---------------- */
@@ -204,11 +213,18 @@ async function loadDerivatives(force = false) {
     const d = await api(`/api/derivatives${force ? "?refresh=1" : ""}`); STATE.deriv = d; staleCheck(d, "Derivatives"); const s = d.summary || {};
     setText("d-avg-fr", `${sgn(s.avg_funding_pct || 0, 4)}%`); $("d-avg-fr").className = "kpi-val " + (s.avg_funding_pct > 0.015 ? "dn" : s.avg_funding_pct < -0.005 ? "up" : "cy");
     setText("d-tot-oi", s.total_oi_usd_m ? `$${fmt(s.total_oi_usd_m, 1)}M` : "—"); setText("d-up-cnt", s.upper_magnets ?? "—"); setText("d-dn-cnt", s.lower_magnets ?? "—");
-    $("deriv-body").innerHTML = (d.rows || []).map(r => `<tr><td>${symLink(r.symbol)}</td><td class="mono">${fmt(r.price)}</td>
+    $("deriv-body").innerHTML = (d.rows || []).map(r => {
+      const lsTxt = r.ls_ratio != null ? `${r.ls_ratio.toFixed(2)}` : "—";
+      const tkTxt = r.taker_ratio != null ? `${r.taker_ratio.toFixed(2)}` : "—";
+      const trapCls = r.trap_alert === "LONG TRAP RISK" ? "rose" : r.trap_alert === "SHORT SQUEEZE RISK" ? "green" : "muted";
+      return `<tr><td>${symLink(r.symbol)}</td><td class="mono">${fmt(r.price)}</td>
       <td class="mono ${r.funding_pct > 0.02 ? "dn" : r.funding_pct < 0 ? "up" : ""}">${r.funding_pct != null ? `${sgn(r.funding_pct, 4)}% (${esc(r.funding_ann_pct)}%/y)` : "—"}</td>
       <td><span class="pill ${r.crowd === "LONGS CROWDED" ? "rose" : r.crowd === "SHORTS CROWDED" ? "green" : "muted"}">${esc(r.crowd)}</span></td><td class="mono cy">${r.oi_usd_m != null ? `$${fmt(r.oi_usd_m, 1)}M` : "—"}</td>
+      <td class="mono" style="font-size:12px">L/S <b>${lsTxt}</b> · Tk <b>${tkTxt}</b></td>
       <td class="mono dn">${fmt(r.upper_near)} (+${esc(r.upper_dist_pct)}%) <span style="color:var(--dim)">/ ${fmt(r.upper_major)}</span></td><td class="mono up">${fmt(r.lower_near)} (-${esc(r.lower_dist_pct)}%) <span style="color:var(--dim)">/ ${fmt(r.lower_major)}</span></td>
-      <td><span class="pill ${r.magnet === "UPPER MAGNET" ? "rose" : r.magnet === "LOWER MAGNET" ? "green" : "cyan"}" title="Estimate, not exchange liquidation data">≈ ${esc(r.magnet)}</span></td></tr>`).join("");
+      <td><span class="pill ${r.magnet === "UPPER MAGNET" ? "rose" : r.magnet === "LOWER MAGNET" ? "green" : "cyan"}" title="${esc(r.magnet_note || "Estimate")}">≈ ${esc(r.magnet)}</span></td>
+      <td><span class="pill ${trapCls}">${esc(r.trap_alert || "CLEAN")}</span></td></tr>`;
+    }).join("");
     updateCoinLiquidityBox(STATE.sym);
   } catch (e) { reportError("Derivatives", e); }
 }
@@ -250,13 +266,32 @@ ACT.loadAiToTicket = () => {
 };
 
 /* ---------------- Backtest ---------------- */
+let BT_STATE = { sym: "BTCUSDT", tf: "1h", rows: [], idx: 0, mode: "eq" };
+function inspectBacktestRow(idx) {
+  const r = BT_STATE.rows[idx]; if (!r) return;
+  BT_STATE.idx = idx;
+  document.querySelectorAll("#bt-body tr").forEach((tr, i) => tr.classList.toggle("selected-row", i === idx));
+  const curve = BT_STATE.mode === "dd" ? (r.drawdown_curve || [0]) : (r.equity_curve || [0]);
+  const lbl = BT_STATE.mode === "dd" ? `${r.strategy} Drawdown R (${BT_STATE.sym} ${BT_STATE.tf})` : `${r.strategy} Equity R (${BT_STATE.sym} ${BT_STATE.tf})`;
+  drawLineCurve("bt-curve", curve, lbl);
+  const insp = $("bt-inspector"); if (!insp) return;
+  insp.hidden = false;
+  setText("bt-insp-title", `${r.strategy} · ${BT_STATE.sym} ${BT_STATE.tf}`);
+  setText("bt-insp-meta", `In-Sample PF ${(r.ins_pf || 0).toFixed(2)} (${r.ins_n || 0}t) · Holdout PF ${r.holdout_pf.toFixed(2)} (${r.holdout_n}t) · Partial-TP (1.2R+BE) ${sgn(r.partial_tp_total_r ?? r.total_r)}R`);
+  const trades = r.sample_trades || [];
+  $("bt-trades-body").innerHTML = trades.length ? trades.map(t => `<tr><td><span class="pill ${sideCls(t.side)}">${esc(t.side)}</span></td><td class="mono">${fmt(t.entry)}</td><td class="mono dn">${fmt(t.stop)}</td><td class="mono up">${fmt(t.tp)}</td><td class="mono">${fmt(t.exit)}</td><td><span class="pill ${t.reason === "TP" ? "green" : t.reason === "SL" ? "rose" : "amber"}">${esc(t.reason)}</span></td><td class="mono ${cls(t.r)}">${sgn(t.r, 2)}R</td></tr>`).join("") : empty(7, "No closed trades in window.");
+}
+ACT.inspectBacktestRow = (el) => inspectBacktestRow(Number(el.dataset.idx || 0));
+ACT.toggleBtCurve = (mode) => { BT_STATE.mode = mode === "dd" ? "dd" : "eq"; inspectBacktestRow(BT_STATE.idx); };
+
 async function runBacktest() {
   const sym = $("bt-sym").value, tf = $("bt-tf").value;
   await withBusy($("btn-run-bt"), "⏳ Backtesting...", async () => {
     try {
       const d = await post("/api/backtest", { symbol: sym, tf }), rows = d.results || [];
-      $("bt-body").innerHTML = rows.map(r => `<tr><td class="mono cy">${esc(r.strategy)}</td><td><span class="pill ${originCls(r.origin)}">${esc(r.origin)}</span></td><td><span class="pill ${r.passed ? "green" : "rose"}" title="${esc((r.reasons || []).join("; "))}">${r.passed ? "PASS" : "FAIL"}</span></td><td class="mono">${r.n}</td><td class="mono">${(r.win_rate * 100).toFixed(1)}%</td><td class="mono">${(r.wilson * 100).toFixed(1)}%</td><td class="mono">${r.pf.toFixed(2)}</td><td class="mono ${cls(r.total_r)}">${sgn(r.total_r)}R</td><td class="mono dn">-${r.max_dd_r.toFixed(1)}R</td><td class="mono">${r.holdout_pf.toFixed(2)} (${r.holdout_n})</td></tr>`).join("");
-      if (rows.length) drawLineCurve("bt-curve", rows[0].equity_curve || [0], `${rows[0].strategy} (${sym} ${tf})`);
+      BT_STATE = { sym, tf, rows, idx: 0, mode: "eq" };
+      $("bt-body").innerHTML = rows.map((r, i) => `<tr class="bt-row-click" data-act="inspectBacktestRow" data-idx="${i}"><td class="mono cy">${esc(r.strategy)}</td><td><span class="pill ${originCls(r.origin)}">${esc(r.origin)}</span></td><td><span class="pill ${r.passed ? "green" : "rose"}" title="${esc((r.reasons || []).join("; "))}">${r.passed ? "PASS" : "FAIL"}</span></td><td class="mono">${r.n}</td><td class="mono">${(r.win_rate * 100).toFixed(1)}%</td><td class="mono">${(r.wilson * 100).toFixed(1)}%</td><td class="mono">${r.pf.toFixed(2)}</td><td class="mono ${cls(r.total_r)}">${sgn(r.total_r)}R</td><td class="mono ${cls(r.partial_tp_total_r ?? r.total_r)}">${sgn(r.partial_tp_total_r ?? r.total_r)}R</td><td class="mono dn">-${r.max_dd_r.toFixed(1)}R</td><td class="mono">${(r.sharpe_r ?? 0).toFixed(2)}</td><td class="mono">${r.holdout_pf.toFixed(2)} (${r.holdout_n})</td></tr>`).join("");
+      if (rows.length) inspectBacktestRow(0);
       toast(`Backtested ${rows.length} strategies on ${d.bars_tested} bars`, "ok");
     } catch (e) { reportError("Backtest", e); }
   });

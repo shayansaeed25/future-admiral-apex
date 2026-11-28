@@ -75,6 +75,10 @@ class Signal:
     status: str = "open"   # open | tp | sl | expired
     result_r: float | None = None
     closed_ms: int | None = None
+    tp1: float | None = None
+    confluence: int = 0
+    regime_score: float | None = None
+    regime_label: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)

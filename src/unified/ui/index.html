@@ -99,15 +99,16 @@
           <div class="pulse-card">
             <div class="pulse-top">
               <div>
-                <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">⚡ Overall Market Bias (News + ETF + Macro + BTC + Funding)</div>
+                <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">⚡ 10-Factor Institutional Market Regime (BTC · ETF · Breadth · CVD · Funding · Macro)</div>
                 <div class="pulse-verdict" id="pulse-verdict"><span class="pill cyan" style="font-size:15px;padding:6px 14px">ANALYZING...</span></div>
               </div>
               <div style="text-align:right">
                 <div class="mono" style="font-size:15px;font-weight:800"><span class="up" id="pulse-bull-pct">50% BULL</span> &nbsp;vs&nbsp; <span class="dn" id="pulse-bear-pct">50% BEAR</span></div>
-                <div style="font-size:12.5px;color:var(--muted);margin-top:2px" id="pulse-advice">Computing 7 institutional market factors...</div>
+                <div style="font-size:12.5px;color:var(--muted);margin-top:2px" id="pulse-advice">Computing 10 institutional market factors...</div>
               </div>
             </div>
             <div class="tug-bar"><div class="tug-bull" id="tug-bull" style="width:50%"></div><div class="tug-bear" id="tug-bear" style="width:50%"></div></div>
+            <div class="playbook-bar" id="pulse-playbook" hidden></div>
             <div class="pulse-chips" id="pulse-chips"></div>
           </div>
 
@@ -144,7 +145,7 @@
 
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-lbl">Qualified Setups</div><div class="kpi-val cy" id="k-sel">—</div><div class="kpi-sub" id="k-sel-sub">Waiting for leaderboard</div></div>
-          <div class="kpi"><div class="kpi-lbl">7-Factor Market Regime</div><div class="kpi-val" id="k-reg">—</div><div class="kpi-sub" id="k-reg-sub">Loading macro &amp; BTC...</div></div>
+          <div class="kpi"><div class="kpi-lbl">10-Factor Market Regime</div><div class="kpi-val" id="k-reg">—</div><div class="kpi-sub" id="k-reg-sub">Loading macro &amp; BTC...</div></div>
           <div class="kpi"><div class="kpi-lbl">BTC Spot ETF Flow (1D)</div><div class="kpi-val" id="k-etf">—</div><div class="kpi-sub" id="k-etf-sub">CryptoETF / Farside</div></div>
           <div class="kpi"><div class="kpi-lbl">Active Open Signals</div><div class="kpi-val" id="k-open">—</div><div class="kpi-sub">Max 6 concurrent trades</div></div>
           <div class="kpi"><div class="kpi-lbl">Forward Win Rate</div><div class="kpi-val up" id="k-wr">—</div><div class="kpi-sub" id="k-wr-sub">0 closed trades</div></div>
@@ -326,7 +327,7 @@
         <div class="grid-12">
           <div class="card col-6">
             <div class="card-hd">
-              <div><div class="card-title">🛰️ 7-Factor Market Regime (-100 to +100)</div><div class="card-sub">BTC Momentum, News RSS, FRED Macro, US10Y, Fear &amp; Greed, Global MCap, Funding</div></div>
+              <div><div class="card-title">🛰️ 10-Factor Market Regime (-100 to +100)</div><div class="card-sub">BTC MTF · Spot ETF Flows · Breadth · Taker CVD · Funding · News · Macro · US10Y · F&amp;G · MCap</div></div>
               <div style="display:flex;gap:8px">
                 <select id="dp-tf" class="sel sel-sm" data-change="loadDeepPocket(true)"><option value="15m">15m</option><option value="1h" selected>1h</option><option value="4h">4h</option></select>
                 <button class="btn btn-sm btn-primary" data-act="loadDeepPocket(true)">⟳ Scan Now</button>
@@ -340,6 +341,7 @@
                 </div>
                 <div style="flex:1;font-size:13.5px;color:var(--muted)" id="dp-macro-tape">Loading global macro tape...</div>
               </div>
+              <div class="playbook-bar" id="dp-playbook" style="margin-bottom:14px" hidden></div>
               <div id="dp-factors"></div>
             </div>
           </div>
@@ -382,8 +384,8 @@
           </div>
           <div class="tbl-wrap">
             <table>
-              <thead><tr><th>Coin</th><th>Price</th><th>Funding (8H / Ann)</th><th>Positioning</th><th>Open Interest</th><th>🔴 Upper Liquidity (Near / Major)</th><th>🟢 Lower Liquidity (Near / Major)</th><th>Nearer Pool</th></tr></thead>
-              <tbody id="deriv-body"><tr><td colspan="8" style="color:var(--muted)">Loading Funding Rates, Open Interest &amp; Liquidity Pools...</td></tr></tbody>
+              <thead><tr><th>Coin</th><th>Price</th><th>Funding (8H / Ann)</th><th>Positioning</th><th>Open Interest</th><th>L/S · Taker</th><th>🔴 Upper Liquidity (Near / Major)</th><th>🟢 Lower Liquidity (Near / Major)</th><th>Nearer Pool</th><th>Trap Alert</th></tr></thead>
+              <tbody id="deriv-body"><tr><td colspan="10" style="color:var(--muted)">Loading Funding Rates, Open Interest &amp; Liquidity Pools...</td></tr></tbody>
             </table>
           </div>
         </div>
@@ -439,9 +441,24 @@
             <div style="height:220px;background:var(--chart-bg);border:1px solid var(--border);border-radius:11px;padding:10px;margin-bottom:16px"><canvas id="bt-curve"></canvas></div>
             <div class="tbl-wrap">
               <table>
-                <thead><tr><th>Strategy</th><th>Origin</th><th>Status</th><th>Trades</th><th>Win Rate</th><th>Wilson LB</th><th>PF</th><th>Total R</th><th>Max DD</th><th>Holdout PF</th></tr></thead>
-                <tbody id="bt-body"><tr><td colspan="10" style="color:var(--muted)">Choose a coin &amp; click Run 13-Strategy Backtest.</td></tr></tbody>
+                <thead><tr><th>Strategy</th><th>Origin</th><th>Status</th><th>Trades</th><th>Win Rate</th><th>Wilson LB</th><th>PF</th><th>Total R</th><th>Partial-TP R</th><th>Max DD</th><th>Sharpe</th><th>Holdout PF</th></tr></thead>
+                <tbody id="bt-body"><tr><td colspan="12" style="color:var(--muted)">Choose a coin &amp; click Run 13-Strategy Backtest (click any row to inspect trades).</td></tr></tbody>
               </table>
+            </div>
+            <div class="bt-inspector" id="bt-inspector" hidden>
+              <div class="bt-insp-hd">
+                <div><b id="bt-insp-title" class="cy">Strategy Trade Inspector</b> <span id="bt-insp-meta" style="color:var(--muted);font-size:12.5px;margin-left:8px"></span></div>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-sm" data-act="toggleBtCurve('eq')">📈 Equity Curve</button>
+                  <button class="btn btn-sm" data-act="toggleBtCurve('dd')">📉 Drawdown Curve</button>
+                </div>
+              </div>
+              <div class="tbl-wrap">
+                <table>
+                  <thead><tr><th>Side</th><th>Entry</th><th>Stop</th><th>TP</th><th>Exit</th><th>Reason</th><th>Net R</th></tr></thead>
+                  <tbody id="bt-trades-body"></tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -601,7 +618,7 @@
     <div class="card-bd">
       <div class="guide-step">
         <h4>Step 1: Market Ka Mood Samjho (Regime &amp; ETF)</h4>
-        <p>Command Center par sab se upar <b>7-Factor Market Regime</b> (-100 se +100) aur <b>BTC Spot ETF Flow</b> dekho. Agar Regime <b>+15 ya zyada (Green)</b> hai toh LONG setups best rehte hain. Agar <b>-15 ya kam (Red)</b> hai toh SHORT ya chhota risk rakho.</p>
+        <p>Command Center par sab se upar <b>10-Factor Market Regime</b> (-100 se +100) aur <b>BTC Spot ETF Flow</b> dekho. Agar Regime <b>+15 ya zyada (Green)</b> hai toh LONG setups best rehte hain. Agar <b>-15 ya kam (Red)</b> hai toh SHORT ya chhota risk rakho.</p>
       </div>
       <div class="guide-step">
         <h4>Step 2: High-Probability Coin Chuno (3 Tareeqe)</h4>
