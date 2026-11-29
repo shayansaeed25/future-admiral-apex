@@ -1,2 +1,2 @@
 ﻿Status,Symbol,Timeframe,Side,Strategy,Grade,Entry,Stop,TP,Outcome,Result_R,Opened_UTC,Closed_UTC,Demo_Executed
-OPEN,DOGEUSDT,1h,SHORT,desk_manual,A,0.05646,0.058233,0.052204,ACTIVE,,2026-11-28 16:16:47,,no
+CLOSED,DOGEUSDT,1h,SHORT,desk_manual,A,0.05646,0.058233,0.052204,SL,-1.0382131979695433,2026-11-28 16:16:47,2026-11-29 18:00:00,no
