@@ -1290,5 +1290,24 @@
    "1h",
    "4h"
   ]
+ },
+ {
+  "active_combos": 0,
+  "at": "2026-11-29T15:00:40.922608+00:00",
+  "errors": [],
+  "open_signals": 1,
+  "orders": 0,
+  "provider": "binance_spot",
+  "reranked": false,
+  "seconds": 2.5,
+  "signals": 0,
+  "skipped": {},
+  "status": "ok",
+  "symbols": 20,
+  "tested": 520,
+  "timeframes": [
+   "1h",
+   "4h"
+  ]
  }
 ]
