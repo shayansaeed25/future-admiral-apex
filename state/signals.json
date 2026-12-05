@@ -1,10 +1,9 @@
 {
- "history": [],
- "open": [
+ "history": [
   {
    "atr": 0.001182,
    "bar_ts": 1795882607420,
-   "closed_ms": null,
+   "closed_ms": 1795975200000,
    "confluence": 0,
    "created_ms": 1795882607420,
    "entry": 0.05646,
@@ -16,9 +15,9 @@
    "profit_factor": 0.0,
    "regime_label": "",
    "regime_score": null,
-   "result_r": null,
+   "result_r": -1.0382131979695433,
    "side": "SHORT",
-   "status": "open",
+   "status": "sl",
    "stop": 0.058233,
    "strategy": "desk_manual",
    "symbol": "DOGEUSDT",
@@ -58,5 +57,6 @@
    "win_rate": 0.0
   }
  ],
+ "open": [],
  "seen": {}
 }
