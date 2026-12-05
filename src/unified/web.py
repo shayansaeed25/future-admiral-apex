@@ -27,8 +27,11 @@ import requests
 
 from . import __version__
 from . import agents as agents_mod
+from . import autodesk as autodesk_mod
 from . import analytics as an
 from . import config as cfg_mod
+from . import journal
+from . import shadow as shadow_mod
 from . import deeppocket as dp_mod
 from . import derivatives as deriv_mod
 from . import indicators as ix
@@ -38,7 +41,7 @@ from .config import Settings
 from .data import PROVIDERS, DataError, Feed, _session, fetch_orderbook, provider_health
 from .engine import Engine
 from .executor import BinanceDemo
-from .models import Signal
+from .models import is_manual
 from .notify import Discord
 from .security import (
     AuditLog, Guard, HttpError, LOOPBACK_HOSTS, MAX_JSON_BYTES, clean_text, redact, security_headers, tail_mask,
@@ -163,6 +166,7 @@ class TerminalApp:
         self._scan_busy = False
         self._post_lock = threading.Lock()
         self._last_post = 0.0
+        self.auto_scan_minutes = 0
         self._shared_feed: Feed | None = None
         self._demo_feed = None
         if demo_data:
@@ -229,7 +233,7 @@ class TerminalApp:
         c = self.cfg
         return {
             "version": __version__, "mode": self.mode, "python": platform.python_version(), "platform": platform.system(),
-            "uptime_s": int(time.time() - self.started), "scan_busy": self._scan_busy,
+            "uptime_s": int(time.time() - self.started), "scan_busy": self._scan_busy, "auto_scan_minutes": self.auto_scan_minutes,
             "readonly": self.guard.readonly, "auth_required": self.guard.auth_required,
             "provider_health": provider_health(), "cache": self.cache.stats(), "state_files": files,
             "last_scan": runs[-1] if runs else None, "env_file_present": self.env_path.is_file(),
@@ -359,8 +363,8 @@ class TerminalApp:
         book = self._book()
         live = self.store.read("live_stats.json", {})
         runs = self.store.read("runs.json", [])
-        history = [{**h, "outcome": an.outcome_of(h)} for h in book.get("history", [])]
-        done = [h for h in history if h.get("result_r") is not None]
+        history = [{**h, "outcome": an.outcome_of(h), "manual": is_manual(h)} for h in book.get("history", [])]
+        done = [h for h in history if h.get("result_r") is not None and not h["manual"]]      # accuracy counts engine signals only
         wins = sum(1 for h in done if h["result_r"] > 0)
         total_r = round(sum(float(h["result_r"]) for h in done), 2)
         strat_sum = board.get("strategy_summary", [])
@@ -386,7 +390,7 @@ class TerminalApp:
                 "selected": board.get("selected", []), "near_misses": board.get("near_misses", []),
                 "strategy_summary": strat_sum, "active_strategies": active, "kicked_strategies": kicked,
             },
-            "signals": {"open": list(reversed(book.get("open", []))), "history": list(reversed(history[-80:]))},
+            "signals": {"open": [{**o, "manual": is_manual(o)} for o in reversed(book.get("open", []))], "history": list(reversed(history[-80:]))},
             "live_stats": live, "runs": list(reversed(runs[-20:])),
             "strategies": [{"id": s.id, "origin": s.origin, "description": s.description, "warmup": s.warmup} for s in STRATEGIES.values()],
             "config": {
@@ -409,9 +413,19 @@ class TerminalApp:
             "meta": self.meta(),
         }
 
-    def analytics(self) -> dict:
+    def analytics(self, scope: str = "engine") -> dict:
         book = self._book()
-        return an.performance(book.get("history", []), book.get("open", []))
+        return an.performance(book.get("history", []), book.get("open", []), scope)
+
+    def accuracy(self) -> dict:
+        """Measured accuracy: engine live results vs backtest/break-even, and shadow-tracked screener ideas per tier."""
+        book, sh = self._book(), self.store.read("shadow.json", {"open": [], "history": []})
+        b = self.cfg.backtest
+        rep = an.accuracy_report(book.get("history", []), sh.get("history", []), self.store.read("leaderboard.json", {}), rr=b.rr, fee_bps=b.fee_bps, slippage_bps=b.slippage_bps)
+        rep["ideas_open"] = len(sh.get("open", []))
+        rep["engine_open"] = sum(1 for o in book.get("open", []) if not is_manual(o))
+        rep["synthetic"] = bool(self.demo_data)
+        return rep
 
     def export_csv(self) -> Raw:
         book = self._book()
@@ -486,7 +500,18 @@ class TerminalApp:
             return {"status": "busy", "error": "A scan is already running. Please wait."}
         self._scan_busy = True
         try:
-            return self._engine().run(force_rank=force_rank, dry_run=dry_run)
+            res = self._engine().run(force_rank=force_rank, dry_run=dry_run)
+            if not dry_run and not self.demo_data and res.get("status") == "ok":
+                try:
+                    score = float(self.deeppocket_radar("1h")["regime"]["score"])
+                except Exception:  # noqa: BLE001
+                    score = None
+                try:
+                    res["shadow"] = shadow_mod.run(self.cfg, self.store, self._feed(), regime_score=score)
+                except Exception as exc:  # noqa: BLE001 - the shadow lab must never break a scan
+                    log.warning("shadow cycle failed: %s", exc)
+                    res["shadow"] = {"error": self.safe(exc)[:160]}
+            return res
         except RuntimeError as exc:  # another process holds the run lock
             return {"status": "busy", "error": self.safe(exc)}
         finally:
@@ -502,11 +527,42 @@ class TerminalApp:
         return Quiet("")
 
     def seed_demo(self) -> None:
-        """Populate the (isolated) demo store so the preview UI has content."""
-        if self.store.read("leaderboard.json", None):
-            return
-        from .synth import FakeFeed
-        Engine(self.cfg, self.store, FakeFeed(dp_mod.WATCHLIST_20[:8]), self._quiet_discord(), None).run(force_rank=True)
+        """Populate the (isolated) demo store so the preview UI has content. Idempotent."""
+        if not self.store.read("leaderboard.json", None):
+            from .synth import FakeFeed
+            ff = FakeFeed(dp_mod.WATCHLIST_20[:8])
+        Engine(self.cfg, self.store, ff, self._quiet_discord(), None).run(force_rank=True)
+        try:
+            autodesk_mod.AutoDesk(self.cfg, self.store, ff, None, demo_data=True).tick(force_open=True)
+        except Exception:  # noqa: BLE001
+            pass
+        book = self.store.read("signals.json", {"history": []})
+        if not any((h.get("meta") or {}).get("synthetic") for h in book.get("history", [])):
+            self._seed_demo_history()
+
+    def _seed_demo_history(self) -> None:
+        """SYNTHETIC closed trades (demo mode only) so Portfolio / Accuracy Lab have something to draw. Flagged in meta."""
+        import numpy as _np
+        rng = _np.random.default_rng(11)
+        now_ms, syms, b = int(time.time() * 1000), dp_mod.WATCHLIST_20[:8], self.cfg.backtest
+        strategies = list(STRATEGIES)[:4]
+
+        def rec(kind: str, i: int, p_win: float, strategy: str, grade: str, meta: dict) -> dict:
+            win = bool(rng.random() < p_win)
+            entry = float(rng.uniform(20, 900)); risk = entry * 0.012
+            created = now_ms - int((i + 1) * 5.5 * 3_600_000)
+            cost = 2 * (b.fee_bps + b.slippage_bps) / 10_000 * entry / risk
+            return {"key": f"{kind}|{syms[i % len(syms)]}|1h|{i}", "symbol": syms[i % len(syms)], "tf": "1h", "strategy": strategy, "origin": "Synthetic",
+                    "side": "LONG" if i % 2 == 0 else "SHORT", "entry": entry, "stop": entry - risk if i % 2 == 0 else entry + risk,
+                    "tp": entry + 2 * risk if i % 2 == 0 else entry - 2 * risk, "atr": risk / 1.5, "bar_ts": created, "grade": grade, "win_rate": 0.0,
+                    "wilson": 0.0, "profit_factor": 0.0, "trades": 0, "created_ms": created, "executed": False, "order_info": {},
+                    "status": "tp" if win else "sl", "result_r": round(b.rr - cost if win else -1 - cost, 3), "closed_ms": created + 3 * 3_600_000, "meta": {**meta, "synthetic": True}}
+
+        book = self.store.read("signals.json", {"open": [], "history": [], "seen": {}})
+        book["history"] = [rec("SYN", i, 0.47, strategies[i % len(strategies)], "B", {}) for i in range(36)] + book.get("history", [])
+        self.store.write("signals.json", book)
+        ideas = [rec("IDEA", i, 0.44 if i % 3 else 0.52, f"idea_tier_{'A' if i % 3 == 0 else 'B'}", "A" if i % 3 == 0 else "B", {"idea": True, "tier": "A" if i % 3 == 0 else "B", "quality": 80 if i % 3 == 0 else 62}) for i in range(45)]
+        self.store.write("shadow.json", {"open": [], "history": ideas, "seen": {}})
 
     def run_selftest(self) -> dict:
         """Diagnostic: full pipeline on synthetic data in a THROWAWAY store (never touches real state)."""
@@ -563,74 +619,14 @@ class TerminalApp:
                 raise HttpError(429, "Please wait a few seconds between Discord posts.")
             self._last_post = now
 
-    def _record_manual_signal(self, sym: str, side: str, entry: float, sl: float, tp: float, tf: str = "1h", strategy: str = "desk_manual") -> dict:
-        now_ms = int(time.time() * 1000)
-        key = f"MANUAL|{sym}|{side}|{now_ms}"
-        risk = abs(entry - sl)
-        sig = Signal(
-            key=key, symbol=sym, tf=tf, strategy=strategy, origin="FutureAdmiral",
-            side=side, entry=round(entry, 8), stop=round(sl, 8), tp=round(tp, 8),
-            atr=round(risk / 1.5, 8) if risk > 0 else 0.0,
-            bar_ts=now_ms, grade="A", win_rate=0.0, wilson=0.0, profit_factor=0.0,
-            trades=0, created_ms=now_ms, executed=False, status="open",
-        )
-        with self.store.lock():
-            book = self.store.read("signals.json", {"open": [], "history": [], "seen": {}})
-            book["open"] = [r for r in book.get("open", []) if not (r.get("symbol") == sym and r.get("strategy") == strategy)]
-            book["open"].append(sig.to_dict())
-            self.store.write("signals.json", book)
-        return sig.to_dict()
-
-    @staticmethod
-    def _validate_levels(side: str, entry: float, sl: float, tp: float | None = None) -> None:
-        if side == "LONG":
-            if sl >= entry:
-                raise HttpError(400, "For a LONG trade, Stop Loss must be strictly below Entry.")
-            if tp is not None and tp > 0 and tp <= entry:
-                raise HttpError(400, "For a LONG trade, Take Profit must be strictly above Entry.")
-        else:
-            if sl <= entry:
-                raise HttpError(400, "For a SHORT trade, Stop Loss must be strictly above Entry.")
-            if tp is not None and tp > 0 and tp >= entry:
-                raise HttpError(400, "For a SHORT trade, Take Profit must be strictly below Entry.")
-
     def track_signal(self, body: dict) -> dict:
-        sym = valid_symbol(body.get("symbol"))
-        side = "SHORT" if str(body.get("side", "LONG")).upper() == "SHORT" else "LONG"
-        entry = to_float(body.get("entry"), "entry", lo=1e-12)
-        sl = to_float(body.get("sl"), "sl", lo=1e-12)
-        tp = to_float(body.get("tp2") or body.get("tp1") or body.get("tp"), "tp", lo=1e-12)
-        self._validate_levels(side, entry, sl, tp)
-        tf = valid_tf(body.get("tf") or "1h")
-        rec = self._record_manual_signal(sym, side, entry, sl, tp, tf=tf)
-        return {"ok": True, "signal": rec, "detail": f"{sym} {side} added to Active Open Signals & Portfolio tracker."}
+        rec = journal.record_manual(self.store, body, "desk")
+        return {"ok": True, "signal": rec, "detail": f"{rec['symbol']} {rec['side']} added to your manual desk trades (kept out of the engine's accuracy stats)."}
 
     def close_signal(self, body: dict) -> dict:
-        key = clean_text(body.get("key") or "", 120)
-        outcome = str(body.get("outcome") or "tp").lower()
-        if outcome not in ("tp", "sl", "expired"):
-            outcome = "expired"
-        with self.store.lock():
-            book = self.store.read("signals.json", {"open": [], "history": [], "seen": {}})
-            found, remain = None, []
-            for r in book.get("open", []):
-                if r.get("key") == key and found is None:
-                    found = dict(r)
-                else:
-                    remain.append(r)
-            if not found:
-                raise HttpError(404, "Open signal not found.")
-            risk = abs(float(found["entry"]) - float(found["stop"])) or 1.0
-            rr = abs(float(found["tp"]) - float(found["entry"])) / risk
-            res_r = round(rr, 2) if outcome == "tp" else (-1.0 if outcome == "sl" else 0.0)
-            found["status"] = outcome
-            found["result_r"] = res_r
-            found["closed_ms"] = int(time.time() * 1000)
-            book["open"] = remain
-            book.setdefault("history", []).append(found)
-            book["history"] = book["history"][-400:]
-            self.store.write("signals.json", book)
-        return {"ok": True, "closed": found, "detail": f"Closed {found['symbol']} ({outcome.upper()} {res_r:+.2f}R)."}
+        found = journal.close_manual(self.store, str(body.get("key") or ""), str(body.get("outcome") or "tp").lower(), self.cfg.backtest)
+        r = found["result_r"]
+        return {"ok": True, "closed": found, "detail": f"Closed {found['symbol']} ({found['status'].upper()} {r:+.2f}R, self-reported)."}
 
     def send_trade_ticket_discord(self, body: dict) -> dict:
         self._discord_gate()
@@ -638,10 +634,15 @@ class TerminalApp:
         side = "SHORT" if str(body.get("side", "LONG")).upper() == "SHORT" else "LONG"
         entry, sl = to_float(body.get("entry"), "entry", lo=1e-12), to_float(body.get("sl"), "sl", lo=1e-12)
         tp1, tp2 = to_float(body.get("tp1"), "tp1", 0.0, lo=0), to_float(body.get("tp2"), "tp2", 0.0, lo=0)
-        self._validate_levels(side, entry, sl, tp2 or tp1 or None)
         rr = to_float(body.get("rr"), "rr", 0.0, lo=0, hi=1000)
         risk_usd, pos_usd = to_float(body.get("risk_usd"), "risk_usd", 0.0, lo=0), to_float(body.get("pos_usd"), "pos_usd", 0.0, lo=0)
         lev = to_float(body.get("leverage"), "leverage", 1.0, lo=1, hi=125)
+        tracked, track_err = None, None
+        if body.get("track", True) and (tp2 > 0 or tp1 > 0):
+            try:
+                tracked = journal.record_manual(self.store, {**body, "symbol": sym, "side": side, "entry": entry, "sl": sl, "tp1": tp1, "tp2": tp2}, "desk")
+            except HttpError as exc:
+                track_err = exc.message
         note = clean_text(body.get("note") or "Future Admiral × Northline Apex Desk Setup", 900)
         embed = {"title": f"🎯 {side} {sym} — Future Admiral Desk Setup", "color": 0x10B981 if side == "LONG" else 0xF43F5E, "description": note,
                  "fields": [{"name": "Entry", "value": f"`{entry:.6g}`", "inline": True}, {"name": "Stop Loss", "value": f"`{sl:.6g}`", "inline": True},
@@ -649,10 +650,9 @@ class TerminalApp:
                             {"name": "TP2", "value": f"`{tp2:.6g}`", "inline": True},
                             {"name": "Sizing", "value": f"`${pos_usd:,.0f}` @ `{lev:g}x` (risk `${risk_usd:,.2f}`)", "inline": True}]}
         ok = Discord(self.cfg.discord_webhook).post(embed)
-        tracked = None
-        if body.get("track", True) and (tp2 > 0 or tp1 > 0):
-            tracked = self._record_manual_signal(sym, side, entry, sl, tp2 or tp1, tf=valid_tf(body.get("tf") or "1h"))
-        return {"ok": ok, "tracked": bool(tracked), "detail": "Trade setup posted to Discord & added to Active Open Signals!" if ok else "Discord webhook failed (still tracked locally)."}
+        detail = ("Trade setup posted to Discord" if ok else "Discord webhook failed") + (
+            " and tracked in your manual desk trades." if tracked else (f" (not tracked: {track_err})." if track_err else "."))
+        return {"ok": ok, "tracked": bool(tracked), "detail": detail}
 
     def send_discord_briefing(self) -> dict:
         self._discord_gate()
@@ -697,6 +697,33 @@ class TerminalApp:
         self.cache.clear()
         return {"ok": True, "updated": changed, "env_status": self.overview()["env_status"]}
 
+    # ---- Autonomous Paper/Demo Quant Desk (v7.0)
+    def _autodesk(self) -> autodesk_mod.AutoDesk:
+        d = None if self.demo_data else Discord(self.cfg.discord_webhook)
+        return autodesk_mod.AutoDesk(self.cfg, self.store, self._feed(), d, demo_data=self.demo_data)
+
+    def autodesk_state(self) -> dict:
+        return self._autodesk().get_state(live_mtm=True)
+
+    def autodesk_tick(self, force_open: bool = False) -> dict:
+        return self._autodesk().tick(force_open=force_open)
+
+    def autodesk_config(self, body: dict) -> dict:
+        return self._autodesk().update_config(body or {})
+
+    def autodesk_close(self, body: dict) -> dict:
+        pid = clean_text((body or {}).get("id") or "", 100)
+        if not pid:
+            raise HttpError(400, "Missing position id.")
+        try:
+            return self._autodesk().close_manual_position(pid)
+        except KeyError:
+            raise HttpError(404, "Open position not found.") from None
+
+    def autodesk_reset(self, body: dict) -> dict:
+        eq = to_float((body or {}).get("initial_equity"), "initial_equity", 1000.0, lo=50.0, hi=1_000_000.0)
+        return self._autodesk().reset_wallet(eq)
+
     # ---- routing
     def api_get(self, path: str, q: Callable[[str, str | None], str | None]) -> dict | Raw:
         force = (q("refresh", "0") or "0") in ("1", "true", "yes")
@@ -711,9 +738,11 @@ class TerminalApp:
             "/api/deeppocket": lambda: self.deeppocket_radar(q("tf", "1h") or "1h", force),
             "/api/watchlist": lambda: self.watchlist_desk(force),
             "/api/derivatives": lambda: self.derivatives_liquidity(force),
-            "/api/analytics": self.analytics,
+            "/api/analytics": lambda: self.analytics(q("scope", "engine") or "engine"),
+            "/api/accuracy": self.accuracy,
             "/api/correlation": lambda: self.correlation(q("tf", "1h") or "1h", force),
             "/api/export.csv": self.export_csv,
+            "/api/autodesk": self.autodesk_state,
             "/api/audit": lambda: {"entries": self.audit.tail(60)},
         }
         fn = routes.get(path)
@@ -756,9 +785,42 @@ class TerminalApp:
             return audited("discord_briefing", self.send_discord_briefing)
         if path == "/api/selftest":
             return audited("selftest", self.run_selftest)
+        if path == "/api/autodesk/tick":
+            return audited("autodesk_tick", lambda: self.autodesk_tick(bool(body.get("force_open", True))))
+        if path == "/api/autodesk/config":
+            return audited("autodesk_config", lambda: self.autodesk_config(body))
+        if path == "/api/autodesk/close":
+            return audited("autodesk_close", lambda: self.autodesk_close(body), str(body.get("id", ""))[:30])
+        if path == "/api/autodesk/reset":
+            return audited("autodesk_reset", lambda: self.autodesk_reset(body), str(body.get("initial_equity", 1000)))
         if path == "/api/auth/verify":
             return {"ok": True}
         raise HttpError(404, "Not found.")
+
+    def start_auto_scan(self, minutes: int) -> bool:
+        """Optional background scanner for a terminal that stays open. Off by default (config [live] auto_scan_minutes)."""
+        if minutes < 5 or self.demo_data or self.guard.readonly:
+            return False
+        self.auto_scan_minutes = int(minutes)
+        self._auto_stop = threading.Event()
+
+        def loop() -> None:
+            while not self._auto_stop.wait(minutes * 60):
+                try:
+                    self.audit.write("auto_scan", True, "scheduler", f"every {minutes} min")
+                    res = self.run_scan(False, False)
+                    log.info("auto-scan: %s signals=%s", res.get("status"), res.get("signals"))
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("auto-scan failed: %s", exc)
+                    self.audit.write("auto_scan", False, "scheduler", self.safe(exc)[:200])
+
+        threading.Thread(target=loop, daemon=True, name="apex-autoscan").start()
+        return True
+
+    def stop_auto_scan(self) -> None:
+        ev = getattr(self, "_auto_stop", None)
+        if ev:
+            ev.set()
 
     def build_cloud_site(self, out_dir: str | Path = "site") -> dict:
         from .cloud import build_cloud_site
@@ -804,22 +866,18 @@ def make_handler(app: TerminalApp):
             self._send(status, json.dumps(_clean(payload), separators=(",", ":")).encode("utf-8"), "application/json; charset=utf-8")
 
         def _read_json(self) -> dict:
-            self._body_read = True
             try:
                 length = int(self.headers.get("Content-Length", "0") or 0)
             except ValueError:
                 raise HttpError(400, "Bad Content-Length.") from None
             if length > MAX_JSON_BYTES:
-                if length <= 262_144:
-                    try:
-                        self.rfile.read(length)
-                    except Exception:  # noqa: BLE001
-                        pass
                 raise HttpError(413, "Request body too large.")
             if length <= 0:
                 return {}
             try:
-                data = json.loads(self.rfile.read(length).decode("utf-8"))
+                raw_body = self.rfile.read(length)
+                self._body_read = True
+                data = json.loads(raw_body.decode("utf-8"))
             except (ValueError, UnicodeDecodeError):
                 raise HttpError(400, "Body must be valid JSON.") from None
             if not isinstance(data, dict):
@@ -891,7 +949,7 @@ def make_handler(app: TerminalApp):
         def _deny(self) -> None:
             try:
                 cl = int(self.headers.get("Content-Length", "0") or 0)
-                if 0 < cl <= MAX_JSON_BYTES:
+                if 0 < cl <= 262_144:
                     self.rfile.read(cl)
             except Exception:  # noqa: BLE001
                 pass
@@ -937,19 +995,12 @@ def serve(cfg: Settings, host: str = "127.0.0.1", port: int = 43123, open_browse
         target = url + (f"/#token={urllib.parse.quote(token)}" if token and is_loopback(host) else "")
         threading.Timer(0.8, lambda: webbrowser.open(target)).start()
     try:
-        auto_mins = int(cfg.live.get("auto_scan_minutes", 30) or 0)
-        if not demo_data and not readonly and auto_mins >= 5:
-            def _auto_loop():
-                while True:
-                    time.sleep(auto_mins * 60)
-                    try:
-                        log.info("Background auto-scan triggered (every %dm)...", auto_mins)
-                        app.run_scan(force_rank=False, dry_run=False)
-                    except Exception as exc:  # noqa: BLE001
-                        log.warning("Background auto-scan error: %s", exc)
-            threading.Thread(target=_auto_loop, daemon=True, name="apex-autoscan").start()
+        mins = int(cfg.live.get("auto_scan_minutes", 0) or 0)
+        if app.start_auto_scan(mins):
+            print(f"  background auto-scan every {mins} min (config [live] auto_scan_minutes; 0 = off)", flush=True)
         server.serve_forever()
     except KeyboardInterrupt:
         print(f"\nShutting down Northline Apex {__version__}...", flush=True)
     finally:
+        app.stop_auto_scan()
         server.server_close()

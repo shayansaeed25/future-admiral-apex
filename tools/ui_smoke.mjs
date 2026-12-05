@@ -42,7 +42,7 @@ ok(await until(() => $("k-sel").textContent !== "—" && $("k-sel").textContent 
 ok(await until(() => rows("cmd-setups-body") > 0), "qualified setups table has rows");
 ok(!d.querySelector("[onclick],[oninput],[onchange]"), "no inline event handlers in DOM");
 if (mode === "cloud") {
-  ok(!$("mode-ribbon").hidden && /cloud/i.test($("mode-ribbon").textContent), "cloud ribbon visible");
+  ok(!$("mode-ribbon").hidden && /cloud|snapshot/i.test($("mode-ribbon").textContent), "cloud ribbon visible (fresh or stale notice)");
   ok($("btn-briefing").disabled, "local-only discord briefing disabled in cloud mode");
 }
 if (mode === "live") ok(/DEMO MODE/.test($("mode-ribbon").textContent), "demo ribbon visible");
@@ -79,6 +79,52 @@ if (mode !== "cloud") {
   }
 }
 
+// ---- accuracy lab + ideas strip
+const hasAcc = mode !== "cloud" || !!(await (await fetch(base + "/data/snapshot.json")).json()).accuracy;
+if (hasAcc) {
+  await tab("accuracy", () => rows("acc-engine") >= 1 && rows("acc-ideas") === 2 && $("acc-kpis").querySelectorAll(".kpi").length === 5, "accuracy lab renders engine + idea tables");
+  ok(/break.?even/i.test($("acc-notes").textContent), "accuracy notes explain break-even");
+  ok(d.querySelector("#acc-engine .ci") !== null, "confidence-interval bars drawn");
+} else {
+  await tab("accuracy", () => /next cloud scan/i.test($("acc-engine").textContent), "old snapshot without accuracy shows a friendly waiting message");
+}
+if (mode === "live") ok(/DEMO DATA/.test($("acc-notes").textContent), "demo accuracy data is labelled synthetic");
+ok(!/seedha|jabardasti|BUY LONG|SELL SHORT/i.test($("actionable-strip").textContent + d.querySelector("#tab-cmd").textContent), "no imperative trade-advice wording");
+w.switchTab("cmd");
+
+// ---- manual trades are separate from engine accuracy
+if (mode !== "cloud") {
+  w.selectSymbol("ETHUSDT"); await sleep(600);
+  $("tt-entry").value = "100"; $("tt-sl").value = "98"; $("tt-tp1").value = "102"; $("tt-tp2").value = "104";
+  $("tt-sl").value = "105"; await A().trackTicket();
+  ok(/stop must be below/i.test($("toasts").textContent), "wrong-side levels rejected before any request");
+  $("tt-sl").value = "98"; await A().trackTicket(); await sleep(900);
+  ok(/MANUAL/.test($("cmd-open-body").textContent), "tracked trade shows a MANUAL badge");
+  ok(/AUTO/.test($("cmd-open-body").textContent) || $("cmd-open-body").querySelectorAll("tr").length === 1, "engine signals are not hand-closable");
+  $("cmd-open-body").querySelector('[data-act="closeSig"][data-out="sl"]').click(); await sleep(900);
+  ok(/MANUAL/.test($("hist-body").textContent), "closed manual trade appears in history with its badge");
+  $("pf-scope").value = "manual"; await w.loadAnalytics(); await sleep(300);
+  ok(/Closed trades/i.test($("pf-kpis").textContent) && $("pf-kpis").querySelector(".kpi-val").textContent.trim() === "1", "portfolio scope 'manual' counts only the hand-tracked trade");
+  $("pf-scope").value = "engine"; await w.loadAnalytics();
+}
+
+// ---- cloud: GitHub trigger is least-privilege and never writes the journal
+if (mode === "cloud") {
+  $("in-gh-repo").value = "me/repo"; $("in-gh-token").value = "ghp_" + "a".repeat(36); A().saveCloudRemote();
+  ok(/Classic tokens/.test($("toasts").textContent), "classic GitHub tokens are refused");
+  $("in-gh-token").value = "github_pat_" + "A".repeat(30); $("in-gh-remember").checked = false; A().saveCloudRemote();
+  ok(w.sessionStorage.getItem("na_gh_token") && !w.localStorage.getItem("na_gh_token_saved"), "token is kept in sessionStorage unless 'remember' is ticked");
+  const calls = [], orig = w.fetch;
+  w.fetch = (u, o = {}) => String(u).includes("api.github.com") ? (calls.push([String(u), o]), Promise.resolve({ status: 204 })) : orig(u, o);
+  w.selectSymbol("SOLUSDT"); $("tt-entry").value = "100"; $("tt-sl").value = "98"; $("tt-tp1").value = "102"; $("tt-tp2").value = "104";
+  await A().trackTicket(); await sleep(200);
+  ok(calls.length === 1 && calls[0][0].endsWith("/actions/workflows/scan.yml/dispatches") && calls[0][1].method === "POST", "manual trade is sent through workflow_dispatch");
+  const sent = JSON.parse(calls[0][1].body);
+  ok(sent.inputs && JSON.parse(sent.inputs.manual_signal).symbol === "SOLUSDT", "dispatch carries the validated trade JSON");
+  ok(!calls.some(c => c[1].method === "PUT") && !calls.some(c => /contents/.test(c[0])), "the browser never writes files into the repository");
+  w.fetch = orig;
+}
+
 // ---- command palette + shortcuts
 d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
 ok(!$("palette").hidden, "Ctrl+K opens palette");
@@ -107,6 +153,11 @@ ok(w.__pwn === 0, "no script executed from hostile data");
 ok(!d.querySelector('img[src="x"], svg[onload]'), "hostile markup was escaped, not parsed");
 const a = d.querySelector("#dp-news a"); ok(a && a.getAttribute("href") === "#", "javascript: news link neutralised");
 w.renderRadar({ ...S().radar });                               // restore
+if (S().accuracy && hasAcc) {
+  w.renderAccuracy({ ...S().accuracy, notes: [evil], engine: [{ strategy: evil, n: 30, wins: 20, win_rate: .66, ci_low: .5, ci_high: .8, avg_r: .3, total_r: 9, verdict: evil, vs_backtest: evil, backtest_win_rate: .5 }] });
+  w.renderActionableStrip(); await sleep(200);
+  ok(w.__pwn === 0 && !d.querySelector('#tab-accuracy img'), "hostile strategy names / notes stay inert in the Accuracy Lab");
+}
 
 console.log(errors.length ? "\nRuntime errors:\n - " + errors.join("\n - ") : "\n  ok  no runtime errors / console.error");
 if (errors.length) fails.push("runtime errors");

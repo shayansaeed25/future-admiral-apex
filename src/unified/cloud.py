@@ -54,7 +54,8 @@ def build_cloud_site(app, out_dir: str | Path = "site") -> dict:
     ov["mode"], ov["readonly"], ov["auth_required"] = "CLOUD_PAGES", True, False
     if not publish_journal and ov:
         ov["signals"] = {"open": [], "history": []}
-    analytics = section("analytics", app.analytics)
+    analytics = section("analytics", lambda: app.analytics("engine"))
+    accuracy = section("accuracy", app.accuracy)
     if analytics and not publish_journal:
         for k in ("by_symbol", "by_strategy", "by_side", "by_tf", "equity_curve"):
             analytics[k] = []
@@ -70,11 +71,20 @@ def build_cloud_site(app, out_dir: str | Path = "site") -> dict:
         "derivatives": section("derivatives", lambda: app.derivatives_liquidity(True)),
         "correlation": section("correlation", lambda: app.correlation("1h", True)),
         "analytics": analytics,
+        "accuracy": accuracy,
+        "autodesk": section("autodesk", app.autodesk_state),
     }
     (out / "data" / "snapshot.json").write_text(json.dumps(_clean(snap), separators=(",", ":")), encoding="utf-8")
     book = app.store.read("signals.json", {"open": [], "history": []})
     csv_text = an.signals_csv(book.get("open", []), book.get("history", [])) if publish_journal else an.signals_csv([], [])
     (out / "data" / "signals.csv").write_text(csv_text, encoding="utf-8-sig")
+
+    # GitHub Pages cannot send response headers, so the same policy is also embedded as a <meta> tag (Cloudflare uses _headers).
+    index = out / "index.html"
+    html = index.read_text(encoding="utf-8")
+    meta = f'<meta http-equiv="Content-Security-Policy" content="{csp(cloud=True, meta=True)}">'
+    if "Content-Security-Policy" not in html:
+        index.write_text(html.replace("<head>", "<head>\n" + meta, 1), encoding="utf-8")
 
     # Cloudflare Pages hardening
     hdr = ["/*"] + [f"  {k}: {v}" for k, v in security_headers(cloud=True).items()] + ["/data/*", "  Cache-Control: no-store", ""]

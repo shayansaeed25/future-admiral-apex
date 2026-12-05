@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 import tempfile
 from contextlib import contextmanager
 from pathlib import Path
@@ -54,22 +55,36 @@ class Store:
                 os.unlink(tmp)
 
     @contextmanager
-    def lock(self):
-        """Exclusive run lock (POSIX flock / Windows msvcrt). A second run fails fast instead of waiting."""
-        fh = open(self.path(".lock"), "w")
+    def lock(self, timeout: float = 0.0):
+        """Exclusive run lock (POSIX flock / Windows msvcrt).
+
+        timeout=0 fails fast (scheduled runs skip when another run is active); a positive timeout polls, which is what
+        short UI actions (tracking a trade) use so they do not fail just because a scan is in progress.
+        """
+        path = self.path(".lock")
+        fh = open(path, "a+")
         locked = False
         try:
-            fh.write("0")
-            fh.flush()
-            fh.seek(0)
             try:
-                if fcntl:
-                    fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                elif msvcrt:
-                    msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
-                locked = True
+                if os.path.getsize(path) == 0:
+                    fh.write("0")
+                    fh.flush()
             except OSError:
-                raise RuntimeError("Another run holds the lock; skipping this run.")
+                pass
+            fh.seek(0)
+            deadline = time.monotonic() + max(0.0, timeout)
+            while True:
+                try:
+                    if fcntl:
+                        fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    elif msvcrt:
+                        msvcrt.locking(fh.fileno(), msvcrt.LK_NBLCK, 1)
+                    locked = True
+                    break
+                except OSError:
+                    if time.monotonic() >= deadline:
+                        raise RuntimeError("Another run holds the lock; skipping this run.") from None
+                    time.sleep(0.25)
             yield
         finally:
             if locked:

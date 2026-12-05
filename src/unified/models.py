@@ -75,10 +75,7 @@ class Signal:
     status: str = "open"   # open | tp | sl | expired
     result_r: float | None = None
     closed_ms: int | None = None
-    tp1: float | None = None
-    confluence: int = 0
-    regime_score: float | None = None
-    regime_label: str = ""
+    meta: dict[str, Any] = field(default_factory=dict)   # free-form: {"manual": True} / {"tier": "A", "quality": 78, ...}
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -86,3 +83,15 @@ class Signal:
     @property
     def risk(self) -> float:
         return abs(self.entry - self.stop)
+
+    @property
+    def is_manual(self) -> bool:
+        return is_manual(self.to_dict())
+
+
+MANUAL_PREFIXES = ("MANUAL|", "CLOUD|")
+
+
+def is_manual(rec: dict[str, Any]) -> bool:
+    """True for desk / cloud-UI trades the user tracked by hand (never part of the engine's accuracy numbers)."""
+    return str(rec.get("key", "")).startswith(MANUAL_PREFIXES) or rec.get("strategy") == "desk_manual" or bool((rec.get("meta") or {}).get("manual"))

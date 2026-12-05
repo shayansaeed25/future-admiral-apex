@@ -106,10 +106,44 @@ def cmd_scan(a, cfg):
     except RuntimeError as exc:   # lock held
         print(f"skipped: {exc}")
         return 0
+    if not a.dry_run and not getattr(a, "no_shadow", False) and run.get("status") == "ok":
+        try:                                                  # paper-track screener ideas so their accuracy can be measured
+            from . import shadow
+            run["shadow"] = shadow.run(cfg, store, eng.feed)
+        except Exception as exc:  # noqa: BLE001
+            run["shadow"] = {"error": str(exc)[:160]}
+    if not a.dry_run and cfg.autodesk.get("enabled", True) and run.get("status") == "ok":
+        try:
+            from .autodesk import AutoDesk
+            ad_st = AutoDesk(cfg, store, eng.feed, eng.discord).tick()
+            run["autodesk"] = {"equity": ad_st["wallet"]["equity"], "open": len(ad_st["open_positions"]),
+                               "closed": len(ad_st["closed_trades"]), "pnl": ad_st["wallet"]["realized_pnl"]}
+        except Exception as exc:  # noqa: BLE001
+            run["autodesk"] = {"error": str(exc)[:160]}
     print(json.dumps({k: v for k, v in run.items() if k != "new"}, indent=1))
     for s in run.get("new", []):
         print(f"  {s['side']:<5} {s['symbol']:<10} {s['tf']:<3} {s['strategy']:<18} entry {s['entry']:.6g} sl {s['stop']:.6g} tp {s['tp']:.6g}")
     return 1 if run.get("status") == "error" else 0
+
+
+def cmd_track_manual(a, cfg):
+    """Record a hand-picked trade. Used by the 'Run workflow' button (manual_signal input); validated like the web API."""
+    from . import journal
+    from .security import HttpError
+    raw = a.json or os.environ.get(a.env or "", "")
+    if not raw.strip():
+        print("nothing to track")
+        return 0
+    try:
+        body = json.loads(raw)
+        if not isinstance(body, dict):
+            raise ValueError("JSON object expected")
+        rec = journal.record_manual(Store(cfg.state_dir), body, "cloud")
+    except (ValueError, HttpError) as exc:
+        print(f"rejected: {getattr(exc, 'message', exc)}", file=sys.stderr)
+        return 1
+    print(f"tracked {rec['symbol']} {rec['side']} entry {rec['entry']:.6g} sl {rec['stop']:.6g} tp {rec['tp']:.6g}")
+    return 0
 
 
 def cmd_rank(a, cfg):
@@ -175,6 +209,8 @@ def cmd_check(a, cfg):
 
 def cmd_cloud_build(a, cfg):
     app = web_mod.TerminalApp(cfg, demo_data=a.demo_data, config_path=a.config)
+    if a.demo_data:
+        app.seed_demo()
     res = app.build_cloud_site(a.out)
     print(f"built cloud site -> {res['out_dir']} ({len(res['files'])} files)")
     if res["errors"]:
@@ -189,6 +225,17 @@ def cmd_report(a, cfg):
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(report_mod.build(Store(cfg.state_dir)))
     print(f"wrote {out}")
+    return 0
+
+
+def cmd_autodesk(a, cfg):
+    from .autodesk import AutoDesk
+    eng, store = _build(cfg)
+    desk = AutoDesk(cfg, store, eng.feed, eng.discord)
+    st = desk.reset_wallet(a.reset) if a.reset is not None else desk.tick(force_open=True)
+    w, s = st["wallet"], st.get("stats", {})
+    print(f"Auto-Desk Equity: ${w['equity']:,.2f} (Realized {w['realized_pnl']:+.2f} | Unrealized {w['unrealized_pnl']:+.2f}) · "
+          f"Open: {len(st['open_positions'])} · Closed: {s.get('total_trades', 0)} · WR: {s.get('win_rate', 0):.1f}%")
     return 0
 
 
@@ -250,6 +297,11 @@ def main(argv=None) -> int:
     s.add_argument("--allow-host", action="append", help="extra Host header to accept when no token is set (repeatable)")
     s.set_defaults(fn=cmd_serve)
 
+    s = sub.add_parser("track-manual", help="record a hand-picked trade (JSON) in the manual desk journal")
+    s.add_argument("--json", default="", help="trade as JSON: {symbol, side, entry, sl, tp, tf}")
+    s.add_argument("--env", default="", help="name of an environment variable holding that JSON (safer in CI)")
+    s.set_defaults(fn=cmd_track_manual)
+
     s = sub.add_parser("token", help="generate an access token for remote exposure")
     s.add_argument("--save", action="store_true", help="store it as APEX_ACCESS_TOKEN in .env (reuses an existing one)")
     s.set_defaults(fn=cmd_token)
@@ -259,6 +311,7 @@ def main(argv=None) -> int:
     s = sub.add_parser("scan", help="rank if needed, find signals, notify, trade demo")
     s.add_argument("--dry-run", action="store_true", help="no Discord, no orders, no state writes")
     s.add_argument("--force-rank", action="store_true")
+    s.add_argument("--no-shadow", action="store_true", help="skip paper-tracking of screener ideas")
     s.set_defaults(fn=cmd_scan)
 
     s = sub.add_parser("rank", help="rebuild the leaderboard and print it")
@@ -283,6 +336,10 @@ def main(argv=None) -> int:
     s = sub.add_parser("report", help="write the static HTML report")
     s.add_argument("--out", default="site/report.html")
     s.set_defaults(fn=cmd_report)
+
+    s = sub.add_parser("autodesk", help="run one Autonomous Paper/Demo Quant Desk cycle")
+    s.add_argument("--reset", type=float, default=None, help="reset virtual demo wallet to this USDT amount")
+    s.set_defaults(fn=cmd_autodesk)
 
     s = sub.add_parser("loop", help="run scan every N minutes (VPS / Docker)")
     s.add_argument("--every", type=float, default=30.0)

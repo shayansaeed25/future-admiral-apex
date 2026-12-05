@@ -49,7 +49,8 @@ symbol_cooldown_hours = 6
 signal_expiry_bars = 48
 live_gate_min_trades = 8
 live_gate_min_win_rate = 0.30
-heartbeat = "always"
+heartbeat = "signals"            # only ping Discord on real signals or errors (stops empty 30m spam)
+auto_scan_minutes = 0              # >=5 makes an open local terminal scan by itself (also sends Discord alerts). 0 = off. Your GitHub Action already scans 24/7.
 
 [execution]                      # Binance demo only. Live trading is not implemented on purpose.
 enabled = false                  # or EXECUTE=true
@@ -63,3 +64,18 @@ daily_loss_pct = 0.03
 
 [cloud]                              # static Cloudflare Pages / GitHub Actions dashboard
 publish_journal = true               # false = hide per-trade rows (open/closed signals, CSV) from the PUBLIC site
+
+[autodesk]                           # Autonomous 24/7 Paper / Demo Quant Desk (both LONG & SHORT)
+enabled = true                       # automatically opens & closes paper trades on live prices
+timeframe = "15m"                    # 5m, 15m, 30m, or 1h
+initial_equity = 1000.0              # starting demo USDT wallet
+risk_per_trade_pct = 1.5             # % of wallet risked per trade
+max_leverage = 5                     # max isolated leverage (1-15x)
+max_open_positions = 5               # max concurrent open demo positions
+max_same_side = 3                    # max concurrent longs or shorts
+partial_tp_r = 1.2                   # scale 50% at 1.2R and move SL to breakeven
+rr = 2.2                             # final TP multiple of risk
+max_hold_bars = 32                   # time-stop bars
+daily_loss_pct = 0.06                # daily drawdown circuit breaker (6%)
+min_edge_score = 0.015               # minimum Capital Turnover score to enter
+notify_discord = true                # post Auto-Desk OPEN / CLOSE alerts to Discord

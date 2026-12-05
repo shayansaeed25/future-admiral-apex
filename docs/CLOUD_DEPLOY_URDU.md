@@ -1,26 +1,24 @@
-# 24/7 Free Cloud Setup: GitHub Actions + Cloudflare Pages
+# 24/7 Free Cloud: GitHub Actions + GitHub Pages
 
-PC band ho tab bhi phone par dashboard milta hai. Har 30 minute GitHub Actions scan karta hai, `site/` rebuild hota hai,
-aur Cloudflare Pages us ko publish kar deta hai. **Yeh site read-only hai** — scan/settings sirf aap ke local terminal se hoti hain.
+PC band ho tab bhi phone par dashboard milta hai. Har 30 minute GitHub Actions scan karta hai, `docs/` rebuild hota hai, aur GitHub Pages publish karta hai.
 
-## Step 1: GitHub (1 baar, 2 minute)
-1. [github.com](https://github.com) → **New repository** (naam `northline-apex`, **Private**).
-2. ZIP extract kar ke saari files (`.github` folder samet) upload/push karein.
-3. **Settings → Secrets and variables → Actions** mein keys dalein: `DISCORD_WEBHOOK_URL` (zaroori nahi lekin acha), aur optional `CRYPTOETF_API_KEY`, `OPENROUTER_API_KEY`/`GOOGLE_API_KEY`, `BINANCE_API_KEY`/`BINANCE_API_SECRET` (sirf demo).
-4. **Actions → Northline Apex 24/7 Cloud Scan & Pages Build → Run workflow.**
-   Agar scan fail ho to woh run **commit nahi hota** (purana snapshot safe rehta hai) aur GitHub aap ko email bhejta hai.
+## Setup (1 baar)
+1. Repo mein **Settings → Secrets and variables → Actions**: `DISCORD_WEBHOOK_URL` (+ optional keys).
+2. **Settings → Pages**: Branch `main`, folder **`/docs`**.
+3. **Actions → Northline Apex 24/7 Cloud Scan & Pages Build → Run workflow** (update push karne ke baad ek baar zaroor chalayein).
+   Agar scan fail ho to woh run commit nahi hota; purana snapshot safe rehta hai.
 
-## Step 2: Cloudflare Pages (1 baar, 1 minute)
-**Workers & Pages → Create → Pages → Connect to Git** → apni repo → Build command **khali** → Output directory **`site`** → Deploy.
+## Privacy (BOHAT ZAROORI)
+* **Public repo = public data.** `state/signals.json`, `state/leaderboard.json` aur `docs/data/snapshot.json` repo mein commit hote hain; Public repo mein yeh sab ko nazar aate hain, chahe `publish_journal = false` ho.
+* Private repo rakhein (GitHub Pages ke liye paid plan chahiye) ya site Cloudflare Pages + Access par rakhein.
+* `.env` kabhi commit ya zip mein share na karein.
 
-## Step 3 (BOHAT ZAROORI): privacy
-`*.pages.dev` link **public** hota hai. Jis ke paas link ho woh aap ke signals ka journal dekh sakta hai. Do option:
-* **Journal chhupana:** `config/config.toml` mein `[cloud] publish_journal = false` — open/closed signals aur CSV public site se hat jate hain (sirf market data rehta hai).
-* **Poori site lock karna (free):** Cloudflare Zero Trust → **Access → Applications → Add → Self-hosted** → apni `.pages.dev` domain → policy "Emails ending in / specific emails". Phir sirf aap ka email login kar sakega.
+## Page se "Run Scan" button (optional)
+Settings & Keys → "Run the cloud scan from this page". Sirf **fine-grained token** (is ek repo ke liye, sirf *Actions: Read and write*, expiry 90 din). Classic `ghp_` token reject hota hai. Token default mein sirf is tab mein rehta hai; "Remember" tick karein to device par.
+Page se 📌 Track Trade karne par trade validated `manual_signal` input ke zariye 24/7 engine tak jata hai; browser kabhi repo ki file nahi likhta.
 
-Site par ek ribbon dikhta hai: snapshot kitna purana hai. 90 minute se purana ho to laal warning aati hai (matlab Actions fail ho raha hai).
+## Local PC ko cloud state se milana
+`sync_from_github.bat`: local `state/` ka backup banata hai, phir cloud wali state le leta hai. (Cloud hi asal source hai; do jagah se scan chalane par duplicate Discord alerts aate hain, isliye local auto-scan band rakha gaya hai: `auto_scan_minutes = 0`.)
 
 ## Phone par live terminal (PC chalu rakh kar)
-`start_cloudflare_tunnel.bat` → yeh **Access Key** banata hai, terminal start karta hai, aur `https://….trycloudflare.com` link deta hai.
-Link kholein → Access Key daalein. Bina key ke koi andar nahi ja sakta; 8 ghalat koshishon par 1 minute ka lock lag jata hai.
-Sirf dekhne ke liye (scan/settings band): `python -m unified serve --readonly`.
+`start_cloudflare_tunnel.bat`: Access Key banata hai, terminal start karta hai, `https://....trycloudflare.com` link deta hai. Bina key ke koi andar nahi ja sakta.

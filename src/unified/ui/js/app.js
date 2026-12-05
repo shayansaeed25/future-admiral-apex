@@ -88,7 +88,7 @@ async function loadMeta() {
 }
 async function startApp() {
   await loadMeta();
-  applyModeChrome(); loadOverview(); loadTickers(); loadChart(); loadOrderbook(); connectOrderbookWs(STATE.sym); loadDeepPocket(false); loadDerivatives(false);
+  applyModeChrome(); loadOverview(); loadTickers(); loadChart(); loadOrderbook(); connectOrderbookWs(STATE.sym); loadDeepPocket(false); loadDerivatives(false); loadAccuracy();
   setInterval(loadTickers, NL.cloud ? 15000 : 20000); setInterval(loadOrderbook, 15000);
   const a = pref("auto"); if (a && ["30", "60", "300"].includes(a)) { $("auto-refresh").value = a; ACT.setAutoRefresh($("auto-refresh")); }
   const m = /^#\/(\w+)/.exec(location.hash || ""); if (m) switchTab(m[1]);

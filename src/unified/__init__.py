@@ -1,2 +1,2 @@
-"""Northline Apex Enterprise — Institutional Crypto Terminal."""
-__version__ = "6.0.0"
+"""Northline Apex Enterprise — Autonomous Quant Terminal."""
+__version__ = "7.0.0"

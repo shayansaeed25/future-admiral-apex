@@ -19,6 +19,7 @@ learns your tunnel URL, (3) hostile content in RSS/LLM output rendered in the UI
 | Spreadsheet injection | CSV cells beginning `= + - @` are prefixed with `'` |
 | Discord abuse | `allowed_mentions: none`, 4 s cooldown between posts |
 | Resource abuse | 64 KB body cap, 30 s socket timeout, per-key single-flight cache, validated symbols/timeframes |
+| GitHub token in a public page | Fine-grained, single-repo, Actions-only token; classic tokens refused; `sessionStorage` by default; strict meta CSP (`script-src 'self'`); the page can only call `workflow_dispatch`, never write repository files |
 | Public dashboards | `_headers` (CSP, noindex), `robots.txt`, no env data in the snapshot, optional `[cloud] publish_journal = false` |
 
 ## Deployment rules
@@ -31,3 +32,8 @@ learns your tunnel URL, (3) hostile content in RSS/LLM output rendered in the UI
 
 ## Reporting
 Open a private issue with reproduction steps. Do not include real keys.
+
+## Repository visibility (important)
+`state/signals.json`, `state/leaderboard.json` and `docs/data/snapshot.json` are committed by the scan workflow. In a **public** repository they
+are public regardless of `publish_journal`. Keep the repository private (and accept that GitHub Pages then needs a paid plan) or
+host the dashboard elsewhere (Cloudflare Pages + Access). Never commit `.env`; never zip it to share the project.

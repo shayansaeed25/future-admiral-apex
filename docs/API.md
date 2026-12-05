@@ -16,7 +16,8 @@ Cached endpoints accept `?refresh=1` (rate limited to once per 5 s) and return `
 | GET | `/api/deeppocket?tf=` | regime, ETF flows, news, screener |
 | GET | `/api/watchlist` | 20-pair multi-timeframe desk |
 | GET | `/api/derivatives` | funding, OI, structural liquidity ESTIMATES (see `method`) |
-| GET | `/api/analytics` | forward-test performance statistics |
+| GET | `/api/analytics?scope=engine\|manual\|all` | forward-test statistics (default: engine signals only) |
+| GET | `/api/accuracy` | live vs break-even vs backtest, shadow-tracked idea tiers, verdicts |
 | GET | `/api/correlation?tf=` | log-return correlation matrix + stacked open risk |
 | GET | `/api/export.csv` | signal journal (UTF-8 BOM, formula-safe) |
 | GET | `/api/audit` | last 60 audited actions |
@@ -28,3 +29,6 @@ Cached endpoints accept `?refresh=1` (rate limited to once per 5 s) and return `
 | POST | `/api/signal/discord`, `/api/briefing/discord` | 4 s cooldown (blocked in read-only) |
 | POST | `/api/selftest` | pipeline check on synthetic data in a throw-away store |
 | POST | `/api/auth/verify` | `{ok:true}` when the token is valid |
+
+| POST | `/api/signal/track` | `{symbol, side, entry, sl, tp2?, tp1?, tf?}` hand-tracked trade (flagged manual) |
+| POST | `/api/signal/close` | `{key, outcome: tp\|sl\|expired}` manual trades only; engine signals return 400 |

@@ -204,7 +204,7 @@ class BybitPerps:
     base = "https://api.bybit.com"
     timeout = 7.0
     retries = 1
-    TF_MAP = {"15m": "15", "1h": "60", "4h": "240", "1d": "D"}
+    TF_MAP = {"5m": "5", "15m": "15", "30m": "30", "1h": "60", "4h": "240", "1d": "D"}
 
     def __init__(self, session: requests.Session | None = None, exclude: list[str] | None = None):
         self.s = session or _session()

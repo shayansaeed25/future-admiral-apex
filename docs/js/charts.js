@@ -218,3 +218,87 @@ function connectOrderbookWs(sym) {
     };
   } catch (e) { console.warn("orderbook ws", e); }
 }
+
+
+/* ---------------- v7.0 6-Seed Orbital Strand Ring Canvas ---------------- */
+let RING_PHASE = 0;
+function drawStrandRing(ringData) {
+  const canvas = $("ad-ring-canvas");
+  if (!canvas) return;
+  const rect = canvas.parentElement.getBoundingClientRect();
+  if (rect.width < 60 || rect.height < 60) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = Math.floor(rect.width * dpr);
+  canvas.height = Math.floor(rect.height * dpr);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = rect.width, H = rect.height, cx = W / 2, cy = H / 2;
+  const R = Math.min(W, H) * 0.36;
+  ctx.clearRect(0, 0, W, H);
+
+  const r = ringData || {};
+  const side = r.side || "NEUTRAL";
+  const cons = Number(r.consensus || 0);
+  const seeds = r.seeds || {};
+  const keys = ["momentum", "order_flow", "funding", "open_interest", "liq_map", "volatility"];
+  const labels = ["MOM", "FLOW", "FUND", "OI", "LIQ", "VOL"];
+  const accent = side === "LONG" ? "#0ecb81" : side === "SHORT" ? "#f6465d" : "#f0b90b";
+  const glow = side === "LONG" ? "rgba(14,203,129,.22)" : side === "SHORT" ? "rgba(246,70,93,.22)" : "rgba(240,185,11,.18)";
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, cy, R * 1.12, 0, Math.PI * 2);
+  ctx.strokeStyle = glow; ctx.lineWidth = 14; ctx.stroke();
+
+  const vals = keys.map(k => Number(seeds[k] || 0));
+  for (let s = 0; s < 90; s++) {
+    const a1 = (s / 90) * Math.PI * 2 + RING_PHASE;
+    const v1 = vals[s % 6];
+    const r1 = R * (0.76 + 0.24 * Math.sin(s * 0.7 + RING_PHASE * 2));
+    const a2 = a1 + 1.35 + (v1 / 180);
+    const r2 = R * (0.78 + 0.22 * Math.cos(s * 0.5 - RING_PHASE));
+    ctx.beginPath();
+    ctx.moveTo(cx + Math.cos(a1) * r1, cy + Math.sin(a1) * r1);
+    ctx.quadraticCurveTo(cx + Math.cos((a1 + a2) / 2) * (R * 0.38), cy + Math.sin((a1 + a2) / 2) * (R * 0.38),
+                         cx + Math.cos(a2) * r2, cy + Math.sin(a2) * r2);
+    ctx.strokeStyle = v1 >= 12 ? "rgba(14,203,129,.24)" : v1 <= -12 ? "rgba(246,70,93,.24)" : "rgba(240,185,11,.16)";
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+  }
+
+  ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
+  ctx.strokeStyle = accent; ctx.lineWidth = 2.4; ctx.stroke();
+  ctx.beginPath(); ctx.arc(cx, cy, R * 0.62, 0, Math.PI * 2);
+  ctx.strokeStyle = "rgba(132,142,156,.28)"; ctx.lineWidth = 1.1; ctx.setLineDash([4, 4]); ctx.stroke();
+  ctx.setLineDash([]);
+
+  keys.forEach((k, idx) => {
+    const ang = -Math.PI / 2 + (idx / 6) * Math.PI * 2;
+    const v = Number(seeds[k] || 0);
+    const nx = cx + Math.cos(ang) * R, ny = cy + Math.sin(ang) * R;
+    const nc = v >= 12 ? "#0ecb81" : v <= -12 ? "#f6465d" : "#f0b90b";
+    ctx.beginPath(); ctx.arc(nx, ny, 5.5, 0, Math.PI * 2);
+    ctx.fillStyle = nc; ctx.fill();
+    ctx.strokeStyle = "#0b0e11"; ctx.lineWidth = 1.5; ctx.stroke();
+    const lx = cx + Math.cos(ang) * (R + 22), ly = cy + Math.sin(ang) * (R + 18);
+    ctx.fillStyle = isLight() ? "#334155" : "#cbd5e1";
+    ctx.font = "700 10px 'JetBrains Mono', monospace";
+    ctx.textAlign = "center";
+    ctx.fillText(`${labels[idx]} ${v >= 0 ? "+" : ""}${Math.round(v)}`, lx, ly + 3);
+  });
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = accent;
+  ctx.font = "800 14px 'JetBrains Mono', monospace";
+  ctx.fillText(String(r.verdict || "SCANNING"), cx, cy - 6);
+  ctx.fillStyle = isLight() ? "#0f172a" : "#eaecef";
+  ctx.font = "700 11.5px 'JetBrains Mono', monospace";
+  ctx.fillText(`CONSENSUS ${cons >= 0 ? "+" : ""}${cons.toFixed(1)}`, cx, cy + 12);
+  if (r.p_shrunk != null) {
+    ctx.fillStyle = isLight() ? "#475569" : "#848e9c";
+    ctx.font = "600 10.5px 'JetBrains Mono', monospace";
+    ctx.fillText(`p=${Number(r.p_shrunk).toFixed(2)} · E=${Number(r.ev_usd || 0) >= 0 ? "+" : ""}$${Number(r.ev_usd || 0).toFixed(1)}`, cx, cy + 28);
+  }
+  ctx.restore();
+  RING_PHASE = (RING_PHASE + 0.04) % (Math.PI * 2);
+}

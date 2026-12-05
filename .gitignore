@@ -9,3 +9,4 @@ state/.lock
 state/*.tmp
 state/demo/
 state/audit.log*
+state_backup_*/

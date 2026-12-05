@@ -1,5 +1,26 @@
 # Changelog
 
+## 5.5.0 - Accuracy you can audit (Future Admiral edition)
+### Accuracy / correctness
+* **Fixed forward-test outcome tracking.** The tracker only examined candles that *opened* after a signal was created, so the rest of the first candle (30-60 min on 1h, hours on 4h, almost a day on 1d) was never looked at. Reproduced: a stop hit 10 minutes after creation was recorded as a take-profit (+1.9R). Signals are now evaluated on 5m/15m/1h candles (`tracking.py`), gaps through the stop fill at the open, expiry is time-based.
+* **Manual desk trades no longer pollute engine accuracy.** They are flagged (`MANUAL`), excluded from win rate / expectancy / live-pause logic and from the engine's open-signal caps and cooldowns, and engine signals can no longer be "closed" by hand. Portfolio has an Engine / Manual / Both switch.
+* **New Accuracy Lab** (`/api/accuracy`): live win rate with 90 % Wilson intervals vs break-even and vs each strategy's backtest; screener Tier A/B ideas are shadow-tracked (`shadow.py`) so their real hit rate becomes measurable. Verdicts need 20+ closed trades.
+* Screener targets now use the engine's rule (1R / 2R, stop 1.5 ATR) so the measured plan equals the displayed plan.
+### Security
+* **Removed the browser-to-repository write of `state/signals.json`.** It replaced the journal with a truncated copy (last 80 closed trades, empty `seen`): lost history, duplicate Discord alerts, and an empty journal when `publish_journal=false`. Manual trades now travel as a validated `workflow_dispatch` input handled by `unified track-manual`.
+* GitHub token handling: fine-grained tokens only (classic refused), kept in `sessionStorage` unless "Remember" is ticked, repo/token format validated, precise error messages.
+* GitHub Pages cannot send headers: the strict CSP is now embedded as a `<meta>` tag in the published page; `api.github.com` is allowed only in the cloud build.
+* The unconditional background auto-scan (it ran on every open terminal and posted Discord alerts, duplicating the cloud scanner) is now opt-in: `[live] auto_scan_minutes = 0`; when enabled it is audited and visible in System status.
+* Closing/tracking a trade while a scan runs returned HTTP 500; it now waits up to 20 s, then answers 409. Windows lock file is opened without truncation.
+### Data
+* Kraken funding fallback treated an absolute per-hour amount as a fraction (a unit error that could read as "crowded longs"); now divided by mark price and bounds-checked.
+* Hyperliquid / Kraken / macro fallbacks no longer swallow errors silently; derivative rows carry their venue.
+* `smc_cvd_breakdown` / `deeppocket_whale` descriptions state that no order-flow or wallet data is used.
+### UI
+* Ideas strip: "LONG/SHORT idea" with an evidence line (backtest numbers or "Not backtested" + realised tier results) instead of "seedha dekh kar trade lo". The AI Check button called an undefined action and did nothing: fixed. First-run guide card, updated in-app guide, wording for GitHub Pages.
+### Tooling
+* `unified track-manual`, `--no-shadow`, workflow input `manual_signal`, safer `sync_from_github.bat` (backs up local state, takes the cloud copy). 30 new tests (151 total) and an extended jsdom UI smoke test (accuracy lab, manual trades, GitHub hardening).
+
 ## 5.1.0 - Enterprise hardening release
 ### Security (critical)
 * **Fixed unauthenticated control of the terminal.** v5.0 exposed `/api/settings`, `/api/scan` and Discord posting

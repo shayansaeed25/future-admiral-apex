@@ -27,6 +27,7 @@
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
 <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
 <symbol id="i-command" viewBox="0 0 24 24"><path d="M9 9V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
 </defs></svg>
 <div class="shell">
   <!-- SIDEBAR -->
@@ -35,11 +36,12 @@
       <img class="brand-logo-img" src="assets/logo.png" alt="Future Admiral Investment">
       <div>
         <div class="brand-name">FUTURE ADMIRAL</div>
-        <div class="brand-sub">Northline Apex · <span id="ver-tag">v5.2</span></div>
+        <div class="brand-sub">Northline Apex · <span id="ver-tag">v7.0</span></div>
       </div>
     </div>
     <div class="nav-scroll">
       <div class="nav-group">Market Desk</div>
+      <button class="nav-item" data-tab="autodesk"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-bolt"/></svg></span>⚡ Quant Auto-Desk</span><span class="nav-badge" id="nb-ad">AUTO</span></button>
       <button class="nav-item active" data-tab="cmd"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-bolt"/></svg></span>Command Center</span><span class="nav-badge" id="nb-setups">0</span></button>
       <button class="nav-item" data-tab="watchlist"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-list"/></svg></span>Watchlist Desk</span><span class="nav-badge">20</span></button>
       <button class="nav-item" data-tab="radar"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-radar"/></svg></span>DeepPocket Radar</span><span class="nav-badge" id="nb-regime">—</span></button>
@@ -50,6 +52,7 @@
       <button class="nav-item" data-tab="selector"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-trophy"/></svg></span>Auto-Selector</span><span class="nav-badge">13</span></button>
       <button class="nav-item" data-tab="backtest"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-flask"/></svg></span>Backtest Lab</span></button>
       <button class="nav-item" data-tab="portfolio"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-chart"/></svg></span>Portfolio &amp; Journal</span><span class="nav-badge" id="nb-open">0</span></button>
+      <button class="nav-item" data-tab="accuracy"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-target"/></svg></span>Accuracy Lab</span></button>
       <button class="nav-item" data-tab="risk"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-calc"/></svg></span>Risk Desk</span></button>
 
       <div class="nav-group">System &amp; Cloud</div>
@@ -93,6 +96,158 @@
 
     <main class="content">
       <!-- ==================== TAB 1: COMMAND CENTER ==================== -->
+            <!-- ===================== AUTONOMOUS QUANT PAPER/DEMO DESK (v7.0) ===================== -->
+      <section class="tab-pane" id="tab-autodesk">
+        <div class="ad-hero-grid">
+          <div class="ad-wallet-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">💼 Autonomous Demo Wallet (USDT)</span>
+              <span class="pill green" id="ad-status-pill">AUTO ON</span>
+            </div>
+            <div class="ad-big-pnl mono" id="ad-equity">$1,000.00</div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">
+              <span>Total PnL: <b class="mono" id="ad-tot-pnl">$0.00</b></span>
+              <span>Today: <b class="mono" id="ad-today-pnl">$0.00</b></span>
+              <span>Unrealized: <b class="mono" id="ad-unreal-pnl">$0.00</b></span>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin-top:6px">
+              <span>Margin Used: <b class="mono" id="ad-margin">$0.00</b></span>
+              <span>Max DD: <b class="mono dn" id="ad-dd">0.0%</b></span>
+              <span>PF: <b class="mono cy" id="ad-pf">0.00</b></span>
+              <span>Cycles: <b class="mono" id="ad-ticks">0</b></span>
+            </div>
+          </div>
+
+          <div class="ad-wallet-card">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">⚔️ Long vs Short Performance (Both Directions)</span>
+              <span class="mono" style="font-size:12.5px;font-weight:700" id="ad-wr-txt">WR 0.0% (0W / 0L)</span>
+            </div>
+            <div class="ad-dir-split">
+              <div class="ad-dir-box">
+                <div style="font-size:11px;font-weight:700;color:var(--emerald)">🟢 LONGS</div>
+                <div class="mono up" style="font-size:18px;font-weight:800;margin-top:2px" id="ad-long-pnl">$0.00</div>
+                <div style="font-size:11.5px;color:var(--muted)" id="ad-long-sub">0 trades · 0 wins</div>
+              </div>
+              <div class="ad-dir-box">
+                <div style="font-size:11px;font-weight:700;color:var(--rose)">🔴 SHORTS</div>
+                <div class="mono dn" style="font-size:18px;font-weight:800;margin-top:2px" id="ad-short-pnl">$0.00</div>
+                <div style="font-size:11.5px;color:var(--muted)" id="ad-short-sub">0 trades · 0 wins</div>
+              </div>
+            </div>
+            <div class="ad-wr-bar"><div class="ad-wr-fill" id="ad-wr-fill" style="width:50%"></div></div>
+          </div>
+
+          <div class="ad-wallet-card">
+            <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">🎛️ Autonomous Engine Controls</div>
+            <div class="ad-controls">
+              <select id="ad-tf" class="sel sel-sm" data-change="saveAutoDeskCfg">
+                <option value="5m">5m Scalp</option>
+                <option value="15m" selected>15m Fast</option>
+                <option value="30m">30m Swing</option>
+                <option value="1h">1h Core</option>
+              </select>
+              <select id="ad-lev" class="sel sel-sm" data-change="saveAutoDeskCfg">
+                <option value="2">2x Lev</option>
+                <option value="3">3x Lev</option>
+                <option value="5" selected>5x Lev</option>
+                <option value="8">8x Lev</option>
+                <option value="10">10x Lev</option>
+              </select>
+              <select id="ad-risk" class="sel sel-sm" data-change="saveAutoDeskCfg">
+                <option value="0.5">0.5% Risk</option>
+                <option value="1">1.0% Risk</option>
+                <option value="1.5" selected>1.5% Risk</option>
+                <option value="2">2.0% Risk</option>
+                <option value="3">3.0% Risk</option>
+              </select>
+            </div>
+            <div class="ad-controls" style="margin-top:12px">
+              <button class="btn btn-sm btn-primary" id="btn-ad-tick" data-act="runAutoDeskTick">⚡ Run Cycle Now</button>
+              <button class="btn btn-sm" id="btn-ad-toggle" data-act="toggleAutoDesk">⏸ Pause Auto</button>
+              <button class="btn btn-sm" id="btn-ad-reset" data-act="resetAutoDesk">↺ Reset Wallet</button>
+            </div>
+            <div style="font-size:11px;color:var(--dim);margin-top:8px">Paper/Demo engine · Markov + Bayesian Shrinkage + E[PnL] + Capital Turnover · 24/7 Cloud synced</div>
+          </div>
+        </div>
+
+        <div class="ad-main-grid">
+          <div class="card">
+            <div class="card-hd">
+              <div>
+                <div class="card-title">🧬 6-Seed Strand Ring · Consensus Engine</div>
+                <div class="card-sub">Momentum · Order Flow CVD · Funding · Open Interest · Liquidity Magnet · Volatility</div>
+              </div>
+              <span class="pill amber" id="ad-ring-sym">BTCUSDT</span>
+            </div>
+            <div class="card-bd">
+              <div class="ad-ring-wrap">
+                <div class="ad-seed-list" id="ad-seed-list"></div>
+                <div class="ad-ring-box"><canvas id="ad-ring-canvas"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd">
+              <div>
+                <div class="card-title">🟢 Live Open Positions (Auto-Managed)</div>
+                <div class="card-sub">TP1 (1.2R) scales 50% + SL→BE · Dynamic Edge-Flip exit active</div>
+              </div>
+              <span class="pill cyan" id="ad-open-cnt">0 / 5 open</span>
+            </div>
+            <div class="card-bd">
+              <div class="ad-pos-list" id="ad-pos-list"><div style="color:var(--muted);font-size:13px">No open positions yet — click <b>⚡ Run Cycle Now</b> to scan &amp; open positive-edge trades.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-main-grid">
+          <div class="card">
+            <div class="card-hd">
+              <div>
+                <div class="card-title">📜 Live Decision Log</div>
+                <div class="card-sub">Every OPEN, SKIP (negative edge), TP1+BE scale, EDGE-FLIP, and CLOSE</div>
+              </div>
+              <span class="mono" style="font-size:11.5px;color:var(--dim)" id="ad-log-cnt">0 events</span>
+            </div>
+            <div class="card-bd">
+              <div class="ad-log-list" id="ad-log-list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">📊 Desk Analytics &amp; Turnover Ranker</div>
+              <div class="ad-subtabs">
+                <button class="ad-subtab active" data-act="adSubTab('candidates')" data-adsub="candidates">CANDIDATES</button>
+                <button class="ad-subtab" data-act="adSubTab('coins')" data-adsub="coins">COINS</button>
+                <button class="ad-subtab" data-act="adSubTab('trades')" data-adsub="trades">TRADES</button>
+                <button class="ad-subtab" data-act="adSubTab('equity')" data-adsub="equity">EQUITY</button>
+              </div>
+            </div>
+            <div class="card-bd">
+              <div id="ad-pane-candidates" class="tbl-wrap" style="max-height:310px;overflow-y:auto">
+                <table>
+                  <thead><tr><th>Coin</th><th>Side</th><th>Seeds</th><th>Markov p</th><th>Shrunk p</th><th>E[PnL]</th><th>Score</th><th>Status</th></tr></thead>
+                  <tbody id="ad-cand-body"></tbody>
+                </table>
+              </div>
+              <div id="ad-pane-coins" hidden style="max-height:310px;overflow-y:auto"></div>
+              <div id="ad-pane-trades" hidden class="tbl-wrap" style="max-height:310px;overflow-y:auto">
+                <table>
+                  <thead><tr><th>Coin</th><th>Side</th><th>Entry → Exit</th><th>Reason</th><th>Hold</th><th>Net PnL</th></tr></thead>
+                  <tbody id="ad-trades-body"></tbody>
+                </table>
+              </div>
+              <div id="ad-pane-equity" hidden style="height:280px;background:var(--chart-bg);border:1px solid var(--border);border-radius:10px;padding:10px">
+                <canvas id="ad-eq-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="tab-pane active" id="tab-cmd">
         <!-- INSTANT MARKET PULSE VERDICT (BULLISH vs BEARISH) + COIN LIQUIDITY MAGNET -->
         <div class="pulse-grid">
@@ -129,12 +284,20 @@
           </div>
         </div>
 
-        <!-- CRYSTAL-CLEAR ACTIONABLE TRADE IDEAS (READY TO TAKE NOW) -->
+        <div class="card onboard" id="onboard" hidden>
+          <div class="card-hd"><div><div class="card-title">👋 Start here: 3 steps</div><div class="card-sub">The terminal stays empty until it has ranked the strategies on real market data.</div></div><button class="btn btn-sm" data-act="dismissOnboard">Hide</button></div>
+          <div class="card-bd"><ol class="steps">
+            <li><b>Force Re-Rank</b> (top bar) tests all 13 strategies on your coins. It takes about a minute.</li>
+            <li><b>Run Scan</b> looks for fresh signals from the strategies that passed. Often there are none, and that is normal: the engine waits for quality.</li>
+            <li>Open <b>Accuracy Lab</b> to see how reliable signals have really been. Below about 20 closed trades a win rate means nothing yet.</li>
+          </ol><div class="note">Signals are research candidates, not advice. Use the <b>Risk Desk</b> to size every position and never risk money you cannot lose.</div></div>
+        </div>
+        <!-- TRADE IDEAS WITH EVIDENCE -->
         <div class="card" style="margin-bottom:18px;border-color:var(--border-hi)">
           <div class="card-hd">
             <div>
-              <div class="card-title">🎯 Ready-to-Take Trade Signals (Actionable Now)</div>
-              <div class="card-sub">Seedha dekh kar trade lo — exact Entry, Stop Loss, TP1 &amp; TP2 (click <b>Load in Calculator</b> for exact $ size)</div>
+              <div class="card-title">🎯 Trade Ideas — decision support</div>
+              <div class="card-sub">Every idea shows its evidence. <b>Engine signals</b> passed a backtest and a holdout check. <b>Screener ideas</b> are <b>not backtested</b>; their real hit rate is measured in the <b>Accuracy Lab</b>. Research only, not financial advice.</div>
             </div>
             <span class="pill cyan" id="act-count">Scanning...</span>
           </div>
@@ -466,6 +629,7 @@
 
       <!-- ==================== TAB 7: PORTFOLIO & JOURNAL ==================== -->
       <section class="tab-pane" id="tab-portfolio">
+        <div class="row-gap" style="margin:0 0 12px"><label class="chk">Show: <select id="pf-scope" class="sel-sm" data-change="loadAnalytics"><option value="engine">Engine signals (accuracy)</option><option value="manual">My manual trades</option><option value="all">Both</option></select></label><span style="font-size:12.5px;color:var(--muted)">Manual trades are self-reported and never count toward engine accuracy.</span></div>
         <div class="kpi-grid" id="pf-kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
         <div class="grid-12">
           <div class="card col-8">
@@ -493,6 +657,18 @@
         </div>
       </section>
 
+
+      <section class="tab-pane" id="tab-accuracy">
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-hd"><div><div class="card-title">🎯 Accuracy Lab: what the signals really delivered</div><div class="card-sub">Closed forward trades only (no backtest numbers mixed in). Each bar is the 90% confidence interval of the win rate; the vertical mark is the break-even win rate after costs.</div></div><button class="btn btn-sm" data-act="loadAccuracy">⟳ Refresh</button></div>
+          <div class="card-bd" id="acc-notes"></div>
+        </div>
+        <div class="kpi-grid" id="acc-kpis" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"></div>
+        <div class="card"><div class="card-hd"><div class="card-title">⚙️ Engine signals by strategy: live vs backtest</div></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Strategy</th><th>Closed</th><th>Win rate</th><th>90% interval vs break-even</th><th>Backtest win</th><th>Live vs backtest</th><th>Avg R</th><th>Verdict</th></tr></thead><tbody id="acc-engine"></tbody></table></div></div>
+        <div class="card"><div class="card-hd"><div><div class="card-title">🧪 Screener ideas: shadow-tracked, never backtested</div><div class="card-sub">Every Tier A/B idea is paper-tracked with the same stop, target and costs as engine signals. No orders, no alerts.</div></div><span class="pill cyan" id="acc-ideas-open">0 open</span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Tier</th><th>Closed</th><th>Win rate</th><th>90% interval vs break-even</th><th>Avg R</th><th>Total R</th><th>Verdict</th></tr></thead><tbody id="acc-ideas"></tbody></table></div></div>
+      </section>
 
       <!-- ==================== RISK DESK ==================== -->
       <section class="tab-pane" id="tab-risk">
@@ -589,16 +765,17 @@
             <div style="margin-top:18px;padding:16px;border-radius:12px;background:var(--panel2);border:1px solid var(--border-hi)">
               <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
                 <div>
-                  <b style="font-size:15px">☁️ Cloud Remote Re-Scan (Zero-PC Mode on Cloudflare .pages.dev)</b>
-                  <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Laptop band ho tab bhi phone ya browser se <b>Run Scan / Force Re-Rank</b> chalane ke liye apni GitHub repo aur fine-grained Token (Actions: Read &amp; Write) yahan save karein. Sirf aapke apne browser mein save hota hai.</div>
+                  <b style="font-size:15px">☁️ Run the cloud scan from this page (optional)</b>
+                  <div style="font-size:12.5px;color:var(--muted);margin-top:2px">Lets the cloud dashboard start your GitHub Action and send hand-picked trades to the 24/7 engine. Use a <b>fine-grained token for this one repository with only "Actions: Read and write"</b>. Classic tokens are refused. The token stays in this tab only unless you tick Remember.</div>
                 </div>
                 <span class="pill cyan" id="st-gh-remote">OPTIONAL</span>
               </div>
               <div style="display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px;align-items:center">
-                <input class="inp" id="in-gh-repo" placeholder="username/northline-apex">
-                <input class="inp" id="in-gh-token" type="password" placeholder="github_pat_... (Actions: Read & Write)">
-                <button class="btn btn-primary" data-act="saveCloudRemote">💾 Save Cloud Trigger</button>
+                <input class="inp" id="in-gh-repo" placeholder="username/repository" autocomplete="off">
+                <input class="inp" id="in-gh-token" type="password" placeholder="github_pat_... (Actions: Read and write)" autocomplete="off">
+                <button class="btn btn-primary" data-act="saveCloudRemote">💾 Save</button>
               </div>
+              <div class="row-gap" style="margin-bottom:0"><label class="chk"><input type="checkbox" id="in-gh-remember"> Remember the token on this device (less safe)</label><button class="btn btn-sm" data-act="clearCloudRemote">Forget token</button></div>
             </div>
             <div id="conn-results" style="margin-top:18px"></div>
           </div>
@@ -635,9 +812,13 @@
         <p>Chart ke right side par <b>🎯 Trade Calculator</b> kholo. Apna <b>Account Equity ($)</b> aur <b>Risk % (1% recommend hai)</b> dalo. System khud bata dega kitne dollar ki position leni hai, kitna margin lagega, aur Liq Price kya hogi. Phir Binance par exact wahi Entry / SL / TP laga lo (ya <b>Run Scan</b> dabao taake auto-signals Discord par aayein).</p>
       </div>
       <div class="guide-step">
-        <h4>Step 5: GitHub + Cloudflare Par 24/7 Free Kaise Chalana Hai?</h4>
+        <h4>Step 5: GitHub Par 24/7 Free Kaise Chalana Hai?</h4>
         <p><b>GitHub Actions (24/7 Free Auto-Scan):</b> Is folder ko GitHub repo par upload karo, Settings → Secrets mein <code>DISCORD_WEBHOOK_URL</code> dalo — har 30 min PC band hone par bhi khud scan chal kar Discord par signals bhejega!<br>
-        <b>Cloudflare (Mobile/Web Access):</b> Cloudflare Pages ko apni GitHub repo se connect karo (Output directory: <code>site</code>) — free <code>.pages.dev</code> dashboard live rahega! Ya PC par <b><code>start_cloudflare_tunnel.bat</code></b> double-click karo aur poora live terminal phone par kholo.</p>
+        <b>GitHub Pages (Mobile/Web Access):</b> Repo mein Settings → Pages → Branch <code>main</code>, folder <code>/docs</code> select karo — free dashboard phone par bhi khulta hai. Ya PC par <b><code>start_cloudflare_tunnel.bat</code></b> chalao: yeh ek <b>Access Key</b> banata hai, bina key ke koi andar nahi ja sakta. <b>Dhyan:</b> agar repo Public hai to <code>state/</code> mein signals sab ko nazar aate hain — repo Private rakho ya <code>publish_journal = false</code> karo.</p>
+      </div>
+      <div class="guide-step">
+        <h4>Step 6: Signals ki accuracy kaise parkhein? (Accuracy Lab)</h4>
+        <p>Backtest sirf <b>purani</b> kahani hai. <b>Accuracy Lab</b> mein sirf woh trades hain jo signal aane ke <b>baad</b> band hue. Bar = win rate ka 90% confidence interval, peeli lakeer = break-even (2R target par ~36%). Jab tak <b>20 closed trades</b> na hon, koi verdict nahi. "Screener ideas" ki accuracy khud nahi maani jati — unhein paper-track kiya jata hai aur yahan naap kar dikhaya jata hai. Aap ke <b>manual trades</b> (📌 Track Trade) alag rehte hain aur engine ki accuracy mein shamil nahi hote.</p>
       </div>
     </div>
   </div>

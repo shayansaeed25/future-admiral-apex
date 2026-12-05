@@ -17,16 +17,12 @@ from .ranking import Gates
 
 
 def _strip_toml_comment(line: str) -> str:
-    in_s = False
-    in_d = False
-    esc = False
+    in_s = in_d = esc = False
     for i, ch in enumerate(line):
         if esc:
-            esc = False
-            continue
+            esc = False; continue
         if ch == "\\" and in_d:
-            esc = True
-            continue
+            esc = True; continue
         if ch == '"' and not in_s:
             in_d = not in_d
         elif ch == "'" and not in_d:
@@ -124,6 +120,7 @@ class Settings:
     gates: Gates
     live: dict[str, Any]
     execution: dict[str, Any]
+    autodesk: dict[str, Any] = field(default_factory=dict)
     discord_webhook: str = ""
     api_key: str = ""
     api_secret: str = ""
@@ -170,12 +167,14 @@ def load(path: str | Path = "config/config.toml", env: dict[str, str] | None = N
     flag = _truthy(env.get("EXECUTE"))
     if flag is not None:
         execution["enabled"] = flag
+    autodesk = dict(raw.get("autodesk", {}))
     return Settings(
         universe=dict(raw["universe"]),
         backtest=BacktestParams(**raw.get("backtest", {})),
         gates=Gates(**raw.get("gates", {})),
         live=dict(raw.get("live", {})),
         execution=execution,
+        autodesk=autodesk,
         discord_webhook=env.get("DISCORD_WEBHOOK_URL", env.get("DISCORD_WEBHOOK", "")).strip(),
         api_key=env.get("BINANCE_API_KEY", env.get("BINANCE_DEMO_API_KEY", "")).strip(),
         api_secret=env.get("BINANCE_API_SECRET", env.get("BINANCE_DEMO_API_SECRET", "")).strip(),

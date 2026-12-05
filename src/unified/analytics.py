@@ -13,7 +13,7 @@ from typing import Any, Iterable
 import numpy as np
 
 from .backtest import wilson_lower
-from .models import Bars
+from .models import Bars, is_manual
 
 OUTCOME_LABEL = {"tp": "TP", "sl": "SL", "expired": "EXPIRED", "expiry": "EXPIRED"}
 
@@ -54,10 +54,21 @@ def _group(rows: list[dict[str, Any]], key: str) -> list[dict[str, Any]]:
     return sorted(out, key=lambda x: x["total_r"], reverse=True)
 
 
-def performance(history: Iterable[dict[str, Any]], open_signals: Iterable[dict[str, Any]] = ()) -> dict[str, Any]:
-    """Forward-test statistics from the closed-signal journal."""
+def _in_scope(rec: dict[str, Any], scope: str) -> bool:
+    return scope == "all" or (is_manual(rec) == (scope == "manual"))
+
+
+def performance(history: Iterable[dict[str, Any]], open_signals: Iterable[dict[str, Any]] = (), scope: str = "engine") -> dict[str, Any]:
+    """Forward-test statistics from the closed-signal journal.
+
+    scope="engine" (default) counts only signals the engine generated: the number you quote as accuracy.
+    "manual" = trades the user tracked by hand (self-reported outcomes), "all" = both.
+    """
+    if scope not in ("engine", "manual", "all"):
+        scope = "engine"
+    open_signals = [o for o in open_signals if _in_scope(o, scope)]
     closed = []
-    for i, h in enumerate(history):
+    for i, h in enumerate(h for h in history if _in_scope(h, scope)):
         r = _num(h.get("result_r"))
         if r is None:
             continue
@@ -67,7 +78,7 @@ def performance(history: Iterable[dict[str, Any]], open_signals: Iterable[dict[s
 
     n = len(closed)
     base: dict[str, Any] = {
-        "total_trades": n, "open_trades": len(open_list), "wins": 0, "losses": 0, "flat": 0, "win_rate": None,
+        "scope": scope, "total_trades": n, "open_trades": len(open_list), "wins": 0, "losses": 0, "flat": 0, "win_rate": None,
         "win_rate_wilson": None, "total_r": 0.0, "avg_r": 0.0, "expectancy_r": 0.0, "avg_win_r": 0.0,
         "avg_loss_r": 0.0, "profit_factor": None, "pf_infinite": False, "best_r": 0.0, "worst_r": 0.0,
         "max_drawdown_r": 0.0, "current_drawdown_r": 0.0, "max_win_streak": 0, "max_loss_streak": 0,
@@ -295,3 +306,98 @@ def position_size(equity: float, risk_pct: float, entry: float, stop: float, tp:
         if rr_net < 1:
             out["warnings"].append(f"Net reward:risk is only {rr_net:.2f} after costs.")
     return {k: (round(v, 6) if isinstance(v, float) else v) for k, v in out.items()}
+
+
+# --------------------------------------------------------------------------- accuracy audit
+MIN_SAMPLE = 20            # below this many closed trades a win rate is anecdote, not evidence
+
+
+def wilson_interval(wins: int, n: int, z: float = 1.645) -> tuple[float, float]:
+    """Wilson score interval for a win rate (z=1.645 -> 90 %)."""
+    if n <= 0:
+        return 0.0, 1.0
+    p = wins / n
+    d = 1 + z * z / n
+    centre = (p + z * z / (2 * n)) / d
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0.0, centre - half), min(1.0, centre + half)
+
+
+def breakeven_win_rate(rr: float, cost_r: float) -> float:
+    """Win rate at which expectancy is zero: p(rr - c) - (1 - p)(1 + c) = 0  ->  p = (1 + c) / (rr + 1)."""
+    return (1 + cost_r) / (rr + 1)
+
+
+def _mean_cost_r(rows: list[dict[str, Any]], fee_bps: float, slip_bps: float) -> float:
+    vals = []
+    for r in rows:
+        try:
+            risk = abs(float(r["entry"]) - float(r["stop"]))
+            if risk > 0:
+                vals.append(2 * (fee_bps + slip_bps) / 10_000 * float(r["entry"]) / risk)
+        except (KeyError, TypeError, ValueError):
+            continue
+    return float(np.mean(vals)) if vals else 0.0
+
+
+def _summarise(rows: list[dict[str, Any]], ref: float | None, ref_label: str) -> dict[str, Any]:
+    done = [r for r in rows if r.get("result_r") is not None]
+    n = len(done)
+    wins = sum(1 for r in done if float(r["result_r"]) > 0)
+    lo, hi = wilson_interval(wins, n)
+    avg_r = float(np.mean([float(r["result_r"]) for r in done])) if n else 0.0
+    if n < MIN_SAMPLE:
+        verdict = "collecting"
+    elif ref is None:
+        verdict = "inconclusive"
+    elif lo > ref:
+        verdict = "above"
+    elif hi < ref:
+        verdict = "below"
+    else:
+        verdict = "inconclusive"
+    return {"n": n, "wins": wins, "win_rate": round(wins / n, 4) if n else None, "ci_low": round(lo, 4), "ci_high": round(hi, 4),
+            "avg_r": round(avg_r, 3), "total_r": round(sum(float(r["result_r"]) for r in done), 3), "reference": round(ref, 4) if ref is not None else None,
+            "reference_label": ref_label, "verdict": verdict}
+
+
+def accuracy_report(engine_history: Iterable[dict[str, Any]], idea_history: Iterable[dict[str, Any]], board: dict[str, Any] | None = None,
+                    rr: float = 2.0, fee_bps: float = 4.0, slippage_bps: float = 2.0) -> dict[str, Any]:
+    """Measured (not promised) accuracy.
+
+    * engine - closed live signals per strategy vs (a) break-even and (b) that strategy's pooled backtest win rate
+    * ideas  - screener Tier A/B ideas that were shadow-tracked, per tier vs break-even
+    A verdict of "above"/"below" needs MIN_SAMPLE closed trades AND a 90 % interval that clears the reference.
+    """
+    eng = [h for h in engine_history if not is_manual(h) and h.get("status") in ("tp", "sl", "expired") and h.get("result_r") is not None]
+    ideas = [h for h in idea_history if h.get("result_r") is not None]
+    cost = _mean_cost_r(eng or ideas, fee_bps, slippage_bps) or 0.08
+    be = breakeven_win_rate(rr, cost)
+    bt = {x["strategy"]: x for x in (board or {}).get("strategy_summary", [])}
+
+    rows = []
+    for sid in sorted({h.get("strategy", "?") for h in eng}):
+        part = [h for h in eng if h.get("strategy") == sid]
+        b = bt.get(sid, {})
+        s = _summarise(part, be, "break-even")
+        bwr = b.get("win_rate")
+        s.update({"strategy": sid, "backtest_win_rate": round(float(bwr), 4) if bwr is not None else None, "backtest_trades": b.get("trades"),
+                  "vs_backtest": "n/a" if bwr is None or s["n"] < MIN_SAMPLE else ("below" if s["ci_high"] < float(bwr) else "above" if s["ci_low"] > float(bwr) else "consistent")})
+        rows.append(s)
+    rows.sort(key=lambda r: r["n"], reverse=True)
+
+    tiers = []
+    for tier in ("A", "B"):
+        part = [h for h in ideas if str((h.get("meta") or {}).get("tier") or h.get("grade")) == tier]
+        s = _summarise(part, be, "break-even")
+        s["tier"] = tier
+        tiers.append(s)
+    return {
+        "min_sample": MIN_SAMPLE, "breakeven_win_rate": round(be, 4), "cost_r": round(cost, 3), "rr": rr,
+        "engine_overall": _summarise(eng, be, "break-even"), "engine": rows, "ideas": tiers,
+        "ideas_open": 0, "notes": [
+            f"A 2R trade needs about {be * 100:.0f}% wins just to break even after costs.",
+            f"Fewer than {MIN_SAMPLE} closed trades is not evidence either way; intervals are 90% Wilson.",
+            "Ideas are shadow-tracked with the same stop/target rules and costs as engine signals; none of them were backtest-validated.",
+        ],
+    }

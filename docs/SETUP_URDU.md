@@ -28,3 +28,8 @@ sirf sahi format qabool hota hai, aur screen par sirf aakhri 4 characters dikhte
 * "Liquidity" levels **andaaze** hain (swing high/low + leverage hisaab), exchange ka asal liquidation data nahi.
 * Qualified setups ka matlab "guaranteed profit" nahi. `docs/VALIDATION.md` zaroor parhein.
 * Phone se access ke liye `start_cloudflare_tunnel.bat` — yeh khud ek **Access Key** banata hai. Woh key kisi ko na dein.
+
+## Accuracy Lab (naya)
+Sidebar → **Accuracy Lab**. Yahan sirf woh trades hain jo signal ke **baad** band hue. Bar = win rate ka 90% interval, peeli lakeer = break-even (2R par ~36%).
+**20 closed trades se pehle koi verdict nahi.** Screener ke Tier A/B ideas backtest nahi hue; unhein paper-track kar ke yahan naapa jata hai.
+Aap ke 📌 manual trades alag rehte hain (Portfolio mein "My manual trades" chunein) aur engine ki accuracy mein nahi gintay jate.

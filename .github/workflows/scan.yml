@@ -2,13 +2,17 @@ name: Northline Apex 24/7 Cloud Scan & Pages Build
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       force_rank:
         description: "Rebuild the 13-strategy leaderboard now"
         type: boolean
         default: false
+      manual_signal:
+        description: "Optional: one hand-picked trade as JSON {symbol, side, entry, sl, tp, tf} (sent by the dashboard's Track button)"
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -28,6 +32,12 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Record hand-picked trade (validated, kept apart from engine accuracy)
+        if: ${{ inputs.manual_signal != '' }}
+        env:
+          MANUAL_SIGNAL: ${{ inputs.manual_signal }}     # passed as an env var, never interpolated into the shell
+          PYTHONPATH: src
+        run: python -m unified track-manual --env MANUAL_SIGNAL || echo "manual trade rejected (see message above); continuing with the scan"
       - name: Run 24/7 Scan + Build Full Interactive GitHub Pages Terminal
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -38,12 +48,13 @@ jobs:
           BINANCE_API_KEY: ${{ secrets.BINANCE_API_KEY }}
           BINANCE_API_SECRET: ${{ secrets.BINANCE_API_SECRET }}
           EXECUTE: ${{ vars.EXECUTE }}
+          FORCE_RANK: ${{ inputs.force_rank && '--force-rank' || '' }}
           PYTHONPATH: src
         run: |
-          python -m unified scan ${{ inputs.force_rank && '--force-rank' || '' }}
+          python -m unified scan $FORCE_RANK
           python -m unified cloud-build --out docs
       - name: Commit State & Publish GitHub Pages
-        if: success()
+        if: success()          # never publish partial / failed runs
         run: |
           git config user.name "northline-apex-bot"
           git config user.email "northline-bot@users.noreply.github.com"

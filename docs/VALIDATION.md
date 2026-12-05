@@ -28,3 +28,12 @@ NOT verified here (no network in the build environment):
 * Browsers: the UI is exercised in jsdom (DOM, events, XSS payloads, CSP-compatibility of markup), not in Chrome/Firefox.
   TradingView embed and Binance WebSockets cannot run offline.
 * Windows-specific code (`msvcrt` run lock, `.bat` launchers) was written to the documented behaviour but not executed on Windows here.
+
+
+## Forward-test integrity (5.5)
+* Outcome tracking evaluates a signal on the finest practical candles after its creation (`tracking.py`). Regression tests reproduce the old failure
+  (stop inside the first candle recorded as a win) and the gap-through-stop fill. Residual: at most one fine candle (5-15 min) after creation is unobserved,
+  and a candle that touches both levels resolves stop-first.
+* `accuracy_report()` compares live results with break-even (`(1+c)/(rr+1)`, about 36 % for 2R) and with each strategy's pooled backtest win rate using 90 % Wilson
+  intervals; verdicts need 20+ closed trades. These are still small samples: an interval that touches break-even means "not proven", not "bad".
+* Screener Tier A/B ideas were never backtested; they are shadow-tracked and reported separately. Funding/OI/liquidity values mix venues (Binance, Bybit, Hyperliquid, Kraken) and are estimates.

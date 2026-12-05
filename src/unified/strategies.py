@@ -171,7 +171,10 @@ def smc_liquidity_sweep(b: Bars) -> np.ndarray:
 
 
 def smc_cvd_breakdown(b: Bars) -> np.ndarray:
-    """DeepPocket SMC #2: Impulsive 12-bar range break with >=1.35x volume & strong directional close."""
+    """DeepPocket SMC #2: impulsive 12-bar range break with >=1.35x volume & strong directional close.
+
+    Despite the historic id (smc_cvd_breakdown) this uses only candles and volume; no cumulative-volume-delta is computed.
+    """
     hi12 = ix.shift(ix.rolling_max(b.h, 12))
     lo12 = ix.shift(ix.rolling_min(b.l, 12))
     vavg = ix.shift(ix.sma(b.v, 20))
@@ -204,9 +207,9 @@ STRATEGIES: dict[str, Strategy] = {s.id: s for s in [
     Strategy("donchian_breakout", "Northline", "20-bar Donchian break with ADX>=18", donchian_breakout, 45),
     Strategy("admiral_pullback", "FutureAdmiral", "Trend pullback to EMA20, reclaimed", admiral_pullback),
     Strategy("admiral_breakout", "FutureAdmiral", "24-bar range break on 1.5x vol + v5 anti-climax guard", admiral_breakout),
-    Strategy("deeppocket_whale", "DeepPocket", "3x volume spike + BB mid + EMA9/21 + RSI", deeppocket_whale, 40),
+    Strategy("deeppocket_whale", "DeepPocket", "3x volume spike + BB mid + EMA9/21 + RSI (a volume proxy: no wallet or order-flow data)", deeppocket_whale, 40),
     Strategy("smc_liquidity_sweep", "DeepPocket", "20-bar swing stop-hunt sweep with rejection wick & volume", smc_liquidity_sweep, 40),
-    Strategy("smc_cvd_breakdown", "DeepPocket", "12-bar impulsive range breakout/breakdown on 1.35x volume", smc_cvd_breakdown, 35),
+    Strategy("smc_cvd_breakdown", "DeepPocket", "12-bar range breakout on 1.35x volume, strong close (price/volume only: no order-flow or CVD data is used)", smc_cvd_breakdown, 35),
     Strategy("smc_ema20_pullback", "DeepPocket", "Stair-step EMA20/EMA50 trend pullback rejection", smc_ema20_pullback, 60),
 ]}
 

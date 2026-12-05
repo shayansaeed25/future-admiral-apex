@@ -348,18 +348,21 @@ class AuditLog:
 
 
 # --------------------------------------------------------------------------- response headers
-def csp(cloud: bool = False) -> str:
-    """Strict CSP: only our own scripts. TradingView is allowed as an iframe, Binance as a data source."""
-    return "; ".join([
-        "default-src 'self'",
-        "script-src 'self'",
-        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-        "font-src 'self' https://fonts.gstatic.com data:",
-        "img-src 'self' data:",
-        "frame-src https://s.tradingview.com https://*.tradingview.com",
-        "connect-src 'self' https://data-api.binance.vision wss://data-stream.binance.vision https://api.github.com",
-        "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'",
-    ])
+def csp(cloud: bool = False, meta: bool = False) -> str:
+    """Strict CSP: only our own scripts. TradingView is an allowed iframe, Binance a data source.
+
+    cloud=True additionally allows api.github.com (the optional "run scan from my phone" button talks to it).
+    meta=True drops directives that browsers ignore inside <meta> (frame-ancestors): GitHub Pages cannot send headers.
+    """
+    connect = "'self' https://data-api.binance.vision wss://data-stream.binance.vision" + (" https://api.github.com" if cloud else "")
+    parts = [
+        "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' data:", "frame-src https://s.tradingview.com https://*.tradingview.com",
+        f"connect-src {connect}", "object-src 'none'", "base-uri 'none'", "form-action 'self'",
+    ]
+    if not meta:
+        parts.append("frame-ancestors 'none'")
+    return "; ".join(parts)
 
 
 def security_headers(cloud: bool = False) -> dict[str, str]:

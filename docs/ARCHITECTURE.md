@@ -17,6 +17,9 @@ static host (Cloudflare Pages) <-- cloud.py <------+                '--> Store (
 | `executor.py` | Signed Binance DEMO REST, sizing, bracket orders, emergency close |
 | `deeppocket.py`, `macro_etf.py`, `derivatives.py` | Regime, ETF flows/news, funding/OI/liquidity estimates |
 | `agents.py` | 6-agent war room (deterministic engine, optional LLM) |
+| `tracking.py` | Forward-test outcome tracking on fine candles (shared by engine and shadow lab) |
+| `shadow.py` | Paper-tracks screener Tier A/B ideas so their accuracy can be measured |
+| `journal.py` | Manual desk trades (validated, lock-waiting, never counted as engine accuracy) |
 | `analytics.py` | Performance stats, correlation, position sizing, CSV (pure functions) |
 | `security.py` | Guard, validators, redaction, safe `.env` writer, audit log, CSP |
 | `web.py` | `TerminalApp` (logic) + HTTP handler + static UI hosting |

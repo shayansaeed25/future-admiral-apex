@@ -427,7 +427,19 @@ body.compact td,body.compact th{padding-top:6px!important;padding-bottom:6px!imp
 @media(max-width:1100px){.act-grid{grid-template-columns:1fr}}
 
 
-/* === v6.0 Binance-Grade Institutional Terminal Polish === */
+/* ======================= v5.5 Accuracy Lab / onboarding ======================= */
+.ci{position:relative;height:14px;min-width:180px;background:var(--panel2);border-radius:7px;border:1px solid var(--border)}
+.ci-range{position:absolute;top:2px;bottom:2px;background:rgba(14,165,233,.45);border-radius:5px}
+.ci-be{position:absolute;top:-3px;bottom:-3px;width:2px;background:#f59e0b}
+.ci-pt{position:absolute;top:1px;width:8px;height:10px;margin-left:-4px;background:var(--text);border-radius:3px}
+.onboard{margin-bottom:18px;border-color:var(--accent)}
+.steps{margin:0 0 10px 18px;padding:0;font-size:13.5px;line-height:1.7}.steps li{margin-bottom:4px}
+.note{font-size:12.5px;color:var(--muted);padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--border)}
+.act-ev{font-size:12px;color:var(--muted);line-height:1.5;margin:6px 0 10px;padding:8px 10px;border-radius:9px;background:var(--panel2);border:1px solid var(--border)}
+.act-ev b{color:var(--text)}
+
+
+/* === v7.0 Binance-Grade + Autonomous Quant Desk Styling === */
 .mono, .kpi-val, td.mono, .t-chip, .ob-row, .liq-box b, input[type="number"]{ font-variant-numeric: tabular-nums; }
 .sidebar{ background: linear-gradient(180deg, #12161c 0%, #0b0e11 100%); border-right: 1px solid var(--border); }
 [data-theme="light"] .sidebar{ background: var(--panel); }
@@ -453,3 +465,43 @@ body.compact td,body.compact th{padding-top:6px!important;padding-bottom:6px!imp
 .bt-row-click.selected-row{ background: rgba(240,185,11,.10); }
 .bt-inspector{ margin-top: 16px; padding: 14px; border-radius: 10px; background: var(--bg2); border: 1px solid var(--border); }
 .bt-insp-hd{ display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+
+/* Auto-Desk Hero Layout */
+.ad-hero-grid{ display: grid; grid-template-columns: 1.15fr 1.15fr 1fr; gap: 14px; margin-bottom: 16px; }
+@media (max-width: 1180px){ .ad-hero-grid{ grid-template-columns: 1fr; } }
+.ad-wallet-card{ background: linear-gradient(145deg, #181a20 0%, #10141b 100%); border: 1px solid var(--border-hi); border-radius: 12px; padding: 16px 18px; }
+[data-theme="light"] .ad-wallet-card{ background: var(--panel); }
+.ad-big-pnl{ font-size: 32px; font-weight: 800; letter-spacing: -.6px; line-height: 1.1; margin: 6px 0 4px; }
+.ad-dir-split{ display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+.ad-dir-box{ background: var(--bg2); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; }
+.ad-wr-bar{ height: 8px; border-radius: 99px; background: rgba(246,70,93,.28); overflow: hidden; margin-top: 10px; }
+.ad-wr-fill{ height: 100%; background: linear-gradient(90deg, #0ecb81, #34d399); transition: width .35s ease; }
+.ad-controls{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+.ad-main-grid{ display: grid; grid-template-columns: 1.35fr 1fr; gap: 16px; margin-bottom: 16px; }
+@media (max-width: 1180px){ .ad-main-grid{ grid-template-columns: 1fr; } }
+.ad-ring-wrap{ display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; }
+@media (max-width: 720px){ .ad-ring-wrap{ grid-template-columns: 1fr; } }
+.ad-seed-list{ display: flex; flex-direction: column; gap: 9px; }
+.ad-seed-item{ background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; }
+.ad-seed-top{ display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.ad-seed-bar{ height: 5px; background: var(--border); border-radius: 99px; margin: 5px 0 3px; overflow: hidden; }
+.ad-seed-fill{ height: 100%; border-radius: 99px; transition: width .3s ease; }
+.ad-seed-det{ font-size: 11px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-ring-box{ position: relative; height: 295px; background: radial-gradient(circle at center, rgba(240,185,11,.06) 0%, rgba(11,14,17,0) 70%); border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.ad-ring-box canvas{ width: 100%; height: 100%; display: block; }
+.ad-pos-list{ display: flex; flex-direction: column; gap: 10px; max-height: 310px; overflow-y: auto; }
+.ad-pos-card{ background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 9px; padding: 10px 12px; }
+.ad-pos-card.long{ border-left-color: var(--emerald); }
+.ad-pos-card.short{ border-left-color: var(--rose); }
+.ad-pos-top{ display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ad-pos-meta{ display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+.ad-log-list{ font-family: var(--mono); font-size: 12px; max-height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+.ad-log-row{ display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 6px; background: var(--bg2); border: 1px solid rgba(43,49,57,.65); }
+.ad-log-time{ color: var(--dim); flex-shrink: 0; font-size: 11px; }
+.ad-log-msg{ color: var(--text); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-subtabs{ display: flex; gap: 6px; flex-wrap: wrap; }
+.ad-subtab{ background: var(--bg2); border: 1px solid var(--border); color: var(--muted); padding: 5px 11px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; }
+.ad-subtab.active{ background: rgba(240,185,11,.15); border-color: var(--accent); color: var(--accent); }
+.ad-coin-bar-row{ display: grid; grid-template-columns: 74px 1fr 84px; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(43,49,57,.5); }
+.ad-coin-track{ height: 10px; background: var(--bg2); border-radius: 99px; overflow: hidden; }
+.ad-coin-fill{ height: 100%; border-radius: 99px; }

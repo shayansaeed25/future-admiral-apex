@@ -1,21 +1,22 @@
-"""Scan pipeline: data -> (re)rank -> track open signals -> confluence scoring -> Discord -> demo orders."""
+"""Scan pipeline: data -> (re)rank -> track open signals -> new signals -> Discord -> demo orders."""
 from __future__ import annotations
 
 import logging
 import time
 from collections import Counter
+from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Callable
 
 import numpy as np
 
 from . import indicators as ix
-from . import ranking
+from . import ranking, tracking
 from .backtest import BacktestParams
 from .config import Settings
 from .data import Feed
 from .executor import BinanceDemo, ExecutionError, BinanceError
-from .models import Bars, Signal
+from .models import Bars, Signal, is_manual
 from .notify import Discord
 from .state import Store
 from .strategies import STRATEGIES, get as get_strategies
@@ -29,6 +30,7 @@ class Engine:
         self.cfg, self.store, self.feed, self.discord, self.executor = cfg, store, feed, discord, executor
         self.now_fn = now_fn or (lambda: datetime.now(timezone.utc))
 
+    # ---- ranking ------------------------------------------------------------------------
     def _rank(self, data: dict[tuple[str, str], Bars], now: datetime) -> dict:
         strategies = get_strategies(self.cfg.universe.get("strategies") or None)
         cards = [ranking.evaluate(b, s, self.cfg.backtest, self.cfg.gates)
@@ -50,49 +52,21 @@ class Engine:
             return board, True
         return board, False
 
+    # ---- tracker --------------------------------------------------------------------------
     def _resolve(self, s: Signal, bars: Bars) -> bool:
-        if s.risk <= 0 or not np.isfinite(s.risk):
-            s.status, s.result_r = "expired", 0.0
-            s.closed_ms = int(bars.closed_at_ms(len(bars) - 1)) if len(bars) else s.created_ms
-            return True
-        p: BacktestParams = self.cfg.backtest
-        cost = 2.0 * (p.fee_bps + p.slippage_bps) / 10_000.0 * s.entry / s.risk
-        side = 1 if s.side == "LONG" else -1
-        if s.bar_ts and s.bar_ts > 0:
-            idx = np.nonzero((bars.ts > s.bar_ts) & ((bars.ts + bars.tf_ms) > s.created_ms))[0]
-        else:
-            idx = np.nonzero((bars.ts + bars.tf_ms) > s.created_ms)[0]
-        expiry = int(self.cfg.live.get("signal_expiry_bars", 48))
-        for count, j in enumerate(idx, start=1):
-            lo, hi = bars.l[j], bars.h[j]
-            hit_sl = lo <= s.stop if side == 1 else hi >= s.stop
-            hit_tp = hi >= s.tp if side == 1 else lo <= s.tp
-            if hit_sl:
-                s.status, s.result_r = "sl", -1.0 - cost
-            elif hit_tp:
-                s.status, s.result_r = "tp", abs(s.tp - s.entry) / s.risk - cost
-            elif count >= expiry:
-                s.status, s.result_r = "expired", side * (bars.c[j] - s.entry) / s.risk - cost
-            else:
-                continue
-            s.closed_ms = int(bars.closed_at_ms(j))
-            return True
-        return False
+        return tracking.resolve(s, bars, self.cfg.backtest, int(self.cfg.live.get("signal_expiry_bars", 48)))
 
-    def _track(self, book: dict, data: dict, errors: list[str]) -> list[Signal]:
+    def _track(self, book: dict, data: dict, errors: list[str], now_ms: int | None = None) -> list[Signal]:
+        now_ms = now_ms if now_ms is not None else int(self.now_fn().timestamp() * 1000)
         closed: list[Signal] = []
         still = []
-        known = {f for f in Signal.__dataclass_fields__}
         for raw in book["open"]:
-            s = Signal(**{k: v for k, v in raw.items() if k in known})
-            bars = data.get((s.symbol, s.tf))
+            s = Signal(**raw)
+            bars = tracking.tracking_bars(self.feed, s, now_ms, data.get((s.symbol, s.tf)))
             if bars is None:
-                try:
-                    bars = self.feed.candles(s.symbol, s.tf, 200)
-                except Exception as exc:  # noqa: BLE001
-                    errors.append(f"tracker {s.symbol}: {exc}")
-                    still.append(raw)
-                    continue
+                errors.append(f"tracker {s.symbol}: no candles available")
+                still.append(raw)
+                continue
             if self._resolve(s, bars):
                 closed.append(s)
                 book["history"].append(s.to_dict())
@@ -105,7 +79,7 @@ class Engine:
     def _live_stats(self, history: list[dict]) -> dict:
         stats: dict[str, dict] = {}
         for h in history:
-            if h.get("status") not in ("tp", "sl", "expired") or h.get("result_r") is None:
+            if h.get("status") not in ("tp", "sl", "expired") or h.get("result_r") is None or is_manual(h):
                 continue
             k = f"{h['symbol']}|{h['tf']}|{h['strategy']}"
             a = stats.setdefault(k, {"n": 0, "wins": 0, "r": 0.0})
@@ -120,49 +94,7 @@ class Engine:
         return bool(a and a["n"] >= int(live_cfg.get("live_gate_min_trades", 8))
                     and a["wins"] / a["n"] < float(live_cfg.get("live_gate_min_win_rate", 0.30)))
 
-    def _confluence_score(self, bars: Bars, side_n: int, allp: dict, data: dict[tuple[str, str], Bars], btc_bias: int) -> int:
-        i = len(bars) - 1
-        pts = 35
-        if allp.get("wilson", 0) >= 0.45:
-            pts += 10
-        elif allp.get("wilson", 0) >= 0.38:
-            pts += 6
-        if allp.get("pf", 0) >= 1.5:
-            pts += 10
-        elif allp.get("pf", 0) >= 1.25:
-            pts += 5
-        e20, e50 = ix.ema(bars.c, 20)[i], ix.ema(bars.c, 50)[i]
-        if np.isfinite(e20) and np.isfinite(e50):
-            if (side_n == 1 and bars.c[i] > e20 > e50) or (side_n == -1 and bars.c[i] < e20 < e50):
-                pts += 12
-            elif (side_n == 1 and bars.c[i] < e50) or (side_n == -1 and bars.c[i] > e50):
-                pts -= 6
-        htf = data.get((bars.symbol, "4h"))
-        if htf is not None and len(htf) >= 55:
-            he20, he50 = ix.ema(htf.c, 20)[-1], ix.ema(htf.c, 50)[-1]
-            if np.isfinite(he20) and np.isfinite(he50):
-                if (side_n == 1 and htf.c[-1] > he20 > he50) or (side_n == -1 and htf.c[-1] < he20 < he50):
-                    pts += 12
-                elif (side_n == 1 and htf.c[-1] < he50) or (side_n == -1 and htf.c[-1] > he50):
-                    pts -= 8
-        if len(bars) > 22:
-            vavg = float(np.mean(bars.v[-21:-1]))
-            if vavg > 0:
-                vr = float(bars.v[i] / vavg)
-                if 1.15 <= vr <= 4.2:
-                    pts += 10
-                elif vr > 4.5:
-                    pts -= 8
-        r = ix.rsi(bars.c, 14)[i]
-        if np.isfinite(r):
-            if (side_n == 1 and 40 <= r <= 68) or (side_n == -1 and 32 <= r <= 60):
-                pts += 6
-            elif (side_n == 1 and r >= 76) or (side_n == -1 and r <= 24):
-                pts -= 8
-        if btc_bias != 0:
-            pts += 5 if btc_bias == side_n else -5
-        return int(max(0, min(100, pts)))
-
+    # ---- main -----------------------------------------------------------------------------
     def run(self, force_rank: bool = False, dry_run: bool = False) -> dict:
         t0 = time.time()
         now = self.now_fn()
@@ -185,7 +117,7 @@ class Engine:
             book = self.store.read("signals.json", {"open": [], "history": [], "seen": {}})
             book["seen"] = {k: v for k, v in book.get("seen", {}).items() if now_ms - v < 3 * 86_400_000}
 
-            closed = self._track(book, data, errors)
+            closed = self._track(book, data, errors, now_ms)
             live = self._live_stats(book["history"])
             self.store.write("live_stats.json", live)
             if not dry_run:
@@ -194,24 +126,12 @@ class Engine:
             if reranked and not dry_run:
                 self.discord.leaderboard(board, live)
 
-            btc_bias = 0
-            btc_b = data.get(("BTCUSDT", "4h")) or data.get(("BTCUSDT", "1h"))
-            if btc_b is not None and len(btc_b) >= 55:
-                be20, be50 = ix.ema(btc_b.c, 20)[-1], ix.ema(btc_b.c, 50)[-1]
-                if np.isfinite(be20) and np.isfinite(be50):
-                    btc_bias = 1 if (btc_b.c[-1] > be20 > be50) else (-1 if (btc_b.c[-1] < be20 < be50) else 0)
-
             prices = self.feed.prices(sorted({c["symbol"] for c in board["selected"]}))
             new: list[Signal] = []
-            open_syms = {r["symbol"] for r in book["open"]}
-            sides = Counter(r["side"] for r in book["open"])
-            history_recent: dict[str, int] = {}
-            for h in book["history"]:
-                sym_h = h.get("symbol")
-                ts_h = int(h.get("created_ms") or 0)
-                if sym_h and ts_h > history_recent.get(sym_h, 0):
-                    history_recent[sym_h] = ts_h
-
+            engine_open = [r for r in book["open"] if not is_manual(r)]     # manual desk trades never consume engine slots
+            open_syms = {r["symbol"] for r in engine_open}
+            sides = Counter(r["side"] for r in engine_open)
+            history_recent = {h["symbol"]: h["created_ms"] for h in book["history"] if not is_manual(h)}
             for c in board["selected"]:
                 if len(new) >= int(live_cfg.get("max_signals_per_run", 3)):
                     skipped["run cap"] += 1
@@ -243,38 +163,24 @@ class Engine:
                 if now_ms - history_recent.get(c["symbol"], 0) < cool:
                     skipped["cooldown"] += 1
                     continue
-                if len(book["open"]) + len(new) >= int(live_cfg.get("max_open_signals", 6)):
+                if len(engine_open) + len(new) >= int(live_cfg.get("max_open_signals", 6)):
                     skipped["max open"] += 1
                     continue
                 if sides[side] + sum(n.side == side for n in new) >= int(live_cfg.get("max_same_side", 4)):
                     skipped["same-side cap"] += 1
                     continue
-                a = float(ix.atr(bars.h, bars.l, bars.c)[i])
-                if not np.isfinite(a) or a <= 0:
-                    skipped["invalid atr"] += 1
-                    continue
+                a_arr = ix.atr(bars.h, bars.l, bars.c)
+                a = float(a_arr[i])
                 price = float(prices.get(c["symbol"], bars.c[i]))
-                if not np.isfinite(price) or price <= 0:
-                    skipped["invalid price"] += 1
-                    continue
                 if (price - bars.c[i]) * side_n > float(live_cfg.get("stale_atr", 0.5)) * a:
                     skipped["price ran away"] += 1
                     continue
                 risk = self.cfg.backtest.atr_mult * a
-                stop = price - side_n * risk
-                tp = price + side_n * self.cfg.backtest.rr * risk
-                tp1 = price + side_n * min(1.2, self.cfg.backtest.rr * 0.6) * risk
-                if stop <= 0 or tp <= 0 or (side_n == 1 and not (stop < price < tp)) or (side_n == -1 and not (tp < price < stop)):
-                    skipped["invalid levels"] += 1
-                    continue
                 allp = c["all"]
-                conf = self._confluence_score(bars, side_n, allp, data, btc_bias)
-                grade = "A+" if (conf >= 78 and allp["wilson"] >= 0.45 and allp["pf"] >= 1.5) else (
-                    "A" if (allp["wilson"] >= 0.45 and allp["pf"] >= 1.5) else "B"
-                )
+                grade = "A" if allp["wilson"] >= 0.45 and allp["pf"] >= 1.5 else "B"
                 new.append(Signal(
                     key=key, symbol=c["symbol"], tf=c["tf"], strategy=c["strategy"], origin=c["origin"], side=side,
-                    entry=price, stop=stop, tp=tp, tp1=tp1, confluence=conf,
+                    entry=price, stop=price - side_n * risk, tp=price + side_n * self.cfg.backtest.rr * risk,
                     atr=a, bar_ts=int(bars.ts[i]), grade=grade, win_rate=allp["win_rate"], wilson=allp["wilson"],
                     profit_factor=allp["pf"], trades=allp["n"], created_ms=now_ms))
 
