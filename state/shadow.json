@@ -112,6 +112,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00144794,
+   "bar_ts": 1796508000000,
+   "closed_ms": 1796544900000,
+   "created_ms": 1796511643781,
+   "entry": 0.04417,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1796508000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -60.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.024404326146111,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.04634191,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.03982618,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -301,44 +339,6 @@
    "symbol": "XRPUSDT",
    "tf": "1h",
    "tp": 0.67007885,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00144794,
-   "bar_ts": 1796508000000,
-   "closed_ms": null,
-   "created_ms": 1796511643781,
-   "entry": 0.04417,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|DOGEUSDT|1h|SHORT|1796508000000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 59,
-    "regime": -60.5,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.04634191,
-   "strategy": "idea_tier_B",
-   "symbol": "DOGEUSDT",
-   "tf": "1h",
-   "tp": 0.03982618,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
