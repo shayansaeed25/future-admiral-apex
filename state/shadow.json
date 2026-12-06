@@ -417,11 +417,52 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 3.82004825,
+   "bar_ts": 1796547600000,
+   "closed_ms": null,
+   "created_ms": 1796551242328,
+   "entry": 170.1,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BCHUSDT|1h|LONG|1796547600000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 56,
+    "regime": -32.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "ema_cross",
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 164.369927625,
+   "strategy": "idea_tier_B",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 181.56014475,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
   "IDEA|ADAUSDT|1h|SHORT|1796508000000|B": 1796511643781,
   "IDEA|AVAXUSDT|1h|SHORT|1796508000000|B": 1796511643781,
+  "IDEA|BCHUSDT|1h|LONG|1796547600000|B": 1796551242328,
   "IDEA|BNBUSDT|1h|SHORT|1796508000000|B": 1796511643781,
   "IDEA|BTCUSDT|1h|SHORT|1796508000000|B": 1796511643781,
   "IDEA|DOGEUSDT|1h|SHORT|1796508000000|B": 1796511643781,
