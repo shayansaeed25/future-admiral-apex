@@ -226,13 +226,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.00352318,
    "bar_ts": 1796508000000,
-   "closed_ms": null,
+   "closed_ms": 1796560200000,
    "created_ms": 1796511643781,
    "entry": 0.1205,
    "executed": false,
@@ -255,9 +253,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.027361644877639,
    "side": "SHORT",
-   "status": "open",
+   "status": "sl",
    "stop": 0.12578477,
    "strategy": "idea_tier_B",
    "symbol": "ADAUSDT",
@@ -267,6 +265,46 @@
    "wilson": 0.0,
    "win_rate": 0.0
   },
+  {
+   "atr": 0.02000705,
+   "bar_ts": 1796508000000,
+   "closed_ms": 1796560200000,
+   "created_ms": 1796511643781,
+   "entry": 0.7301,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|SHORT|1796508000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": -60.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0291937092175008,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.760110575,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.67007885,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  }
+ ],
+ "open": [
   {
    "atr": 0.01609998,
    "bar_ts": 1796508000000,
@@ -339,44 +377,6 @@
    "symbol": "LINKUSDT",
    "tf": "1h",
    "tp": 6.62140793,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.02000705,
-   "bar_ts": 1796508000000,
-   "closed_ms": null,
-   "created_ms": 1796511643781,
-   "entry": 0.7301,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|XRPUSDT|1h|SHORT|1796508000000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 60,
-    "regime": -60.5,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.760110575,
-   "strategy": "idea_tier_B",
-   "symbol": "XRPUSDT",
-   "tf": "1h",
-   "tp": 0.67007885,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -457,6 +457,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.01317964,
+   "bar_ts": 1796554800000,
+   "closed_ms": null,
+   "created_ms": 1796560240684,
+   "entry": 0.7473,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|SHORT|1796554800000|B",
+   "meta": {
+    "families": [
+     "smc"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -31.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.76706946,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.7077610799999999,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -471,6 +508,7 @@
   "IDEA|LINKUSDT|1h|SHORT|1796508000000|B": 1796511643781,
   "IDEA|LTCUSDT|1h|SHORT|1796508000000|B": 1796511643781,
   "IDEA|SOLUSDT|1h|SHORT|1796508000000|B": 1796511643781,
-  "IDEA|XRPUSDT|1h|SHORT|1796508000000|B": 1796511643781
+  "IDEA|XRPUSDT|1h|SHORT|1796508000000|B": 1796511643781,
+  "IDEA|XRPUSDT|1h|SHORT|1796554800000|B": 1796560240684
  }
 }
