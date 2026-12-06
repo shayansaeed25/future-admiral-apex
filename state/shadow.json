@@ -150,6 +150,82 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.15103101,
+   "bar_ts": 1796508000000,
+   "closed_ms": 1796553000000,
+   "created_ms": 1796511643781,
+   "entry": 5.304,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|SHORT|1796508000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": -60.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0280948925654407,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 5.530546515,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 4.8509069700000005,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 1371.35084942,
+   "bar_ts": 1796508000000,
+   "closed_ms": 1796553000000,
+   "created_ms": 1796511643781,
+   "entry": 42900.0,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BTCUSDT|1h|SHORT|1796508000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -60.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0250264183046338,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 44957.02627413,
+   "strategy": "idea_tier_B",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 38785.94745174,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -230,44 +306,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.15103101,
-   "bar_ts": 1796508000000,
-   "closed_ms": null,
-   "created_ms": 1796511643781,
-   "entry": 5.304,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|AVAXUSDT|1h|SHORT|1796508000000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 60,
-    "regime": -60.5,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 5.530546515,
-   "strategy": "idea_tier_B",
-   "symbol": "AVAXUSDT",
-   "tf": "1h",
-   "tp": 4.8509069700000005,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 0.20653069,
    "bar_ts": 1796508000000,
    "closed_ms": null,
@@ -339,44 +377,6 @@
    "symbol": "XRPUSDT",
    "tf": "1h",
    "tp": 0.67007885,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 1371.35084942,
-   "bar_ts": 1796508000000,
-   "closed_ms": null,
-   "created_ms": 1796511643781,
-   "entry": 42900.0,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BTCUSDT|1h|SHORT|1796508000000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 59,
-    "regime": -60.5,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 44957.02627413,
-   "strategy": "idea_tier_B",
-   "symbol": "BTCUSDT",
-   "tf": "1h",
-   "tp": 38785.94745174,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
