@@ -526,6 +526,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 1.24404299,
+   "bar_ts": 1796565600000,
+   "closed_ms": 1796574600000,
+   "created_ms": 1796569242827,
+   "entry": 61.09,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|SOLUSDT|1h|SHORT|1796565600000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 58,
+    "regime": -22.2,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0392848160335681,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 62.956064485000006,
+   "strategy": "idea_tier_B",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 57.357871030000005,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -1084,43 +1121,6 @@
    "symbol": "XRPUSDT",
    "tf": "1h",
    "tp": 0.72594822,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 1.24404299,
-   "bar_ts": 1796565600000,
-   "closed_ms": null,
-   "created_ms": 1796569242827,
-   "entry": 61.09,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|SOLUSDT|1h|SHORT|1796565600000|B",
-   "meta": {
-    "families": [
-     "oscillator"
-    ],
-    "idea": true,
-    "quality": 58,
-    "regime": -22.2,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "bollinger_reversion"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 62.956064485000006,
-   "strategy": "idea_tier_B",
-   "symbol": "SOLUSDT",
-   "tf": "1h",
-   "tp": 57.357871030000005,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
