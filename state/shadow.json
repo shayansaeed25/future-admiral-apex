@@ -82,6 +82,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 19.3562665,
+   "bar_ts": 1796824800000,
+   "closed_ms": 1796838300000,
+   "created_ms": 1796828445898,
+   "entry": 1522.6,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|LONG|1796824800000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 90,
+    "regime": 18.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.062929491077218,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 1493.56560025,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1580.6687995,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -533,43 +570,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 19.3562665,
-   "bar_ts": 1796824800000,
-   "closed_ms": null,
-   "created_ms": 1796828445898,
-   "entry": 1522.6,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ETHUSDT|1h|LONG|1796824800000|B",
-   "meta": {
-    "families": [
-     "breakout"
-    ],
-    "idea": true,
-    "quality": 90,
-    "regime": 18.3,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 1493.56560025,
-   "strategy": "idea_tier_B",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1580.6687995,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 2.68939056,
    "bar_ts": 1796828400000,
    "closed_ms": null,
@@ -800,6 +800,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 4.91480652,
+   "bar_ts": 1796835600000,
+   "closed_ms": null,
+   "created_ms": 1796839243811,
+   "entry": 459.15,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|SHORT|1796835600000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 62,
+    "regime": 19.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion",
+     "bollinger_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 466.52220977999997,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 444.40558044,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -810,6 +848,7 @@
   "IDEA|BCHUSDT|1h|LONG|1796828400000|B": 1796833841951,
   "IDEA|BCHUSDT|1h|SHORT|1796824800000|A": 1796828445898,
   "IDEA|BNBUSDT|1h|LONG|1796817600000|A": 1796823050894,
+  "IDEA|BNBUSDT|1h|SHORT|1796835600000|B": 1796839243811,
   "IDEA|BTCUSDT|1h|LONG|1796817600000|A": 1796823050894,
   "IDEA|DOGEUSDT|1h|LONG|1796817600000|B": 1796823050894,
   "IDEA|DOGEUSDT|1h|SHORT|1796832000000|B": 1796835649634,
