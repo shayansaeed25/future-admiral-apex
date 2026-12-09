@@ -1,25 +1,6 @@
 [
  {
   "active_combos": 0,
-  "at": "2026-12-02T06:00:40.047597+00:00",
-  "errors": [],
-  "open_signals": 0,
-  "orders": 0,
-  "provider": "binance_spot",
-  "reranked": false,
-  "seconds": 2.8,
-  "signals": 0,
-  "skipped": {},
-  "status": "ok",
-  "symbols": 20,
-  "tested": 520,
-  "timeframes": [
-   "1h",
-   "4h"
-  ]
- },
- {
-  "active_combos": 0,
   "at": "2026-12-02T06:30:34.724284+00:00",
   "errors": [],
   "open_signals": 0,
@@ -3789,6 +3770,25 @@
   "provider": "binance_spot",
   "reranked": false,
   "seconds": 2.3,
+  "signals": 0,
+  "skipped": {},
+  "status": "ok",
+  "symbols": 20,
+  "tested": 520,
+  "timeframes": [
+   "1h",
+   "4h"
+  ]
+ },
+ {
+  "active_combos": 0,
+  "at": "2026-12-09T20:00:41.493530+00:00",
+  "errors": [],
+  "open_signals": 0,
+  "orders": 0,
+  "provider": "binance_spot",
+  "reranked": false,
+  "seconds": 3.4,
   "signals": 0,
   "skipped": {},
   "status": "ok",
