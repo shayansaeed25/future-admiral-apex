@@ -749,13 +749,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 598.68818427,
    "bar_ts": 1796817600000,
-   "closed_ms": null,
+   "closed_ms": 1796876100000,
    "created_ms": 1796823050894,
    "entry": 49619.82,
    "executed": false,
@@ -782,9 +780,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.0663047259708365,
    "side": "LONG",
-   "status": "open",
+   "status": "sl",
    "stop": 48721.787723595,
    "strategy": "idea_tier_A",
    "symbol": "BTCUSDT",
@@ -793,7 +791,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.00634092,
    "bar_ts": 1796817600000,
