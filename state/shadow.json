@@ -1471,13 +1471,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.01062127,
    "bar_ts": 1796832000000,
-   "closed_ms": null,
+   "closed_ms": 1796944500000,
    "created_ms": 1796835649634,
    "entry": 0.8119,
    "executed": false,
@@ -1502,9 +1500,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": 1.9388472376655592,
    "side": "SHORT",
-   "status": "open",
+   "status": "tp",
    "stop": 0.8278319049999999,
    "strategy": "idea_tier_B",
    "symbol": "XRPUSDT",
@@ -1513,7 +1511,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.4670358,
    "bar_ts": 1796842800000,
