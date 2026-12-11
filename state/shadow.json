@@ -1902,13 +1902,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 2.25606459,
    "bar_ts": 1796907600000,
-   "closed_ms": null,
+   "closed_ms": 1797009300000,
    "created_ms": 1796911252281,
    "entry": 184.2,
    "executed": false,
@@ -1930,9 +1928,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.06531727888163,
    "side": "SHORT",
-   "status": "open",
+   "status": "sl",
    "stop": 187.58409688499998,
    "strategy": "idea_tier_B",
    "symbol": "BCHUSDT",
@@ -1941,7 +1939,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.07048111,
    "bar_ts": 1796911200000,
