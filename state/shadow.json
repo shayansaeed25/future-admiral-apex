@@ -1585,6 +1585,80 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00060441,
+   "bar_ts": 1796911200000,
+   "closed_ms": 1797000300000,
+   "created_ms": 1796916649398,
+   "entry": 0.04815,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1796911200000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 71,
+    "regime": -32.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.9362684270611008,
+   "side": "SHORT",
+   "status": "tp",
+   "stop": 0.049056615,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04633677,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.08751513,
+   "bar_ts": 1796940000000,
+   "closed_ms": 1797000300000,
+   "created_ms": 1796943648414,
+   "entry": 7.213,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LINKUSDT|1h|SHORT|1796940000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 61,
+    "regime": -57.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.9340639727096332,
+   "side": "SHORT",
+   "status": "tp",
+   "stop": 7.344272695,
+   "strategy": "idea_tier_B",
+   "symbol": "LINKUSDT",
+   "tf": "1h",
+   "tp": 6.95045461,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -1700,43 +1774,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.00060441,
-   "bar_ts": 1796911200000,
-   "closed_ms": null,
-   "created_ms": 1796916649398,
-   "entry": 0.04815,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|DOGEUSDT|1h|SHORT|1796911200000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 71,
-    "regime": -32.5,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.049056615,
-   "strategy": "idea_tier_B",
-   "symbol": "DOGEUSDT",
-   "tf": "1h",
-   "tp": 0.04633677,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 636.30647739,
    "bar_ts": 1796914800000,
    "closed_ms": null,
@@ -1810,43 +1847,6 @@
    "symbol": "ADAUSDT",
    "tf": "1h",
    "tp": 0.12204029000000001,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.08751513,
-   "bar_ts": 1796940000000,
-   "closed_ms": null,
-   "created_ms": 1796943648414,
-   "entry": 7.213,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|LINKUSDT|1h|SHORT|1796940000000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 61,
-    "regime": -57.7,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 7.344272695,
-   "strategy": "idea_tier_B",
-   "symbol": "LINKUSDT",
-   "tf": "1h",
-   "tp": 6.95045461,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -2080,6 +2080,129 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00052596,
+   "bar_ts": 1796997600000,
+   "closed_ms": null,
+   "created_ms": 1797001250204,
+   "entry": 0.04606,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1796997600000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "momentum",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 100,
+    "regime": -52.8,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "bollinger_breakout",
+     "donchian_breakout",
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.04684894,
+   "strategy": "idea_tier_A",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04448212,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.07934634,
+   "bar_ts": 1796997600000,
+   "closed_ms": null,
+   "created_ms": 1797001250204,
+   "entry": 6.925,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|LINKUSDT|1h|SHORT|1796997600000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "momentum",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 100,
+    "regime": -52.8,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "donchian_breakout",
+     "admiral_pullback",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 7.04401951,
+   "strategy": "idea_tier_A",
+   "symbol": "LINKUSDT",
+   "tf": "1h",
+   "tp": 6.68696098,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.56574124,
+   "bar_ts": 1796997600000,
+   "closed_ms": null,
+   "created_ms": 1797001250204,
+   "entry": 36.89,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LTCUSDT|1h|SHORT|1796997600000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -52.8,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 37.73861186,
+   "strategy": "idea_tier_B",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 35.192776280000004,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -2109,6 +2232,7 @@
   "IDEA|DOGEUSDT|1h|LONG|1796842800000|B": 1796848239178,
   "IDEA|DOGEUSDT|1h|SHORT|1796832000000|B": 1796835649634,
   "IDEA|DOGEUSDT|1h|SHORT|1796911200000|B": 1796916649398,
+  "IDEA|DOGEUSDT|1h|SHORT|1796997600000|A": 1797001250204,
   "IDEA|DOTUSDT|1h|LONG|1796817600000|B": 1796823050894,
   "IDEA|DOTUSDT|1h|LONG|1796882400000|B": 1796886044936,
   "IDEA|DOTUSDT|1h|LONG|1796900400000|B": 1796904046472,
@@ -2124,10 +2248,12 @@
   "IDEA|LINKUSDT|1h|LONG|1796882400000|B": 1796886044936,
   "IDEA|LINKUSDT|1h|SHORT|1796832000000|B": 1796835649634,
   "IDEA|LINKUSDT|1h|SHORT|1796940000000|B": 1796943648414,
+  "IDEA|LINKUSDT|1h|SHORT|1796997600000|A": 1797001250204,
   "IDEA|LTCUSDT|1h|LONG|1796817600000|A": 1796823050894,
   "IDEA|LTCUSDT|1h|LONG|1796839200000|B": 1796844648493,
   "IDEA|LTCUSDT|1h|LONG|1796842800000|B": 1796848239178,
   "IDEA|LTCUSDT|1h|LONG|1796976000000|B": 1796979649113,
+  "IDEA|LTCUSDT|1h|SHORT|1796997600000|B": 1797001250204,
   "IDEA|SOLUSDT|1h|LONG|1796817600000|A": 1796823050894,
   "IDEA|SOLUSDT|1h|LONG|1796846400000|B": 1796850053092,
   "IDEA|SOLUSDT|1h|SHORT|1796889600000|B": 1796893244469,
