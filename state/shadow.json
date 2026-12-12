@@ -2335,6 +2335,45 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.06500607,
+   "bar_ts": 1797048000000,
+   "closed_ms": 1797056100000,
+   "created_ms": 1797051644609,
+   "entry": 5.972,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1797048000000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 83,
+    "regime": -4.4,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0734946751895629,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 5.874490895,
+   "strategy": "idea_tier_A",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 6.16701821,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -2643,45 +2682,6 @@
    "symbol": "LTCUSDT",
    "tf": "1h",
    "tp": 36.27228456,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.06500607,
-   "bar_ts": 1797048000000,
-   "closed_ms": null,
-   "created_ms": 1797051644609,
-   "entry": 5.972,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|AVAXUSDT|1h|LONG|1797048000000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 83,
-    "regime": -4.4,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "bollinger_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 5.874490895,
-   "strategy": "idea_tier_A",
-   "symbol": "AVAXUSDT",
-   "tf": "1h",
-   "tp": 6.16701821,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
