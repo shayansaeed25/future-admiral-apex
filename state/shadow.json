@@ -2909,6 +2909,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 337.05583655,
+   "bar_ts": 1797076800000,
+   "closed_ms": null,
+   "created_ms": 1797080442710,
+   "entry": 47749.01,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BTCUSDT|1h|LONG|1797076800000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 69,
+    "regime": 4.0,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "supertrend_flip",
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 47243.426245175004,
+   "strategy": "idea_tier_B",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 48760.17750965,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -2939,6 +2977,7 @@
   "IDEA|BNBUSDT|1h|SHORT|1796889600000|B": 1796893244469,
   "IDEA|BNBUSDT|1h|SHORT|1796911200000|B": 1796914849091,
   "IDEA|BTCUSDT|1h|LONG|1796817600000|A": 1796823050894,
+  "IDEA|BTCUSDT|1h|LONG|1797076800000|B": 1797080442710,
   "IDEA|BTCUSDT|1h|SHORT|1796842800000|B": 1796846444900,
   "IDEA|BTCUSDT|1h|SHORT|1796914800000|A": 1796918446797,
   "IDEA|DOGEUSDT|1h|LONG|1796817600000|B": 1796823050894,
