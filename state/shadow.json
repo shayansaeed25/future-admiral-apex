@@ -2723,6 +2723,81 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 2.15944403,
+   "bar_ts": 1797055200000,
+   "closed_ms": null,
+   "created_ms": 1797058857349,
+   "entry": 187.3,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BCHUSDT|1h|LONG|1797055200000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": -8.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 184.06083395500002,
+   "strategy": "idea_tier_B",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 193.77833209000002,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.67026545,
+   "bar_ts": 1797055200000,
+   "closed_ms": null,
+   "created_ms": 1797058857349,
+   "entry": 38.55,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LTCUSDT|1h|LONG|1797055200000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 58,
+    "regime": -8.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 37.544601824999994,
+   "strategy": "idea_tier_B",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 40.56079635,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -2741,6 +2816,7 @@
   "IDEA|BCHUSDT|1h|LONG|1796828400000|B": 1796833841951,
   "IDEA|BCHUSDT|1h|LONG|1796846400000|B": 1796850053092,
   "IDEA|BCHUSDT|1h|LONG|1797008400000|A": 1797012044997,
+  "IDEA|BCHUSDT|1h|LONG|1797055200000|B": 1797058857349,
   "IDEA|BCHUSDT|1h|SHORT|1796824800000|A": 1796828445898,
   "IDEA|BCHUSDT|1h|SHORT|1796907600000|B": 1796911252281,
   "IDEA|BCHUSDT|1h|SHORT|1797015600000|B": 1797019245405,
@@ -2785,6 +2861,7 @@
   "IDEA|LTCUSDT|1h|LONG|1797001200000|B": 1797004842432,
   "IDEA|LTCUSDT|1h|LONG|1797008400000|A": 1797012044997,
   "IDEA|LTCUSDT|1h|LONG|1797015600000|B": 1797021048535,
+  "IDEA|LTCUSDT|1h|LONG|1797055200000|B": 1797058857349,
   "IDEA|LTCUSDT|1h|SHORT|1796997600000|B": 1797001250204,
   "IDEA|LTCUSDT|1h|SHORT|1797019200000|B": 1797022846316,
   "IDEA|SOLUSDT|1h|LONG|1796817600000|A": 1796823050894,
