@@ -3062,6 +3062,86 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.44286589,
+   "bar_ts": 1797098400000,
+   "closed_ms": null,
+   "created_ms": 1797102044733,
+   "entry": 57.41,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|SOLUSDT|1h|SHORT|1797098400000|A",
+   "meta": {
+    "families": [
+     "momentum",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 85,
+    "regime": -7.5,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "smc_cvd_breakdown",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 58.07429883499999,
+   "strategy": "idea_tier_A",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 56.081402329999996,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00033735,
+   "bar_ts": 1797098400000,
+   "closed_ms": null,
+   "created_ms": 1797102044733,
+   "entry": 0.04752,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1797098400000|B",
+   "meta": {
+    "families": [
+     "momentum",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 71,
+    "regime": -7.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.048026025,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04650795,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -3092,6 +3172,7 @@
   "IDEA|DOGEUSDT|1h|SHORT|1796911200000|B": 1796916649398,
   "IDEA|DOGEUSDT|1h|SHORT|1796997600000|A": 1797001250204,
   "IDEA|DOGEUSDT|1h|SHORT|1797001200000|A": 1797004842432,
+  "IDEA|DOGEUSDT|1h|SHORT|1797098400000|B": 1797102044733,
   "IDEA|DOTUSDT|1h|LONG|1796882400000|B": 1796886044936,
   "IDEA|DOTUSDT|1h|LONG|1796900400000|B": 1796904046472,
   "IDEA|DOTUSDT|1h|LONG|1796979600000|B": 1796983247400,
@@ -3121,6 +3202,7 @@
   "IDEA|SOLUSDT|1h|SHORT|1796889600000|B": 1796893244469,
   "IDEA|SOLUSDT|1h|SHORT|1796911200000|B": 1796914849091,
   "IDEA|SOLUSDT|1h|SHORT|1796972400000|A": 1796976045853,
+  "IDEA|SOLUSDT|1h|SHORT|1797098400000|A": 1797102044733,
   "IDEA|XRPUSDT|1h|LONG|1796842800000|B": 1796846444900,
   "IDEA|XRPUSDT|1h|SHORT|1796950800000|B": 1796954446273
  }
