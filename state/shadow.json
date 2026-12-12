@@ -2180,6 +2180,46 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.70540888,
+   "bar_ts": 1796972400000,
+   "closed_ms": 1797038100000,
+   "created_ms": 1796976045853,
+   "entry": 56.67,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|SOLUSDT|1h|SHORT|1796972400000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 91,
+    "regime": -55.5,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0642691087189038,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 57.72811332,
+   "strategy": "idea_tier_A",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 54.55377336,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -2405,46 +2445,6 @@
    "symbol": "ETHUSDT",
    "tf": "1h",
    "tp": 1405.99382805,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.70540888,
-   "bar_ts": 1796972400000,
-   "closed_ms": null,
-   "created_ms": 1796976045853,
-   "entry": 56.67,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|SOLUSDT|1h|SHORT|1796972400000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 91,
-    "regime": -55.5,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "bollinger_breakout",
-     "donchian_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 57.72811332,
-   "strategy": "idea_tier_A",
-   "symbol": "SOLUSDT",
-   "tf": "1h",
-   "tp": 54.55377336,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
