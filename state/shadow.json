@@ -2417,6 +2417,45 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 636.30647739,
+   "bar_ts": 1796914800000,
+   "closed_ms": 1797085800000,
+   "created_ms": 1796918446797,
+   "entry": 47240.03,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|BTCUSDT|1h|SHORT|1796914800000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 76,
+    "regime": -37.8,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0593928010210034,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 48194.489716085,
+   "strategy": "idea_tier_A",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 45331.11056783,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -2453,45 +2492,6 @@
    "symbol": "BNBUSDT",
    "tf": "1h",
    "tp": 432.43520879,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 636.30647739,
-   "bar_ts": 1796914800000,
-   "closed_ms": null,
-   "created_ms": 1796918446797,
-   "entry": 47240.03,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|BTCUSDT|1h|SHORT|1796914800000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 76,
-    "regime": -37.8,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "donchian_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 48194.489716085,
-   "strategy": "idea_tier_A",
-   "symbol": "BTCUSDT",
-   "tf": "1h",
-   "tp": 45331.11056783,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
