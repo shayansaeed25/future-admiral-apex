@@ -2456,13 +2456,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 4.71159707,
    "bar_ts": 1796911200000,
-   "closed_ms": null,
+   "closed_ms": 1797088500000,
    "created_ms": 1796914849091,
    "entry": 446.57,
    "executed": false,
@@ -2484,9 +2482,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -0.8483866384609976,
    "side": "SHORT",
-   "status": "open",
+   "status": "expired",
    "stop": 453.637395605,
    "strategy": "idea_tier_B",
    "symbol": "BNBUSDT",
@@ -2495,7 +2493,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.00138657,
    "bar_ts": 1796932800000,
@@ -3042,7 +3042,6 @@
   "IDEA|BCHUSDT|1h|LONG|1796846400000|B": 1796850053092,
   "IDEA|BCHUSDT|1h|LONG|1797008400000|A": 1797012044997,
   "IDEA|BCHUSDT|1h|LONG|1797055200000|B": 1797058857349,
-  "IDEA|BCHUSDT|1h|SHORT|1796824800000|A": 1796828445898,
   "IDEA|BCHUSDT|1h|SHORT|1796907600000|B": 1796911252281,
   "IDEA|BCHUSDT|1h|SHORT|1797015600000|B": 1797019245405,
   "IDEA|BNBUSDT|1h|LONG|1796846400000|B": 1796850053092,
@@ -3067,7 +3066,6 @@
   "IDEA|DOTUSDT|1h|LONG|1797084000000|B": 1797087644668,
   "IDEA|DOTUSDT|1h|SHORT|1796832000000|B": 1796835649634,
   "IDEA|DOTUSDT|1h|SHORT|1796994000000|A": 1796997645382,
-  "IDEA|ETHUSDT|1h|LONG|1796824800000|B": 1796828445898,
   "IDEA|ETHUSDT|1h|LONG|1796846400000|B": 1796850053092,
   "IDEA|ETHUSDT|1h|LONG|1796882400000|B": 1796886044936,
   "IDEA|ETHUSDT|1h|LONG|1797069600000|B": 1797073250343,
