@@ -2138,6 +2138,48 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00056053,
+   "bar_ts": 1797001200000,
+   "closed_ms": 1797034500000,
+   "created_ms": 1797004842432,
+   "entry": 0.04673,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1797001200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "momentum",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 100,
+    "regime": -42.8,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "bollinger_breakout",
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0666940217294347,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.047570795,
+   "strategy": "idea_tier_A",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.045048410000000004,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -2442,48 +2484,6 @@
    "symbol": "DOTUSDT",
    "tf": "1h",
    "tp": 0.5291347000000001,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00056053,
-   "bar_ts": 1797001200000,
-   "closed_ms": null,
-   "created_ms": 1797004842432,
-   "entry": 0.04673,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|DOGEUSDT|1h|SHORT|1797001200000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "momentum",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 100,
-    "regime": -42.8,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "macd_cross",
-     "bollinger_breakout",
-     "donchian_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.047570795,
-   "strategy": "idea_tier_A",
-   "symbol": "DOGEUSDT",
-   "tf": "1h",
-   "tp": 0.045048410000000004,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
