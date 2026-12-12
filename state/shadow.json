@@ -2798,6 +2798,80 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 2.98678665,
+   "bar_ts": 1797062400000,
+   "closed_ms": null,
+   "created_ms": 1797066045328,
+   "entry": 449.44,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|LONG|1797062400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": -9.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 444.959820025,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 458.40035995,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.06660735,
+   "bar_ts": 1797062400000,
+   "closed_ms": null,
+   "created_ms": 1797066045328,
+   "entry": 5.851,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1797062400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -9.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 5.751088975,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 6.05082205,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -2810,6 +2884,7 @@
   "IDEA|AVAXUSDT|1h|LONG|1796882400000|B": 1796886044936,
   "IDEA|AVAXUSDT|1h|LONG|1797044400000|A": 1797048046618,
   "IDEA|AVAXUSDT|1h|LONG|1797048000000|A": 1797051644609,
+  "IDEA|AVAXUSDT|1h|LONG|1797062400000|B": 1797066045328,
   "IDEA|AVAXUSDT|1h|SHORT|1796911200000|B": 1796914849091,
   "IDEA|AVAXUSDT|1h|SHORT|1797051600000|B": 1797055245439,
   "IDEA|BCHUSDT|1h|LONG|1796817600000|A": 1796823050894,
@@ -2822,6 +2897,7 @@
   "IDEA|BCHUSDT|1h|SHORT|1797015600000|B": 1797019245405,
   "IDEA|BNBUSDT|1h|LONG|1796817600000|A": 1796823050894,
   "IDEA|BNBUSDT|1h|LONG|1796846400000|B": 1796850053092,
+  "IDEA|BNBUSDT|1h|LONG|1797062400000|B": 1797066045328,
   "IDEA|BNBUSDT|1h|SHORT|1796835600000|B": 1796839243811,
   "IDEA|BNBUSDT|1h|SHORT|1796889600000|B": 1796893244469,
   "IDEA|BNBUSDT|1h|SHORT|1796911200000|B": 1796914849091,
