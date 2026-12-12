@@ -2294,6 +2294,47 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.05516065,
+   "bar_ts": 1797044400000,
+   "closed_ms": 1797051600000,
+   "created_ms": 1797048046618,
+   "entry": 5.794,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1797044400000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 75,
+    "regime": -4.9,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "supertrend_flip",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.915969083032923,
+   "side": "LONG",
+   "status": "tp",
+   "stop": 5.7112590249999995,
+   "strategy": "idea_tier_A",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.95948195,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -2607,28 +2648,26 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.05516065,
-   "bar_ts": 1797044400000,
+   "atr": 0.06500607,
+   "bar_ts": 1797048000000,
    "closed_ms": null,
-   "created_ms": 1797048046618,
-   "entry": 5.794,
+   "created_ms": 1797051644609,
+   "entry": 5.972,
    "executed": false,
    "grade": "A",
-   "key": "IDEA|AVAXUSDT|1h|LONG|1797044400000|A",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1797048000000|A",
    "meta": {
     "families": [
      "breakout",
-     "smc",
-     "trend"
+     "smc"
     ],
     "idea": true,
-    "quality": 75,
-    "regime": -4.9,
+    "quality": 83,
+    "regime": -4.4,
     "regime_known": true,
     "tier": "A",
     "triggers": [
      "bollinger_breakout",
-     "supertrend_flip",
      "smc_cvd_breakdown"
     ]
    },
@@ -2638,11 +2677,11 @@
    "result_r": null,
    "side": "LONG",
    "status": "open",
-   "stop": 5.7112590249999995,
+   "stop": 5.874490895,
    "strategy": "idea_tier_A",
    "symbol": "AVAXUSDT",
    "tf": "1h",
-   "tp": 5.95948195,
+   "tp": 6.16701821,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -2657,6 +2696,7 @@
   "IDEA|AVAXUSDT|1h|LONG|1796842800000|B": 1796846444900,
   "IDEA|AVAXUSDT|1h|LONG|1796882400000|B": 1796886044936,
   "IDEA|AVAXUSDT|1h|LONG|1797044400000|A": 1797048046618,
+  "IDEA|AVAXUSDT|1h|LONG|1797048000000|A": 1797051644609,
   "IDEA|AVAXUSDT|1h|SHORT|1796911200000|B": 1796914849091,
   "IDEA|BCHUSDT|1h|LONG|1796817600000|A": 1796823050894,
   "IDEA|BCHUSDT|1h|LONG|1796828400000|B": 1796833841951,
