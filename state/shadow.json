@@ -2257,13 +2257,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.07048111,
    "bar_ts": 1796911200000,
-   "closed_ms": null,
+   "closed_ms": 1797046200000,
    "created_ms": 1796914849091,
    "entry": 5.672,
    "executed": false,
@@ -2285,9 +2283,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.0643803708539779,
    "side": "SHORT",
-   "status": "open",
+   "status": "sl",
    "stop": 5.777721665,
    "strategy": "idea_tier_B",
    "symbol": "AVAXUSDT",
@@ -2296,7 +2294,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 4.71159707,
    "bar_ts": 1796911200000,
