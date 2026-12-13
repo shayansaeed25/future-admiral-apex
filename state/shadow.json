@@ -3451,6 +3451,45 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 1.52983791,
+   "bar_ts": 1797156000000,
+   "closed_ms": 1797178500000,
+   "created_ms": 1797159647156,
+   "entry": 185.3,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|BCHUSDT|1h|SHORT|1797156000000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "momentum"
+    ],
+    "idea": true,
+    "quality": 77,
+    "regime": -17.7,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "bollinger_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0968991544993152,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 187.59475686500002,
+   "strategy": "idea_tier_A",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 180.71048627000002,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -3715,45 +3754,6 @@
    "symbol": "ETHUSDT",
    "tf": "1h",
    "tp": 1456.71870958,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 1.52983791,
-   "bar_ts": 1797156000000,
-   "closed_ms": null,
-   "created_ms": 1797159647156,
-   "entry": 185.3,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|BCHUSDT|1h|SHORT|1797156000000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "momentum"
-    ],
-    "idea": true,
-    "quality": 77,
-    "regime": -17.7,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "macd_cross",
-     "bollinger_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 187.59475686500002,
-   "strategy": "idea_tier_A",
-   "symbol": "BCHUSDT",
-   "tf": "1h",
-   "tp": 180.71048627000002,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
