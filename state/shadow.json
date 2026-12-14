@@ -4475,6 +4475,84 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.51101807,
+   "bar_ts": 1797235200000,
+   "closed_ms": 1797261300000,
+   "created_ms": 1797238858536,
+   "entry": 57.39,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|SOLUSDT|1h|SHORT|1797235200000|A",
+   "meta": {
+    "families": [
+     "momentum",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 92,
+    "regime": -35.8,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0898441810482355,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 58.156527105,
+   "strategy": "idea_tier_A",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 55.85694579,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.04773422,
+   "bar_ts": 1797235200000,
+   "closed_ms": 1797262200000,
+   "created_ms": 1797238858536,
+   "entry": 5.719,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|AVAXUSDT|1h|SHORT|1797235200000|A",
+   "meta": {
+    "families": [
+     "momentum",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 84,
+    "regime": -35.8,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0958473816059002,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 5.79060133,
+   "strategy": "idea_tier_A",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.57579734,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -4632,45 +4710,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.51101807,
-   "bar_ts": 1797235200000,
-   "closed_ms": null,
-   "created_ms": 1797238858536,
-   "entry": 57.39,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|SOLUSDT|1h|SHORT|1797235200000|A",
-   "meta": {
-    "families": [
-     "momentum",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 92,
-    "regime": -35.8,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "macd_cross",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 58.156527105,
-   "strategy": "idea_tier_A",
-   "symbol": "SOLUSDT",
-   "tf": "1h",
-   "tp": 55.85694579,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 0.00037897,
    "bar_ts": 1797235200000,
    "closed_ms": null,
@@ -4707,45 +4746,6 @@
    "symbol": "DOGEUSDT",
    "tf": "1h",
    "tp": 0.046413090000000004,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.04773422,
-   "bar_ts": 1797235200000,
-   "closed_ms": null,
-   "created_ms": 1797238858536,
-   "entry": 5.719,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|AVAXUSDT|1h|SHORT|1797235200000|A",
-   "meta": {
-    "families": [
-     "momentum",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 84,
-    "regime": -35.8,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "macd_cross",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 5.79060133,
-   "strategy": "idea_tier_A",
-   "symbol": "AVAXUSDT",
-   "tf": "1h",
-   "tp": 5.57579734,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
