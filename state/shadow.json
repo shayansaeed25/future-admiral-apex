@@ -4744,13 +4744,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 2.470219,
    "bar_ts": 1797177600000,
-   "closed_ms": null,
+   "closed_ms": 1797280200000,
    "created_ms": 1797181245994,
    "entry": 449.03,
    "executed": false,
@@ -4772,9 +4770,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": 1.854578075871006,
    "side": "SHORT",
-   "status": "open",
+   "status": "tp",
    "stop": 452.7353285,
    "strategy": "idea_tier_B",
    "symbol": "BNBUSDT",
@@ -4783,7 +4781,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.00037897,
    "bar_ts": 1797235200000,
