@@ -4057,13 +4057,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 2.15944403,
    "bar_ts": 1797055200000,
-   "closed_ms": null,
+   "closed_ms": 1797232500000,
    "created_ms": 1797058857349,
    "entry": 187.3,
    "executed": false,
@@ -4086,9 +4084,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -0.16200466191291313,
    "side": "LONG",
-   "status": "open",
+   "status": "expired",
    "stop": 184.06083395500002,
    "strategy": "idea_tier_B",
    "symbol": "BCHUSDT",
@@ -4101,7 +4099,7 @@
   {
    "atr": 0.54561381,
    "bar_ts": 1797138000000,
-   "closed_ms": null,
+   "closed_ms": 1797233400000,
    "created_ms": 1797143439718,
    "entry": 40.17,
    "executed": false,
@@ -4123,9 +4121,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.0588988024331714,
    "side": "LONG",
-   "status": "open",
+   "status": "sl",
    "stop": 39.351579285,
    "strategy": "idea_tier_B",
    "symbol": "LTCUSDT",
@@ -4134,7 +4132,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 9.42043014,
    "bar_ts": 1797148800000,
@@ -4554,6 +4554,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 1.36311338,
+   "bar_ts": 1797228000000,
+   "closed_ms": null,
+   "created_ms": 1797233438034,
+   "entry": 187.1,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BCHUSDT|1h|LONG|1797228000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 57,
+    "regime": -26.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 185.05532993,
+   "strategy": "idea_tier_B",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 191.18934013999998,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -4571,6 +4608,7 @@
   "IDEA|AVAXUSDT|1h|SHORT|1797051600000|B": 1797055245439,
   "IDEA|BCHUSDT|1h|LONG|1797008400000|A": 1797012044997,
   "IDEA|BCHUSDT|1h|LONG|1797055200000|B": 1797058857349,
+  "IDEA|BCHUSDT|1h|LONG|1797228000000|B": 1797233438034,
   "IDEA|BCHUSDT|1h|SHORT|1797015600000|B": 1797019245405,
   "IDEA|BCHUSDT|1h|SHORT|1797156000000|A": 1797159647156,
   "IDEA|BNBUSDT|1h|LONG|1797062400000|B": 1797066045328,
