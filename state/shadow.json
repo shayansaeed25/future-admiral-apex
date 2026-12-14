@@ -4403,6 +4403,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00668165,
+   "bar_ts": 1797224400000,
+   "closed_ms": null,
+   "created_ms": 1797228051434,
+   "entry": 0.567,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|SHORT|1797224400000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": -25.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion",
+     "bollinger_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.5770224749999999,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.54695505,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -4446,6 +4484,7 @@
   "IDEA|DOTUSDT|1h|LONG|1797213600000|A": 1797217247109,
   "IDEA|DOTUSDT|1h|SHORT|1796994000000|A": 1796997645382,
   "IDEA|DOTUSDT|1h|SHORT|1797148800000|B": 1797152445194,
+  "IDEA|DOTUSDT|1h|SHORT|1797224400000|B": 1797228051434,
   "IDEA|ETHUSDT|1h|LONG|1797069600000|B": 1797073250343,
   "IDEA|ETHUSDT|1h|LONG|1797138000000|A": 1797141648690,
   "IDEA|ETHUSDT|1h|LONG|1797159600000|B": 1797163246388,
