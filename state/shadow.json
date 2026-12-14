@@ -4243,6 +4243,45 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 11.60699683,
+   "bar_ts": 1797228000000,
+   "closed_ms": 1797239700000,
+   "created_ms": 1797231645805,
+   "entry": 1483.84,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|ETHUSDT|1h|LONG|1797228000000|A",
+   "meta": {
+    "families": [
+     "momentum",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 75,
+    "regime": -26.1,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.1022721051264386,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 1466.429504755,
+   "strategy": "idea_tier_A",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1518.66099049,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -4475,45 +4514,6 @@
    "symbol": "DOTUSDT",
    "tf": "1h",
    "tp": 0.54695505,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 11.60699683,
-   "bar_ts": 1797228000000,
-   "closed_ms": null,
-   "created_ms": 1797231645805,
-   "entry": 1483.84,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|ETHUSDT|1h|LONG|1797228000000|A",
-   "meta": {
-    "families": [
-     "momentum",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 75,
-    "regime": -26.1,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "macd_cross",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 1466.429504755,
-   "strategy": "idea_tier_A",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1518.66099049,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
