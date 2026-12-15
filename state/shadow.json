@@ -5465,13 +5465,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.5259378,
    "bar_ts": 1797278400000,
-   "closed_ms": null,
+   "closed_ms": 1797323400000,
    "created_ms": 1797282049988,
    "entry": 40.06,
    "executed": false,
@@ -5495,9 +5493,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": 1.939065037728796,
    "side": "SHORT",
-   "status": "open",
+   "status": "tp",
    "stop": 40.8489067,
    "strategy": "idea_tier_B",
    "symbol": "LTCUSDT",
@@ -5506,7 +5504,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.00050607,
    "bar_ts": 1797285600000,
@@ -5884,6 +5884,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.56198252,
+   "bar_ts": 1797318000000,
+   "closed_ms": null,
+   "created_ms": 1797323439327,
+   "entry": 38.87,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LTCUSDT|1h|SHORT|1797318000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 75,
+    "regime": -59.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "supertrend_flip"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 39.71297378,
+   "strategy": "idea_tier_B",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 37.184052439999995,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -5957,6 +5994,7 @@
   "IDEA|LTCUSDT|1h|LONG|1797253200000|B": 1797256852685,
   "IDEA|LTCUSDT|1h|SHORT|1797231600000|A": 1797235245258,
   "IDEA|LTCUSDT|1h|SHORT|1797278400000|B": 1797282049988,
+  "IDEA|LTCUSDT|1h|SHORT|1797318000000|B": 1797323439327,
   "IDEA|SOLUSDT|1h|LONG|1797285600000|B": 1797289249685,
   "IDEA|SOLUSDT|1h|SHORT|1797098400000|A": 1797102044733,
   "IDEA|SOLUSDT|1h|SHORT|1797156000000|B": 1797159647156,
