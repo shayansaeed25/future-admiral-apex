@@ -5541,6 +5541,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 4.29947897,
+   "bar_ts": 1797314400000,
+   "closed_ms": 1797326100000,
+   "created_ms": 1797318048719,
+   "entry": 418.79,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|SHORT|1797314400000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 91,
+    "regime": -58.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0779238606207209,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 425.239218455,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 405.89156309000003,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -5806,44 +5844,6 @@
    "symbol": "DOTUSDT",
    "tf": "1h",
    "tp": 0.51796034,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 4.29947897,
-   "bar_ts": 1797314400000,
-   "closed_ms": null,
-   "created_ms": 1797318048719,
-   "entry": 418.79,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BNBUSDT|1h|SHORT|1797314400000|B",
-   "meta": {
-    "families": [
-     "breakout"
-    ],
-    "idea": true,
-    "quality": 91,
-    "regime": -58.5,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "bollinger_breakout",
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 425.239218455,
-   "strategy": "idea_tier_B",
-   "symbol": "BNBUSDT",
-   "tf": "1h",
-   "tp": 405.89156309000003,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
