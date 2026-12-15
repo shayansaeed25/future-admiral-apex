@@ -5734,6 +5734,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00801322,
+   "bar_ts": 1797310800000,
+   "closed_ms": null,
+   "created_ms": 1797314449863,
+   "entry": 0.542,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|SHORT|1797310800000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 67,
+    "regime": -56.9,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.55401983,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.51796034,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -5747,7 +5785,6 @@
   "IDEA|AVAXUSDT|1h|LONG|1797138000000|B": 1797141648690,
   "IDEA|AVAXUSDT|1h|LONG|1797184800000|B": 1797188456885,
   "IDEA|AVAXUSDT|1h|LONG|1797228000000|B": 1797231645805,
-  "IDEA|AVAXUSDT|1h|SHORT|1797051600000|B": 1797055245439,
   "IDEA|AVAXUSDT|1h|SHORT|1797235200000|A": 1797238858536,
   "IDEA|AVAXUSDT|1h|SHORT|1797264000000|B": 1797267653312,
   "IDEA|BCHUSDT|1h|LONG|1797055200000|B": 1797058857349,
@@ -5787,6 +5824,7 @@
   "IDEA|DOTUSDT|1h|SHORT|1797224400000|B": 1797228051434,
   "IDEA|DOTUSDT|1h|SHORT|1797264000000|A": 1797267653312,
   "IDEA|DOTUSDT|1h|SHORT|1797296400000|B": 1797300050338,
+  "IDEA|DOTUSDT|1h|SHORT|1797310800000|B": 1797314449863,
   "IDEA|ETHUSDT|1h|LONG|1797069600000|B": 1797073250343,
   "IDEA|ETHUSDT|1h|LONG|1797138000000|A": 1797141648690,
   "IDEA|ETHUSDT|1h|LONG|1797159600000|B": 1797163246388,
