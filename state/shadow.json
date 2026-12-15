@@ -5999,6 +5999,82 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.0527601,
+   "bar_ts": 1797332400000,
+   "closed_ms": null,
+   "created_ms": 1797336052871,
+   "entry": 5.512,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|SHORT|1797332400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 75,
+    "regime": -49.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 5.591140149999999,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.353719699999999,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.59511511,
+   "bar_ts": 1797332400000,
+   "closed_ms": null,
+   "created_ms": 1797336052871,
+   "entry": 55.7,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|SOLUSDT|1h|SHORT|1797332400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 74,
+    "regime": -49.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 56.592672665,
+   "strategy": "idea_tier_B",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 53.914654670000004,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -6014,6 +6090,7 @@
   "IDEA|AVAXUSDT|1h|SHORT|1797235200000|A": 1797238858536,
   "IDEA|AVAXUSDT|1h|SHORT|1797264000000|B": 1797267653312,
   "IDEA|AVAXUSDT|1h|SHORT|1797314400000|B": 1797318048719,
+  "IDEA|AVAXUSDT|1h|SHORT|1797332400000|B": 1797336052871,
   "IDEA|BCHUSDT|1h|LONG|1797228000000|B": 1797233438034,
   "IDEA|BCHUSDT|1h|SHORT|1797156000000|A": 1797159647156,
   "IDEA|BCHUSDT|1h|SHORT|1797256800000|B": 1797260462705,
@@ -6077,6 +6154,7 @@
   "IDEA|SOLUSDT|1h|SHORT|1797156000000|B": 1797159647156,
   "IDEA|SOLUSDT|1h|SHORT|1797235200000|A": 1797238858536,
   "IDEA|SOLUSDT|1h|SHORT|1797264000000|B": 1797267653312,
+  "IDEA|SOLUSDT|1h|SHORT|1797332400000|B": 1797336052871,
   "IDEA|XRPUSDT|1h|LONG|1797138000000|B": 1797141648690,
   "IDEA|XRPUSDT|1h|LONG|1797166800000|B": 1797170444365,
   "IDEA|XRPUSDT|1h|SHORT|1797163200000|B": 1797166848324,
