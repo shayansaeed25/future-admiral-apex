@@ -6763,6 +6763,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.73168055,
+   "bar_ts": 1797386400000,
+   "closed_ms": 1797416100000,
+   "created_ms": 1797390046093,
+   "entry": 42.12,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LTCUSDT|1h|LONG|1797386400000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 58,
+    "regime": -41.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0460528846912769,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 41.022479175,
+   "strategy": "idea_tier_B",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 44.31504165,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -7029,43 +7066,6 @@
    "symbol": "BNBUSDT",
    "tf": "1h",
    "tp": 417.14881627,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.73168055,
-   "bar_ts": 1797386400000,
-   "closed_ms": null,
-   "created_ms": 1797390046093,
-   "entry": 42.12,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|LTCUSDT|1h|LONG|1797386400000|B",
-   "meta": {
-    "families": [
-     "breakout"
-    ],
-    "idea": true,
-    "quality": 58,
-    "regime": -41.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 41.022479175,
-   "strategy": "idea_tier_B",
-   "symbol": "LTCUSDT",
-   "tf": "1h",
-   "tp": 44.31504165,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
