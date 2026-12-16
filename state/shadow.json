@@ -6459,6 +6459,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.61510172,
+   "bar_ts": 1797364800000,
+   "closed_ms": 1797386400000,
+   "created_ms": 1797368445611,
+   "entry": 40.27,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LTCUSDT|1h|SHORT|1797364800000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": -28.8,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0523750770848115,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 41.19265258,
+   "strategy": "idea_tier_B",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 38.42469484,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -6765,43 +6802,6 @@
    "symbol": "DOTUSDT",
    "tf": "1h",
    "tp": 0.5158894300000001,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.61510172,
-   "bar_ts": 1797364800000,
-   "closed_ms": null,
-   "created_ms": 1797368445611,
-   "entry": 40.27,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|LTCUSDT|1h|SHORT|1797364800000|B",
-   "meta": {
-    "families": [
-     "oscillator"
-    ],
-    "idea": true,
-    "quality": 60,
-    "regime": -28.8,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "bollinger_reversion"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 41.19265258,
-   "strategy": "idea_tier_B",
-   "symbol": "LTCUSDT",
-   "tf": "1h",
-   "tp": 38.42469484,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
