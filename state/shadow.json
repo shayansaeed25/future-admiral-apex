@@ -7846,6 +7846,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00052236,
+   "bar_ts": 1797454800000,
+   "closed_ms": null,
+   "created_ms": 1797458450738,
+   "entry": 0.0436,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1797454800000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 63,
+    "regime": -38.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.04438354,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04203292,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -7889,6 +7927,7 @@
   "IDEA|DOGEUSDT|1h|SHORT|1797285600000|B": 1797289249685,
   "IDEA|DOGEUSDT|1h|SHORT|1797400800000|B": 1797406249955,
   "IDEA|DOGEUSDT|1h|SHORT|1797433200000|A": 1797436860883,
+  "IDEA|DOGEUSDT|1h|SHORT|1797454800000|B": 1797458450738,
   "IDEA|DOTUSDT|1h|LONG|1797213600000|A": 1797217247109,
   "IDEA|DOTUSDT|1h|LONG|1797253200000|B": 1797256852685,
   "IDEA|DOTUSDT|1h|LONG|1797336000000|A": 1797339649211,
