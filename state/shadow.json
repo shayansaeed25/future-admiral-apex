@@ -6610,6 +6610,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 16.42371139,
+   "bar_ts": 1797375600000,
+   "closed_ms": 1797394500000,
+   "created_ms": 1797379248346,
+   "entry": 1381.24,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|SHORT|1797375600000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 64,
+    "regime": -51.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "ema_cross",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0672802860304036,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 1405.875567085,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1331.96886583,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -6954,44 +6992,6 @@
    "symbol": "XRPUSDT",
    "tf": "1h",
    "tp": 0.7196936,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 16.42371139,
-   "bar_ts": 1797375600000,
-   "closed_ms": null,
-   "created_ms": 1797379248346,
-   "entry": 1381.24,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ETHUSDT|1h|SHORT|1797375600000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 64,
-    "regime": -51.7,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "ema_cross",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 1405.875567085,
-   "strategy": "idea_tier_B",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1331.96886583,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
