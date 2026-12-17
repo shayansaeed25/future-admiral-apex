@@ -8190,13 +8190,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.00777663,
    "bar_ts": 1797490800000,
-   "closed_ms": null,
+   "closed_ms": 1797519600000,
    "created_ms": 1797494447247,
    "entry": 0.554,
    "executed": false,
@@ -8218,9 +8216,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": 1.9430087325743834,
    "side": "LONG",
-   "status": "open",
+   "status": "tp",
    "stop": 0.542335055,
    "strategy": "idea_tier_B",
    "symbol": "DOTUSDT",
@@ -8230,6 +8228,125 @@
    "wilson": 0.0,
    "win_rate": 0.0
   },
+  {
+   "atr": 14.71113075,
+   "bar_ts": 1797501600000,
+   "closed_ms": 1797519600000,
+   "created_ms": 1797505255922,
+   "entry": 1423.44,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|LONG|1797501600000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 66,
+    "regime": -15.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.9225924900436457,
+   "side": "LONG",
+   "status": "tp",
+   "stop": 1401.3733038750001,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1467.57339225,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00045171,
+   "bar_ts": 1797512400000,
+   "closed_ms": 1797519600000,
+   "created_ms": 1797516045331,
+   "entry": 0.0459,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1797512400000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 70,
+    "regime": -0.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0812910938433953,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.046577565,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04454487,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00683119,
+   "bar_ts": 1797512400000,
+   "closed_ms": 1797519600000,
+   "created_ms": 1797516045331,
+   "entry": 0.7631,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|SHORT|1797512400000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 69,
+    "regime": -0.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.089366567172045,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.773346785,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.74260643,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  }
+ ],
+ "open": [
   {
    "atr": 1.90840439,
    "bar_ts": 1797501600000,
@@ -8300,45 +8417,6 @@
    "symbol": "SOLUSDT",
    "tf": "1h",
    "tp": 58.55848065,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 14.71113075,
-   "bar_ts": 1797501600000,
-   "closed_ms": null,
-   "created_ms": 1797505255922,
-   "entry": 1423.44,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ETHUSDT|1h|LONG|1797501600000|B",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 66,
-    "regime": -15.3,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "donchian_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 1401.3733038750001,
-   "strategy": "idea_tier_B",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1467.57339225,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -8457,84 +8535,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.00045171,
-   "bar_ts": 1797512400000,
-   "closed_ms": null,
-   "created_ms": 1797516045331,
-   "entry": 0.0459,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|DOGEUSDT|1h|SHORT|1797512400000|B",
-   "meta": {
-    "families": [
-     "oscillator",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 70,
-    "regime": -0.3,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "rsi_reversion",
-     "smc_liquidity_sweep"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.046577565,
-   "strategy": "idea_tier_B",
-   "symbol": "DOGEUSDT",
-   "tf": "1h",
-   "tp": 0.04454487,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00683119,
-   "bar_ts": 1797512400000,
-   "closed_ms": null,
-   "created_ms": 1797516045331,
-   "entry": 0.7631,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|XRPUSDT|1h|SHORT|1797512400000|B",
-   "meta": {
-    "families": [
-     "oscillator",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 69,
-    "regime": -0.3,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "rsi_reversion",
-     "smc_liquidity_sweep"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.773346785,
-   "strategy": "idea_tier_B",
-   "symbol": "XRPUSDT",
-   "tf": "1h",
-   "tp": 0.74260643,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 0.00151322,
    "bar_ts": 1797512400000,
    "closed_ms": null,
@@ -8607,6 +8607,235 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00772896,
+   "bar_ts": 1797516000000,
+   "closed_ms": null,
+   "created_ms": 1797519649950,
+   "entry": 0.7727,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|XRPUSDT|1h|LONG|1797516000000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 95,
+    "regime": 9.6,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 0.7611065600000001,
+   "strategy": "idea_tier_A",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.7958868800000001,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 17.91202218,
+   "bar_ts": 1797516000000,
+   "closed_ms": null,
+   "created_ms": 1797519649950,
+   "entry": 1479.79,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|LONG|1797516000000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 86,
+    "regime": 9.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 1452.92196673,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1533.5260665399999,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.0090617,
+   "bar_ts": 1797516000000,
+   "closed_ms": null,
+   "created_ms": 1797519649950,
+   "entry": 0.585,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|LONG|1797516000000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 84,
+    "regime": 9.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 0.5714074499999999,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.6121850999999999,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.08944182,
+   "bar_ts": 1797516000000,
+   "closed_ms": null,
+   "created_ms": 1797519649950,
+   "entry": 7.587,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LINKUSDT|1h|LONG|1797516000000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 72,
+    "regime": 9.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 7.45283727,
+   "strategy": "idea_tier_B",
+   "symbol": "LINKUSDT",
+   "tf": "1h",
+   "tp": 7.8553254599999995,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00051159,
+   "bar_ts": 1797516000000,
+   "closed_ms": null,
+   "created_ms": 1797519649950,
+   "entry": 0.04677,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1797516000000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 70,
+    "regime": 9.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.047537385,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04523523,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00161228,
+   "bar_ts": 1797516000000,
+   "closed_ms": null,
+   "created_ms": 1797519649950,
+   "entry": 0.1294,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ADAUSDT|1h|SHORT|1797516000000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 58,
+    "regime": 9.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion",
+     "bollinger_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.13181842,
+   "strategy": "idea_tier_B",
+   "symbol": "ADAUSDT",
+   "tf": "1h",
+   "tp": 0.12456315999999999,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -8618,6 +8847,7 @@
   "IDEA|ADAUSDT|1h|SHORT|1797264000000|A": 1797267653312,
   "IDEA|ADAUSDT|1h|SHORT|1797375600000|B": 1797379248346,
   "IDEA|ADAUSDT|1h|SHORT|1797400800000|B": 1797404457602,
+  "IDEA|ADAUSDT|1h|SHORT|1797516000000|B": 1797519649950,
   "IDEA|AVAXUSDT|1h|LONG|1797465600000|B": 1797469248738,
   "IDEA|AVAXUSDT|1h|LONG|1797505200000|B": 1797508847319,
   "IDEA|AVAXUSDT|1h|SHORT|1797264000000|B": 1797267653312,
@@ -8653,15 +8883,18 @@
   "IDEA|DOGEUSDT|1h|SHORT|1797433200000|A": 1797436860883,
   "IDEA|DOGEUSDT|1h|SHORT|1797454800000|B": 1797458450738,
   "IDEA|DOGEUSDT|1h|SHORT|1797512400000|B": 1797516045331,
+  "IDEA|DOGEUSDT|1h|SHORT|1797516000000|B": 1797519649950,
   "IDEA|DOTUSDT|1h|LONG|1797336000000|A": 1797339649211,
   "IDEA|DOTUSDT|1h|LONG|1797339600000|B": 1797343249038,
   "IDEA|DOTUSDT|1h|LONG|1797490800000|B": 1797494447247,
+  "IDEA|DOTUSDT|1h|LONG|1797516000000|B": 1797519649950,
   "IDEA|DOTUSDT|1h|SHORT|1797264000000|A": 1797267653312,
   "IDEA|DOTUSDT|1h|SHORT|1797296400000|B": 1797300050338,
   "IDEA|DOTUSDT|1h|SHORT|1797310800000|B": 1797314449863,
   "IDEA|DOTUSDT|1h|SHORT|1797332400000|B": 1797337857918,
   "IDEA|DOTUSDT|1h|SHORT|1797346800000|B": 1797350455366,
   "IDEA|ETHUSDT|1h|LONG|1797501600000|B": 1797505255922,
+  "IDEA|ETHUSDT|1h|LONG|1797516000000|B": 1797519649950,
   "IDEA|ETHUSDT|1h|SHORT|1797285600000|B": 1797289249685,
   "IDEA|ETHUSDT|1h|SHORT|1797343200000|B": 1797346849746,
   "IDEA|ETHUSDT|1h|SHORT|1797354000000|B": 1797359438860,
@@ -8672,6 +8905,7 @@
   "IDEA|LINKUSDT|1h|LONG|1797361200000|B": 1797364846748,
   "IDEA|LINKUSDT|1h|LONG|1797469200000|B": 1797472846362,
   "IDEA|LINKUSDT|1h|LONG|1797480000000|B": 1797483654796,
+  "IDEA|LINKUSDT|1h|LONG|1797516000000|B": 1797519649950,
   "IDEA|LINKUSDT|1h|SHORT|1797285600000|B": 1797289249685,
   "IDEA|LINKUSDT|1h|SHORT|1797332400000|B": 1797337857918,
   "IDEA|LINKUSDT|1h|SHORT|1797336000000|B": 1797339649211,
@@ -8698,6 +8932,7 @@
   "IDEA|SOLUSDT|1h|SHORT|1797451200000|B": 1797454857806,
   "IDEA|XRPUSDT|1h|LONG|1797440400000|B": 1797444061873,
   "IDEA|XRPUSDT|1h|LONG|1797505200000|B": 1797508847319,
+  "IDEA|XRPUSDT|1h|LONG|1797516000000|A": 1797519649950,
   "IDEA|XRPUSDT|1h|SHORT|1797278400000|B": 1797282049988,
   "IDEA|XRPUSDT|1h|SHORT|1797289200000|B": 1797292849576,
   "IDEA|XRPUSDT|1h|SHORT|1797343200000|B": 1797346849746,
