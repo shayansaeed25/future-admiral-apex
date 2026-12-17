@@ -7887,13 +7887,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.00937019,
    "bar_ts": 1797346800000,
-   "closed_ms": null,
+   "closed_ms": 1797497100000,
    "created_ms": 1797350455366,
    "entry": 0.544,
    "executed": false,
@@ -7915,9 +7913,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.046445162798193,
    "side": "SHORT",
-   "status": "open",
+   "status": "sl",
    "stop": 0.558055285,
    "strategy": "idea_tier_B",
    "symbol": "DOTUSDT",
@@ -7926,7 +7924,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.06538155,
    "bar_ts": 1797465600000,
@@ -8079,6 +8079,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.54963566,
+   "bar_ts": 1797494400000,
+   "closed_ms": null,
+   "created_ms": 1797498047625,
+   "entry": 40.09,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LTCUSDT|1h|SHORT|1797494400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 73,
+    "regime": -20.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 40.91445349000001,
+   "strategy": "idea_tier_B",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 38.441093020000004,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -8156,6 +8194,7 @@
   "IDEA|LTCUSDT|1h|SHORT|1797336000000|B": 1797339649211,
   "IDEA|LTCUSDT|1h|SHORT|1797364800000|B": 1797368445611,
   "IDEA|LTCUSDT|1h|SHORT|1797400800000|B": 1797404457602,
+  "IDEA|LTCUSDT|1h|SHORT|1797494400000|B": 1797498047625,
   "IDEA|SOLUSDT|1h|LONG|1797285600000|B": 1797289249685,
   "IDEA|SOLUSDT|1h|LONG|1797436800000|B": 1797440454240,
   "IDEA|SOLUSDT|1h|SHORT|1797235200000|A": 1797238858536,
