@@ -1,28 +1,6 @@
 [
  {
   "active_combos": 0,
-  "at": "2026-12-13T00:00:43.959687+00:00",
-  "errors": [
-   "PREDICTUSDT 1h: all providers failed for candles: HTTP 451 geo/permission block on https://fapi.binance.com/fapi/v1/klines",
-   "PREDICTUSDT 4h: all providers failed for candles: HTTP 451 geo/permission block on https://fapi.binance.com/fapi/v1/klines"
-  ],
-  "open_signals": 0,
-  "orders": 0,
-  "provider": "binance_spot",
-  "reranked": false,
-  "seconds": 2.4,
-  "signals": 0,
-  "skipped": {},
-  "status": "ok",
-  "symbols": 20,
-  "tested": 494,
-  "timeframes": [
-   "1h",
-   "4h"
-  ]
- },
- {
-  "active_combos": 0,
   "at": "2026-12-13T00:30:33.240018+00:00",
   "errors": [
    "PREDICTUSDT 1h: all providers failed for candles: HTTP 451 geo/permission block on https://fapi.binance.com/fapi/v1/klines",
@@ -3831,6 +3809,25 @@
  {
   "active_combos": 0,
   "at": "2026-12-17T00:00:48.708753+00:00",
+  "errors": [],
+  "open_signals": 0,
+  "orders": 0,
+  "provider": "binance_spot",
+  "reranked": false,
+  "seconds": 2.2,
+  "signals": 0,
+  "skipped": {},
+  "status": "ok",
+  "symbols": 20,
+  "tested": 520,
+  "timeframes": [
+   "1h",
+   "4h"
+  ]
+ },
+ {
+  "active_combos": 0,
+  "at": "2026-12-17T00:30:48.701628+00:00",
   "errors": [],
   "open_signals": 0,
   "orders": 0,

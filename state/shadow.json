@@ -7422,6 +7422,48 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 17.27893626,
+   "bar_ts": 1797429600000,
+   "closed_ms": 1797467400000,
+   "created_ms": 1797435044943,
+   "entry": 1338.48,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|ETHUSDT|1h|SHORT|1797429600000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 100,
+    "regime": -55.2,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout",
+     "admiral_pullback",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0619704815092594,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 1364.39840439,
+   "strategy": "idea_tier_A",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1286.64319122,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -7570,48 +7612,6 @@
    "symbol": "BTCUSDT",
    "tf": "1h",
    "tp": 42214.33694552,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 17.27893626,
-   "bar_ts": 1797429600000,
-   "closed_ms": null,
-   "created_ms": 1797435044943,
-   "entry": 1338.48,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|ETHUSDT|1h|SHORT|1797429600000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 100,
-    "regime": -55.2,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "bollinger_breakout",
-     "donchian_breakout",
-     "admiral_pullback",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 1364.39840439,
-   "strategy": "idea_tier_A",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1286.64319122,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
