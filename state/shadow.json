@@ -9562,13 +9562,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.6747988,
    "bar_ts": 1797523200000,
-   "closed_ms": null,
+   "closed_ms": 1797633000000,
    "created_ms": 1797526847640,
    "entry": 41.4,
    "executed": false,
@@ -9592,9 +9590,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.0490812965286838,
    "side": "SHORT",
-   "status": "open",
+   "status": "sl",
    "stop": 42.4121982,
    "strategy": "idea_tier_B",
    "symbol": "LTCUSDT",
@@ -9603,7 +9601,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 2.16384802,
    "bar_ts": 1797566400000,
