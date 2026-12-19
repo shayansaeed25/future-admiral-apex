@@ -10679,6 +10679,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 3.33504848,
+   "bar_ts": 1797706800000,
+   "closed_ms": null,
+   "created_ms": 1797710448205,
+   "entry": 452.6,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|LONG|1797706800000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": 8.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 447.59742728000003,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 462.60514544,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -10704,6 +10742,7 @@
   "IDEA|BNBUSDT|1h|LONG|1797512400000|B": 1797516045331,
   "IDEA|BNBUSDT|1h|LONG|1797606000000|A": 1797609668818,
   "IDEA|BNBUSDT|1h|LONG|1797663600000|B": 1797667250353,
+  "IDEA|BNBUSDT|1h|LONG|1797706800000|B": 1797710448205,
   "IDEA|BNBUSDT|1h|SHORT|1797595200000|B": 1797598853932,
   "IDEA|BNBUSDT|1h|SHORT|1797602400000|B": 1797606070754,
   "IDEA|BTCUSDT|1h|LONG|1797508800000|B": 1797512451960,
@@ -10754,7 +10793,6 @@
   "IDEA|XRPUSDT|1h|LONG|1797516000000|A": 1797519649950,
   "IDEA|XRPUSDT|1h|LONG|1797606000000|B": 1797609668818,
   "IDEA|XRPUSDT|1h|LONG|1797642000000|A": 1797645663554,
-  "IDEA|XRPUSDT|1h|SHORT|1797444000000|A": 1797449446277,
   "IDEA|XRPUSDT|1h|SHORT|1797512400000|B": 1797516045331,
   "IDEA|XRPUSDT|1h|SHORT|1797523200000|B": 1797526847640,
   "IDEA|XRPUSDT|1h|SHORT|1797584400000|B": 1797588051720,
