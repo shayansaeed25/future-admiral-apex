@@ -10175,6 +10175,83 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 4.19369458,
+   "bar_ts": 1797663600000,
+   "closed_ms": 1797701400000,
+   "created_ms": 1797667250353,
+   "entry": 456.2,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|LONG|1797663600000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 73,
+    "regime": 21.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0870258892339266,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 449.90945812999996,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 468.78108374,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 1.92156284,
+   "bar_ts": 1797688800000,
+   "closed_ms": 1797701400000,
+   "created_ms": 1797692446381,
+   "entry": 185.7,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|BCHUSDT|1h|LONG|1797688800000|A",
+   "meta": {
+    "families": [
+     "trend",
+     "whale"
+    ],
+    "idea": true,
+    "quality": 100,
+    "regime": 23.6,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "admiral_pullback",
+     "deeppocket_whale",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0773120695860252,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 182.81765574,
+   "strategy": "idea_tier_A",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 191.46468851999998,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -10486,83 +10563,6 @@
    "symbol": "XRPUSDT",
    "tf": "1h",
    "tp": 0.81939581,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 4.19369458,
-   "bar_ts": 1797663600000,
-   "closed_ms": null,
-   "created_ms": 1797667250353,
-   "entry": 456.2,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BNBUSDT|1h|LONG|1797663600000|B",
-   "meta": {
-    "families": [
-     "breakout"
-    ],
-    "idea": true,
-    "quality": 73,
-    "regime": 21.7,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 449.90945812999996,
-   "strategy": "idea_tier_B",
-   "symbol": "BNBUSDT",
-   "tf": "1h",
-   "tp": 468.78108374,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 1.92156284,
-   "bar_ts": 1797688800000,
-   "closed_ms": null,
-   "created_ms": 1797692446381,
-   "entry": 185.7,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|BCHUSDT|1h|LONG|1797688800000|A",
-   "meta": {
-    "families": [
-     "trend",
-     "whale"
-    ],
-    "idea": true,
-    "quality": 100,
-    "regime": 23.6,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "admiral_pullback",
-     "deeppocket_whale",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 182.81765574,
-   "strategy": "idea_tier_A",
-   "symbol": "BCHUSDT",
-   "tf": "1h",
-   "tp": 191.46468851999998,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
