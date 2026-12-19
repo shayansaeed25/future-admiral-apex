@@ -10604,6 +10604,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 1.99397664,
+   "bar_ts": 1797699600000,
+   "closed_ms": null,
+   "created_ms": 1797703250958,
+   "entry": 181.8,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BCHUSDT|1h|SHORT|1797699600000|B",
+   "meta": {
+    "families": [
+     "smc"
+    ],
+    "idea": true,
+    "quality": 62,
+    "regime": 6.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 184.79096496000003,
+   "strategy": "idea_tier_B",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 175.81807008,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -10625,6 +10662,7 @@
   "IDEA|BCHUSDT|1h|LONG|1797663600000|B": 1797667250353,
   "IDEA|BCHUSDT|1h|LONG|1797688800000|A": 1797692446381,
   "IDEA|BCHUSDT|1h|SHORT|1797566400000|B": 1797570044735,
+  "IDEA|BCHUSDT|1h|SHORT|1797699600000|B": 1797703250958,
   "IDEA|BNBUSDT|1h|LONG|1797512400000|B": 1797516045331,
   "IDEA|BNBUSDT|1h|LONG|1797606000000|A": 1797609668818,
   "IDEA|BNBUSDT|1h|LONG|1797663600000|B": 1797667250353,
