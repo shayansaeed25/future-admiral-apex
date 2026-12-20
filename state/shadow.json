@@ -10289,6 +10289,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.50208034,
+   "bar_ts": 1797710400000,
+   "closed_ms": 1797732000000,
+   "created_ms": 1797715844200,
+   "entry": 44.0,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LTCUSDT|1h|LONG|1797710400000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 70,
+    "regime": 9.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0701083017909043,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 43.24687949,
+   "strategy": "idea_tier_B",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 45.50624102,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -10719,44 +10757,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.50208034,
-   "bar_ts": 1797710400000,
-   "closed_ms": null,
-   "created_ms": 1797715844200,
-   "entry": 44.0,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|LTCUSDT|1h|LONG|1797710400000|B",
-   "meta": {
-    "families": [
-     "breakout"
-    ],
-    "idea": true,
-    "quality": 70,
-    "regime": 9.3,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "bollinger_breakout",
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 43.24687949,
-   "strategy": "idea_tier_B",
-   "symbol": "LTCUSDT",
-   "tf": "1h",
-   "tp": 45.50624102,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 1.83731374,
    "bar_ts": 1797714000000,
    "closed_ms": null,
@@ -10844,7 +10844,6 @@
   "IDEA|ETHUSDT|1h|LONG|1797602400000|B": 1797606070754,
   "IDEA|ETHUSDT|1h|LONG|1797627600000|A": 1797631250801,
   "IDEA|ETHUSDT|1h|SHORT|1797548400000|B": 1797552051664,
-  "IDEA|LINKUSDT|1h|LONG|1797469200000|B": 1797472846362,
   "IDEA|LINKUSDT|1h|LONG|1797480000000|B": 1797483654796,
   "IDEA|LINKUSDT|1h|LONG|1797516000000|B": 1797519649950,
   "IDEA|LINKUSDT|1h|LONG|1797552000000|B": 1797555646909,
