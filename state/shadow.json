@@ -10408,6 +10408,119 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00592479,
+   "bar_ts": 1797692400000,
+   "closed_ms": 1797736500000,
+   "created_ms": 1797696049293,
+   "entry": 0.594,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|LONG|1797692400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 77,
+    "regime": 21.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0802053743676994,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 0.585112815,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.61177437,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 3.33504848,
+   "bar_ts": 1797706800000,
+   "closed_ms": 1797736500000,
+   "created_ms": 1797710448205,
+   "entry": 452.6,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|LONG|1797706800000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": 8.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.1085681369165585,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 447.59742728000003,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 462.60514544,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 1.83731374,
+   "bar_ts": 1797714000000,
+   "closed_ms": 1797736500000,
+   "created_ms": 1797717652291,
+   "entry": 183.8,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BCHUSDT|1h|LONG|1797714000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": 13.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0800298810153135,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 181.04402939000002,
+   "strategy": "idea_tier_B",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 189.31194122000002,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -10606,44 +10719,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.00592479,
-   "bar_ts": 1797692400000,
-   "closed_ms": null,
-   "created_ms": 1797696049293,
-   "entry": 0.594,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|DOTUSDT|1h|LONG|1797692400000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 77,
-    "regime": 21.3,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 0.585112815,
-   "strategy": "idea_tier_B",
-   "symbol": "DOTUSDT",
-   "tf": "1h",
-   "tp": 0.61177437,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 1.99397664,
    "bar_ts": 1797699600000,
    "closed_ms": null,
@@ -10714,81 +10789,6 @@
    "symbol": "DOGEUSDT",
    "tf": "1h",
    "tp": 0.05125915,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 3.33504848,
-   "bar_ts": 1797706800000,
-   "closed_ms": null,
-   "created_ms": 1797710448205,
-   "entry": 452.6,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BNBUSDT|1h|LONG|1797706800000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 60,
-    "regime": 8.3,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 447.59742728000003,
-   "strategy": "idea_tier_B",
-   "symbol": "BNBUSDT",
-   "tf": "1h",
-   "tp": 462.60514544,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 1.83731374,
-   "bar_ts": 1797714000000,
-   "closed_ms": null,
-   "created_ms": 1797717652291,
-   "entry": 183.8,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BCHUSDT|1h|LONG|1797714000000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 60,
-    "regime": 13.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 181.04402939000002,
-   "strategy": "idea_tier_B",
-   "symbol": "BCHUSDT",
-   "tf": "1h",
-   "tp": 189.31194122000002,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
