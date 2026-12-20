@@ -10369,6 +10369,45 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.06240062,
+   "bar_ts": 1797638400000,
+   "closed_ms": 1797735600000,
+   "created_ms": 1797642068390,
+   "entry": 6.122,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1797638400000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 73,
+    "regime": 16.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "donchian_breakout",
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0784863996543623,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 6.02839907,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 6.30920186,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -10520,45 +10559,6 @@
    "symbol": "SOLUSDT",
    "tf": "1h",
    "tp": 61.49897704,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.06240062,
-   "bar_ts": 1797638400000,
-   "closed_ms": null,
-   "created_ms": 1797642068390,
-   "entry": 6.122,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|AVAXUSDT|1h|LONG|1797638400000|B",
-   "meta": {
-    "families": [
-     "breakout",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 73,
-    "regime": 16.1,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "donchian_breakout",
-     "admiral_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 6.02839907,
-   "strategy": "idea_tier_B",
-   "symbol": "AVAXUSDT",
-   "tf": "1h",
-   "tp": 6.30920186,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -10792,6 +10792,87 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00113364,
+   "bar_ts": 1797732000000,
+   "closed_ms": null,
+   "created_ms": 1797735648393,
+   "entry": 0.1314,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ADAUSDT|1h|SHORT|1797732000000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 61,
+    "regime": -17.8,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "ema_cross",
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.13310045999999998,
+   "strategy": "idea_tier_B",
+   "symbol": "ADAUSDT",
+   "tf": "1h",
+   "tp": 0.12799908,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.04325419,
+   "bar_ts": 1797732000000,
+   "closed_ms": null,
+   "created_ms": 1797735648393,
+   "entry": 6.037,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|SHORT|1797732000000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -17.8,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "ema_cross",
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 6.101881285,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.90723743,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -10802,11 +10883,13 @@
   "IDEA|ADAUSDT|1h|LONG|1797606000000|A": 1797609668818,
   "IDEA|ADAUSDT|1h|LONG|1797642000000|A": 1797645663554,
   "IDEA|ADAUSDT|1h|SHORT|1797516000000|B": 1797519649950,
+  "IDEA|ADAUSDT|1h|SHORT|1797732000000|B": 1797735648393,
   "IDEA|AVAXUSDT|1h|LONG|1797505200000|B": 1797508847319,
   "IDEA|AVAXUSDT|1h|LONG|1797552000000|B": 1797555646909,
   "IDEA|AVAXUSDT|1h|LONG|1797602400000|B": 1797606070754,
   "IDEA|AVAXUSDT|1h|LONG|1797638400000|B": 1797642068390,
   "IDEA|AVAXUSDT|1h|SHORT|1797584400000|B": 1797588051720,
+  "IDEA|AVAXUSDT|1h|SHORT|1797732000000|B": 1797735648393,
   "IDEA|BCHUSDT|1h|LONG|1797501600000|B": 1797505255922,
   "IDEA|BCHUSDT|1h|LONG|1797638400000|B": 1797642068390,
   "IDEA|BCHUSDT|1h|LONG|1797663600000|B": 1797667250353,
