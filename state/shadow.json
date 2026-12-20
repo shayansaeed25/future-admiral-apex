@@ -11918,6 +11918,121 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00058787,
+   "bar_ts": 1797778800000,
+   "closed_ms": null,
+   "created_ms": 1797782462919,
+   "entry": 0.04922,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1797778800000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 71,
+    "regime": -19.9,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_breakout",
+     "supertrend_flip"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.050101805,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04745639,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00120437,
+   "bar_ts": 1797778800000,
+   "closed_ms": null,
+   "created_ms": 1797782462919,
+   "entry": 0.1321,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ADAUSDT|1h|SHORT|1797778800000|B",
+   "meta": {
+    "families": [
+     "trend",
+     "whale"
+    ],
+    "idea": true,
+    "quality": 68,
+    "regime": -19.9,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "ema_cross",
+     "deeppocket_whale"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.13390655499999998,
+   "strategy": "idea_tier_B",
+   "symbol": "ADAUSDT",
+   "tf": "1h",
+   "tp": 0.12848689,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 3.36395054,
+   "bar_ts": 1797778800000,
+   "closed_ms": null,
+   "created_ms": 1797782462919,
+   "entry": 449.8,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|SHORT|1797778800000|B",
+   "meta": {
+    "families": [
+     "whale"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -19.9,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "deeppocket_whale"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 454.84592581000004,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 439.70814838,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -11928,6 +12043,7 @@
   "IDEA|ADAUSDT|1h|LONG|1797771600000|A": 1797777043870,
   "IDEA|ADAUSDT|1h|LONG|1797775200000|A": 1797778849367,
   "IDEA|ADAUSDT|1h|SHORT|1797732000000|B": 1797735648393,
+  "IDEA|ADAUSDT|1h|SHORT|1797778800000|B": 1797782462919,
   "IDEA|AVAXUSDT|1h|LONG|1797552000000|B": 1797555646909,
   "IDEA|AVAXUSDT|1h|LONG|1797602400000|B": 1797606070754,
   "IDEA|AVAXUSDT|1h|LONG|1797638400000|B": 1797642068390,
@@ -11952,11 +12068,11 @@
   "IDEA|BNBUSDT|1h|LONG|1797775200000|A": 1797778849367,
   "IDEA|BNBUSDT|1h|SHORT|1797595200000|B": 1797598853932,
   "IDEA|BNBUSDT|1h|SHORT|1797602400000|B": 1797606070754,
+  "IDEA|BNBUSDT|1h|SHORT|1797778800000|B": 1797782462919,
   "IDEA|BTCUSDT|1h|LONG|1797616800000|B": 1797620451248,
   "IDEA|BTCUSDT|1h|SHORT|1797548400000|B": 1797552051664,
   "IDEA|BTCUSDT|1h|SHORT|1797735600000|B": 1797739249973,
   "IDEA|BTCUSDT|1h|SHORT|1797775200000|A": 1797778849367,
-  "IDEA|DOGEUSDT|1h|LONG|1797519600000|B": 1797523247143,
   "IDEA|DOGEUSDT|1h|LONG|1797602400000|B": 1797606070754,
   "IDEA|DOGEUSDT|1h|LONG|1797616800000|B": 1797620451248,
   "IDEA|DOGEUSDT|1h|LONG|1797638400000|B": 1797643848266,
@@ -11964,6 +12080,7 @@
   "IDEA|DOGEUSDT|1h|LONG|1797775200000|A": 1797778849367,
   "IDEA|DOGEUSDT|1h|SHORT|1797548400000|B": 1797552051664,
   "IDEA|DOGEUSDT|1h|SHORT|1797645600000|B": 1797649248739,
+  "IDEA|DOGEUSDT|1h|SHORT|1797778800000|B": 1797782462919,
   "IDEA|DOTUSDT|1h|LONG|1797573600000|B": 1797577256046,
   "IDEA|DOTUSDT|1h|LONG|1797602400000|B": 1797606070754,
   "IDEA|DOTUSDT|1h|LONG|1797692400000|B": 1797696049293,
@@ -11971,7 +12088,6 @@
   "IDEA|DOTUSDT|1h|LONG|1797771600000|A": 1797777043870,
   "IDEA|DOTUSDT|1h|LONG|1797775200000|A": 1797778849367,
   "IDEA|DOTUSDT|1h|SHORT|1797584400000|A": 1797588051720,
-  "IDEA|ETHUSDT|1h|LONG|1797519600000|B": 1797523247143,
   "IDEA|ETHUSDT|1h|LONG|1797602400000|B": 1797606070754,
   "IDEA|ETHUSDT|1h|LONG|1797627600000|A": 1797631250801,
   "IDEA|ETHUSDT|1h|SHORT|1797548400000|B": 1797552051664,
