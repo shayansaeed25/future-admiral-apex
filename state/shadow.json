@@ -11590,13 +11590,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 21.41493338,
    "bar_ts": 1797627600000,
-   "closed_ms": null,
+   "closed_ms": 1797804900000,
    "created_ms": 1797631250801,
    "entry": 1528.19,
    "executed": false,
@@ -11621,9 +11619,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": 0.3015394858071702,
    "side": "LONG",
-   "status": "open",
+   "status": "expired",
    "stop": 1496.0675999300001,
    "strategy": "idea_tier_A",
    "symbol": "ETHUSDT",
@@ -11632,7 +11630,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.10433068,
    "bar_ts": 1797634800000,
