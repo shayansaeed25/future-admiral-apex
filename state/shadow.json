@@ -12261,6 +12261,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.0062078,
+   "bar_ts": 1797832800000,
+   "closed_ms": 1797859800000,
+   "created_ms": 1797836450973,
+   "entry": 0.574,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|SHORT|1797832800000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 72,
+    "regime": -36.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.9260285447340326,
+   "side": "SHORT",
+   "status": "tp",
+   "stop": 0.5833117,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.5553766,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -12421,43 +12458,6 @@
    "symbol": "BTCUSDT",
    "tf": "1h",
    "tp": 44330.94714124,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.0062078,
-   "bar_ts": 1797832800000,
-   "closed_ms": null,
-   "created_ms": 1797836450973,
-   "entry": 0.574,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|DOTUSDT|1h|SHORT|1797832800000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 72,
-    "regime": -36.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.5833117,
-   "strategy": "idea_tier_B",
-   "symbol": "DOTUSDT",
-   "tf": "1h",
-   "tp": 0.5553766,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -12731,7 +12731,6 @@
   "IDEA|BNBUSDT|1h|LONG|1797753600000|B": 1797757266599,
   "IDEA|BNBUSDT|1h|LONG|1797771600000|A": 1797777043870,
   "IDEA|BNBUSDT|1h|LONG|1797775200000|A": 1797778849367,
-  "IDEA|BNBUSDT|1h|SHORT|1797595200000|B": 1797598853932,
   "IDEA|BNBUSDT|1h|SHORT|1797602400000|B": 1797606070754,
   "IDEA|BNBUSDT|1h|SHORT|1797778800000|B": 1797782462919,
   "IDEA|BTCUSDT|1h|LONG|1797616800000|B": 1797620451248,
