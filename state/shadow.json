@@ -12186,6 +12186,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 3.36395054,
+   "bar_ts": 1797778800000,
+   "closed_ms": 1797851700000,
+   "created_ms": 1797782462919,
+   "entry": 449.8,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|SHORT|1797778800000|B",
+   "meta": {
+    "families": [
+     "whale"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -19.9,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "deeppocket_whale"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.8930305318936003,
+   "side": "SHORT",
+   "status": "tp",
+   "stop": 454.84592581000004,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 439.70814838,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -12224,43 +12261,6 @@
    "symbol": "DOGEUSDT",
    "tf": "1h",
    "tp": 0.04745639,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 3.36395054,
-   "bar_ts": 1797778800000,
-   "closed_ms": null,
-   "created_ms": 1797782462919,
-   "entry": 449.8,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BNBUSDT|1h|SHORT|1797778800000|B",
-   "meta": {
-    "families": [
-     "whale"
-    ],
-    "idea": true,
-    "quality": 59,
-    "regime": -19.9,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "deeppocket_whale"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 454.84592581000004,
-   "strategy": "idea_tier_B",
-   "symbol": "BNBUSDT",
-   "tf": "1h",
-   "tp": 439.70814838,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
