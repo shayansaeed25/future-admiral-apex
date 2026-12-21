@@ -11915,13 +11915,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.10433068,
    "bar_ts": 1797634800000,
-   "closed_ms": null,
+   "closed_ms": 1797812100000,
    "created_ms": 1797638452314,
    "entry": 7.839,
    "executed": false,
@@ -11943,9 +11941,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": 0.010180450595479909,
    "side": "LONG",
-   "status": "open",
+   "status": "expired",
    "stop": 7.682503980000001,
    "strategy": "idea_tier_B",
    "symbol": "LINKUSDT",
@@ -11954,7 +11952,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 3.39963867,
    "bar_ts": 1797775200000,
