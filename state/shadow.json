@@ -12376,13 +12376,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.64676425,
    "bar_ts": 1797804000000,
-   "closed_ms": null,
+   "closed_ms": 1797883200000,
    "created_ms": 1797807670734,
    "entry": 58.69,
    "executed": false,
@@ -12409,9 +12407,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": 1.9274047692029979,
    "side": "SHORT",
-   "status": "open",
+   "status": "tp",
    "stop": 59.660146375,
    "strategy": "idea_tier_A",
    "symbol": "SOLUSDT",
@@ -12420,7 +12418,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.0775844,
    "bar_ts": 1797804000000,
@@ -12912,7 +12912,6 @@
   "IDEA|SOLUSDT|1h|LONG|1797638400000|B": 1797642068390,
   "IDEA|SOLUSDT|1h|LONG|1797771600000|A": 1797775247339,
   "IDEA|SOLUSDT|1h|LONG|1797775200000|A": 1797778849367,
-  "IDEA|SOLUSDT|1h|SHORT|1797620400000|B": 1797624048883,
   "IDEA|SOLUSDT|1h|SHORT|1797804000000|A": 1797807670734,
   "IDEA|XRPUSDT|1h|LONG|1797642000000|A": 1797645663554,
   "IDEA|XRPUSDT|1h|LONG|1797771600000|A": 1797777043870,
