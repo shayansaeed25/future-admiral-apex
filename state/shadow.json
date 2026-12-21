@@ -12337,13 +12337,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.00058787,
    "bar_ts": 1797778800000,
-   "closed_ms": null,
+   "closed_ms": 1797881400000,
    "created_ms": 1797782462919,
    "entry": 0.04922,
    "executed": false,
@@ -12367,9 +12365,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": 1.9330192049262591,
    "side": "SHORT",
-   "status": "open",
+   "status": "tp",
    "stop": 0.050101805,
    "strategy": "idea_tier_B",
    "symbol": "DOGEUSDT",
@@ -12378,7 +12376,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.64676425,
    "bar_ts": 1797804000000,
@@ -12807,6 +12807,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00043671,
+   "bar_ts": 1797876000000,
+   "closed_ms": null,
+   "created_ms": 1797881459992,
+   "entry": 0.04771,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1797876000000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 67,
+    "regime": -42.2,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.048365065000000006,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04639987,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -12852,6 +12889,7 @@
   "IDEA|DOGEUSDT|1h|LONG|1797775200000|A": 1797778849367,
   "IDEA|DOGEUSDT|1h|SHORT|1797645600000|B": 1797649248739,
   "IDEA|DOGEUSDT|1h|SHORT|1797778800000|B": 1797782462919,
+  "IDEA|DOGEUSDT|1h|SHORT|1797876000000|B": 1797881459992,
   "IDEA|DOTUSDT|1h|LONG|1797692400000|B": 1797696049293,
   "IDEA|DOTUSDT|1h|LONG|1797750000000|B": 1797753650422,
   "IDEA|DOTUSDT|1h|LONG|1797771600000|A": 1797777043870,
