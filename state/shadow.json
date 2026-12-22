@@ -13463,6 +13463,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 3.3130208,
+   "bar_ts": 1797944400000,
+   "closed_ms": null,
+   "created_ms": 1797948051597,
+   "entry": 441.7,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|SHORT|1797944400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 76,
+    "regime": -39.0,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 446.6695312,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 431.7609376,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -13500,6 +13537,7 @@
   "IDEA|BNBUSDT|1h|SHORT|1797778800000|B": 1797782462919,
   "IDEA|BNBUSDT|1h|SHORT|1797872400000|B": 1797876056099,
   "IDEA|BNBUSDT|1h|SHORT|1797915600000|B": 1797919254077,
+  "IDEA|BNBUSDT|1h|SHORT|1797944400000|B": 1797948051597,
   "IDEA|BTCUSDT|1h|LONG|1797789600000|B": 1797794860077,
   "IDEA|BTCUSDT|1h|LONG|1797908400000|B": 1797912070852,
   "IDEA|BTCUSDT|1h|SHORT|1797735600000|B": 1797739249973,
