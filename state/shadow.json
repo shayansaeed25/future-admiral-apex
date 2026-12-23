@@ -14918,13 +14918,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.00898194,
    "bar_ts": 1797991200000,
-   "closed_ms": null,
+   "closed_ms": 1798064100000,
    "created_ms": 1797994868186,
    "entry": 0.543,
    "executed": false,
@@ -14946,9 +14944,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.0483637165244926,
    "side": "SHORT",
-   "status": "open",
+   "status": "sl",
    "stop": 0.55647291,
    "strategy": "idea_tier_B",
    "symbol": "DOTUSDT",
@@ -14957,7 +14955,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.91515581,
    "bar_ts": 1797991200000,
