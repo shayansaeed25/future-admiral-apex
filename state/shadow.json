@@ -14608,6 +14608,48 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 554.54844618,
+   "bar_ts": 1797973200000,
+   "closed_ms": 1797990300000,
+   "created_ms": 1797978672698,
+   "entry": 48042.62,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|BTCUSDT|1h|LONG|1797973200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "whale"
+    ],
+    "idea": true,
+    "quality": 94,
+    "regime": 15.4,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout",
+     "deeppocket_whale",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.069307012335447,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 47210.797330730005,
+   "strategy": "idea_tier_A",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 49706.265338540004,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -14650,48 +14692,6 @@
    "symbol": "ADAUSDT",
    "tf": "1h",
    "tp": 0.14099434,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 554.54844618,
-   "bar_ts": 1797973200000,
-   "closed_ms": null,
-   "created_ms": 1797978672698,
-   "entry": 48042.62,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|BTCUSDT|1h|LONG|1797973200000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "whale"
-    ],
-    "idea": true,
-    "quality": 94,
-    "regime": 15.4,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "bollinger_breakout",
-     "donchian_breakout",
-     "deeppocket_whale",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 47210.797330730005,
-   "strategy": "idea_tier_A",
-   "symbol": "BTCUSDT",
-   "tf": "1h",
-   "tp": 49706.265338540004,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
