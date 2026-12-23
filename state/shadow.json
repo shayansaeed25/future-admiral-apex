@@ -15334,6 +15334,46 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.05885089,
+   "bar_ts": 1798063200000,
+   "closed_ms": null,
+   "created_ms": 1798066852493,
+   "entry": 5.814,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1798063200000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 58,
+    "regime": 5.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 5.725723665,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.9905526700000005,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -15350,6 +15390,7 @@
   "IDEA|AVAXUSDT|1h|LONG|1797951600000|B": 1797955253899,
   "IDEA|AVAXUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|AVAXUSDT|1h|LONG|1797973200000|A": 1797978672698,
+  "IDEA|AVAXUSDT|1h|LONG|1798063200000|B": 1798066852493,
   "IDEA|AVAXUSDT|1h|SHORT|1797804000000|B": 1797807670734,
   "IDEA|AVAXUSDT|1h|SHORT|1797883200000|B": 1797886857218,
   "IDEA|AVAXUSDT|1h|SHORT|1797948000000|A": 1797953448278,
