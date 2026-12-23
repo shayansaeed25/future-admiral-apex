@@ -14443,6 +14443,171 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 19.31801257,
+   "bar_ts": 1797973200000,
+   "closed_ms": 1797988500000,
+   "created_ms": 1797978672698,
+   "entry": 1550.32,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|ETHUSDT|1h|LONG|1797973200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend",
+     "whale"
+    ],
+    "idea": true,
+    "quality": 78,
+    "regime": 15.4,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "ema_cross",
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0642020495382665,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 1521.3429811449998,
+   "strategy": "idea_tier_A",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1608.27403771,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00809127,
+   "bar_ts": 1797973200000,
+   "closed_ms": 1797988500000,
+   "created_ms": 1797978672698,
+   "entry": 0.564,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|LONG|1797973200000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 70,
+    "regime": 15.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "ema_cross",
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0557638046932065,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 0.551863095,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.5882738099999999,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 2.39746128,
+   "bar_ts": 1797973200000,
+   "closed_ms": 1797988500000,
+   "created_ms": 1797978672698,
+   "entry": 185.8,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BCHUSDT|1h|LONG|1797973200000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "momentum",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 69,
+    "regime": 15.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross",
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0619989157864522,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 182.20380808000002,
+   "strategy": "idea_tier_B",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 192.99238384,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.89800474,
+   "bar_ts": 1797980400000,
+   "closed_ms": 1797988500000,
+   "created_ms": 1797985849477,
+   "entry": 60.41,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|SOLUSDT|1h|LONG|1797980400000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 70,
+    "regime": 18.0,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0538170878697144,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 59.06299289,
+   "strategy": "idea_tier_B",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 63.104014219999996,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -14527,171 +14692,6 @@
    "symbol": "BTCUSDT",
    "tf": "1h",
    "tp": 49706.265338540004,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 19.31801257,
-   "bar_ts": 1797973200000,
-   "closed_ms": null,
-   "created_ms": 1797978672698,
-   "entry": 1550.32,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|ETHUSDT|1h|LONG|1797973200000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend",
-     "whale"
-    ],
-    "idea": true,
-    "quality": 78,
-    "regime": 15.4,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "ema_cross",
-     "bollinger_breakout",
-     "supertrend_flip",
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 1521.3429811449998,
-   "strategy": "idea_tier_A",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1608.27403771,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00809127,
-   "bar_ts": 1797973200000,
-   "closed_ms": null,
-   "created_ms": 1797978672698,
-   "entry": 0.564,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|DOTUSDT|1h|LONG|1797973200000|B",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 70,
-    "regime": 15.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "ema_cross",
-     "bollinger_breakout",
-     "supertrend_flip",
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 0.551863095,
-   "strategy": "idea_tier_B",
-   "symbol": "DOTUSDT",
-   "tf": "1h",
-   "tp": 0.5882738099999999,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 2.39746128,
-   "bar_ts": 1797973200000,
-   "closed_ms": null,
-   "created_ms": 1797978672698,
-   "entry": 185.8,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BCHUSDT|1h|LONG|1797973200000|B",
-   "meta": {
-    "families": [
-     "breakout",
-     "momentum",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 69,
-    "regime": 15.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "macd_cross",
-     "bollinger_breakout",
-     "supertrend_flip",
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 182.20380808000002,
-   "strategy": "idea_tier_B",
-   "symbol": "BCHUSDT",
-   "tf": "1h",
-   "tp": 192.99238384,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.89800474,
-   "bar_ts": 1797980400000,
-   "closed_ms": null,
-   "created_ms": 1797985849477,
-   "entry": 60.41,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|SOLUSDT|1h|LONG|1797980400000|B",
-   "meta": {
-    "families": [
-     "breakout"
-    ],
-    "idea": true,
-    "quality": 70,
-    "regime": 18.0,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 59.06299289,
-   "strategy": "idea_tier_B",
-   "symbol": "SOLUSDT",
-   "tf": "1h",
-   "tp": 63.104014219999996,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
