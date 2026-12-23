@@ -14650,13 +14650,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.00336478,
    "bar_ts": 1797973200000,
-   "closed_ms": null,
+   "closed_ms": 1797992100000,
    "created_ms": 1797976850834,
    "entry": 0.1309,
    "executed": false,
@@ -14684,9 +14682,9 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "result_r": -1.0311223913599106,
    "side": "LONG",
-   "status": "open",
+   "status": "sl",
    "stop": 0.12585283,
    "strategy": "idea_tier_A",
    "symbol": "ADAUSDT",
@@ -14697,6 +14695,7 @@
    "win_rate": 0.0
   }
  ],
+ "open": [],
  "seen": {
   "IDEA|ADAUSDT|1h|LONG|1797735600000|B": 1797739249973,
   "IDEA|ADAUSDT|1h|LONG|1797768000000|B": 1797773444632,
