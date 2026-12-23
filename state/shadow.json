@@ -14318,6 +14318,131 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00067551,
+   "bar_ts": 1797973200000,
+   "closed_ms": 1797986700000,
+   "created_ms": 1797978672698,
+   "entry": 0.05141,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|DOGEUSDT|1h|LONG|1797973200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 94,
+    "regime": 15.4,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "supertrend_flip",
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0608843688472414,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 0.050396735,
+   "strategy": "idea_tier_A",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.053436529999999996,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 4.35698583,
+   "bar_ts": 1797973200000,
+   "closed_ms": 1797986700000,
+   "created_ms": 1797978672698,
+   "entry": 462.6,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|BNBUSDT|1h|LONG|1797973200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "whale"
+    ],
+    "idea": true,
+    "quality": 94,
+    "regime": 15.4,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout",
+     "deeppocket_whale",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0849394545770192,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 456.06452125500005,
+   "strategy": "idea_tier_A",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 475.67095749000003,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.06154184,
+   "bar_ts": 1797973200000,
+   "closed_ms": 1797986700000,
+   "created_ms": 1797978672698,
+   "entry": 5.853,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1797973200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 78,
+    "regime": 15.4,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.07608482294322,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 5.760687239999999,
+   "strategy": "idea_tier_A",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 6.03762552,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -14365,89 +14490,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.00067551,
-   "bar_ts": 1797973200000,
-   "closed_ms": null,
-   "created_ms": 1797978672698,
-   "entry": 0.05141,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|DOGEUSDT|1h|LONG|1797973200000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 94,
-    "regime": 15.4,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "supertrend_flip",
-     "donchian_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 0.050396735,
-   "strategy": "idea_tier_A",
-   "symbol": "DOGEUSDT",
-   "tf": "1h",
-   "tp": 0.053436529999999996,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 4.35698583,
-   "bar_ts": 1797973200000,
-   "closed_ms": null,
-   "created_ms": 1797978672698,
-   "entry": 462.6,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|BNBUSDT|1h|LONG|1797973200000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "whale"
-    ],
-    "idea": true,
-    "quality": 94,
-    "regime": 15.4,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "bollinger_breakout",
-     "donchian_breakout",
-     "deeppocket_whale",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 456.06452125500005,
-   "strategy": "idea_tier_A",
-   "symbol": "BNBUSDT",
-   "tf": "1h",
-   "tp": 475.67095749000003,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 554.54844618,
    "bar_ts": 1797973200000,
    "closed_ms": null,
@@ -14485,48 +14527,6 @@
    "symbol": "BTCUSDT",
    "tf": "1h",
    "tp": 49706.265338540004,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.06154184,
-   "bar_ts": 1797973200000,
-   "closed_ms": null,
-   "created_ms": 1797978672698,
-   "entry": 5.853,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|AVAXUSDT|1h|LONG|1797973200000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 78,
-    "regime": 15.4,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "bollinger_breakout",
-     "supertrend_flip",
-     "donchian_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 5.760687239999999,
-   "strategy": "idea_tier_A",
-   "symbol": "AVAXUSDT",
-   "tf": "1h",
-   "tp": 6.03762552,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
