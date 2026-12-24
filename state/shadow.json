@@ -15030,6 +15030,82 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00267857,
+   "bar_ts": 1798005600000,
+   "closed_ms": 1798101000000,
+   "created_ms": 1798009254121,
+   "entry": 0.1261,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ADAUSDT|1h|SHORT|1798005600000|B",
+   "meta": {
+    "families": [
+     "momentum",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 71,
+    "regime": 7.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0376618867530063,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.13011785499999998,
+   "strategy": "idea_tier_B",
+   "symbol": "ADAUSDT",
+   "tf": "1h",
+   "tp": 0.11806428999999999,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 16.55598948,
+   "bar_ts": 1798045200000,
+   "closed_ms": 1798100100000,
+   "created_ms": 1798048852509,
+   "entry": 1514.32,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|LONG|1798045200000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 67,
+    "regime": 12.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.9268267232554441,
+   "side": "LONG",
+   "status": "tp",
+   "stop": 1489.48601578,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1563.98796844,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -15104,45 +15180,6 @@
    "symbol": "BCHUSDT",
    "tf": "1h",
    "tp": 187.87169177,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00267857,
-   "bar_ts": 1798005600000,
-   "closed_ms": null,
-   "created_ms": 1798009254121,
-   "entry": 0.1261,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ADAUSDT|1h|SHORT|1798005600000|B",
-   "meta": {
-    "families": [
-     "momentum",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 71,
-    "regime": 7.7,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "macd_cross",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.13011785499999998,
-   "strategy": "idea_tier_B",
-   "symbol": "ADAUSDT",
-   "tf": "1h",
-   "tp": 0.11806428999999999,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -15257,43 +15294,6 @@
    "symbol": "BTCUSDT",
    "tf": "1h",
    "tp": 48447.34795948,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 16.55598948,
-   "bar_ts": 1798045200000,
-   "closed_ms": null,
-   "created_ms": 1798048852509,
-   "entry": 1514.32,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ETHUSDT|1h|LONG|1798045200000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 67,
-    "regime": 12.7,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 1489.48601578,
-   "strategy": "idea_tier_B",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1563.98796844,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -15524,6 +15524,48 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 13.70612284,
+   "bar_ts": 1798095600000,
+   "closed_ms": null,
+   "created_ms": 1798101040514,
+   "entry": 1554.06,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|ETHUSDT|1h|LONG|1798095600000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 94,
+    "regime": 19.3,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout",
+     "admiral_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 1533.50081574,
+   "strategy": "idea_tier_A",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1595.17836852,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -15577,6 +15619,7 @@
   "IDEA|ETHUSDT|1h|LONG|1797973200000|A": 1797978672698,
   "IDEA|ETHUSDT|1h|LONG|1797991200000|B": 1797994868186,
   "IDEA|ETHUSDT|1h|LONG|1798045200000|B": 1798048852509,
+  "IDEA|ETHUSDT|1h|LONG|1798095600000|A": 1798101040514,
   "IDEA|ETHUSDT|1h|SHORT|1797840000000|A": 1797843666039,
   "IDEA|LINKUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|LINKUSDT|1h|LONG|1797973200000|A": 1797978672698,
