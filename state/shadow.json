@@ -15608,6 +15608,45 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 1.551015,
+   "bar_ts": 1798106400000,
+   "closed_ms": null,
+   "created_ms": 1798110056913,
+   "entry": 183.5,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BCHUSDT|1h|SHORT|1798106400000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 68,
+    "regime": 22.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 185.8265225,
+   "strategy": "idea_tier_B",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 178.846955,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -15615,7 +15654,6 @@
   "IDEA|ADAUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|ADAUSDT|1h|LONG|1797973200000|A": 1797976850834,
   "IDEA|ADAUSDT|1h|LONG|1798077600000|B": 1798081251307,
-  "IDEA|ADAUSDT|1h|SHORT|1797847200000|B": 1797850851326,
   "IDEA|ADAUSDT|1h|SHORT|1797915600000|A": 1797919254077,
   "IDEA|ADAUSDT|1h|SHORT|1797933600000|B": 1797937249133,
   "IDEA|ADAUSDT|1h|SHORT|1797958800000|A": 1797962453182,
@@ -15631,8 +15669,8 @@
   "IDEA|BCHUSDT|1h|LONG|1797969600000|B": 1797973254073,
   "IDEA|BCHUSDT|1h|LONG|1797973200000|B": 1797978672698,
   "IDEA|BCHUSDT|1h|LONG|1798002000000|B": 1798005652876,
-  "IDEA|BCHUSDT|1h|SHORT|1797847200000|A": 1797850851326,
   "IDEA|BCHUSDT|1h|SHORT|1797915600000|B": 1797919254077,
+  "IDEA|BCHUSDT|1h|SHORT|1798106400000|B": 1798110056913,
   "IDEA|BNBUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|BNBUSDT|1h|LONG|1797973200000|A": 1797978672698,
   "IDEA|BNBUSDT|1h|LONG|1798005600000|B": 1798009254121,
@@ -15686,7 +15724,6 @@
   "IDEA|XRPUSDT|1h|LONG|1798005600000|B": 1798009254121,
   "IDEA|XRPUSDT|1h|LONG|1798045200000|B": 1798048852509,
   "IDEA|XRPUSDT|1h|LONG|1798088400000|B": 1798093843788,
-  "IDEA|XRPUSDT|1h|SHORT|1797847200000|B": 1797850851326,
   "IDEA|XRPUSDT|1h|SHORT|1797919200000|A": 1797922865466,
   "IDEA|XRPUSDT|1h|SHORT|1797930000000|B": 1797933651455
  }
