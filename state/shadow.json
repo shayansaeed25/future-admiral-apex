@@ -15988,6 +15988,88 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 3.30490367,
+   "bar_ts": 1798099200000,
+   "closed_ms": 1798141500000,
+   "created_ms": 1798102851364,
+   "entry": 463.2,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|BNBUSDT|1h|LONG|1798099200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 100,
+    "regime": 21.1,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.1121242968028775,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 458.242644495,
+   "strategy": "idea_tier_A",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 473.11471101,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00626639,
+   "bar_ts": 1798131600000,
+   "closed_ms": 1798141500000,
+   "created_ms": 1798135255294,
+   "entry": 0.568,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|SHORT|1798131600000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 62,
+    "regime": 28.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion",
+     "bollinger_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.9274861602932356,
+   "side": "SHORT",
+   "status": "tp",
+   "stop": 0.577399585,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.54920083,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -16025,48 +16107,6 @@
    "symbol": "BCHUSDT",
    "tf": "1h",
    "tp": 187.87169177,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 3.30490367,
-   "bar_ts": 1798099200000,
-   "closed_ms": null,
-   "created_ms": 1798102851364,
-   "entry": 463.2,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|BNBUSDT|1h|LONG|1798099200000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 100,
-    "regime": 21.1,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "bollinger_breakout",
-     "supertrend_flip",
-     "donchian_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 458.242644495,
-   "strategy": "idea_tier_A",
-   "symbol": "BNBUSDT",
-   "tf": "1h",
-   "tp": 473.11471101,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -16143,46 +16183,6 @@
    "symbol": "LTCUSDT",
    "tf": "1h",
    "tp": 43.552698150000005,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00626639,
-   "bar_ts": 1798131600000,
-   "closed_ms": null,
-   "created_ms": 1798135255294,
-   "entry": 0.568,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|DOTUSDT|1h|SHORT|1798131600000|B",
-   "meta": {
-    "families": [
-     "oscillator",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 62,
-    "regime": 28.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "rsi_reversion",
-     "bollinger_reversion",
-     "smc_liquidity_sweep"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.577399585,
-   "strategy": "idea_tier_B",
-   "symbol": "DOTUSDT",
-   "tf": "1h",
-   "tp": 0.54920083,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -16335,6 +16335,88 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00697969,
+   "bar_ts": 1798138800000,
+   "closed_ms": null,
+   "created_ms": 1798142465784,
+   "entry": 0.551,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|SHORT|1798138800000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "momentum",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 67,
+    "regime": 14.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross",
+     "supertrend_flip",
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.5614695350000001,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.5300609300000001,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00053102,
+   "bar_ts": 1798138800000,
+   "closed_ms": null,
+   "created_ms": 1798142465784,
+   "entry": 0.04931,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1798138800000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": 14.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.050106529999999996,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04771694,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -16381,7 +16463,7 @@
   "IDEA|DOGEUSDT|1h|LONG|1798009200000|B": 1798012853228,
   "IDEA|DOGEUSDT|1h|LONG|1798048800000|B": 1798052476272,
   "IDEA|DOGEUSDT|1h|LONG|1798120800000|B": 1798126244204,
-  "IDEA|DOGEUSDT|1h|SHORT|1797876000000|B": 1797881459992,
+  "IDEA|DOGEUSDT|1h|SHORT|1798138800000|B": 1798142465784,
   "IDEA|DOTUSDT|1h|LONG|1797926400000|B": 1797930065613,
   "IDEA|DOTUSDT|1h|LONG|1797951600000|B": 1797955253899,
   "IDEA|DOTUSDT|1h|LONG|1797969600000|A": 1797973254073,
@@ -16392,6 +16474,7 @@
   "IDEA|DOTUSDT|1h|SHORT|1797937200000|A": 1797940874526,
   "IDEA|DOTUSDT|1h|SHORT|1797991200000|B": 1797994868186,
   "IDEA|DOTUSDT|1h|SHORT|1798131600000|B": 1798135255294,
+  "IDEA|DOTUSDT|1h|SHORT|1798138800000|B": 1798142465784,
   "IDEA|ETHUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|ETHUSDT|1h|LONG|1797973200000|A": 1797978672698,
   "IDEA|ETHUSDT|1h|LONG|1797991200000|B": 1797994868186,
