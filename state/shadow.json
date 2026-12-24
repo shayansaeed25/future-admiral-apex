@@ -14955,6 +14955,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00755645,
+   "bar_ts": 1798045200000,
+   "closed_ms": 1798093800000,
+   "created_ms": 1798048852509,
+   "entry": 0.7672,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|LONG|1798045200000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 70,
+    "regime": 12.7,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": 1.918776674231957,
+   "side": "LONG",
+   "status": "tp",
+   "stop": 0.755865325,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.78986935,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -15183,43 +15220,6 @@
    "symbol": "LTCUSDT",
    "tf": "1h",
    "tp": 43.92875932,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00755645,
-   "bar_ts": 1798045200000,
-   "closed_ms": null,
-   "created_ms": 1798048852509,
-   "entry": 0.7672,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|XRPUSDT|1h|LONG|1798045200000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 70,
-    "regime": 12.7,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 0.755865325,
-   "strategy": "idea_tier_B",
-   "symbol": "XRPUSDT",
-   "tf": "1h",
-   "tp": 0.78986935,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -15485,6 +15485,45 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00636275,
+   "bar_ts": 1798088400000,
+   "closed_ms": null,
+   "created_ms": 1798093843788,
+   "entry": 0.7855,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|LONG|1798088400000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 73,
+    "regime": 21.2,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 0.775955875,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.80458825,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -15564,6 +15603,7 @@
   "IDEA|XRPUSDT|1h|LONG|1797973200000|A": 1797978672698,
   "IDEA|XRPUSDT|1h|LONG|1798005600000|B": 1798009254121,
   "IDEA|XRPUSDT|1h|LONG|1798045200000|B": 1798048852509,
+  "IDEA|XRPUSDT|1h|LONG|1798088400000|B": 1798093843788,
   "IDEA|XRPUSDT|1h|SHORT|1797847200000|B": 1797850851326,
   "IDEA|XRPUSDT|1h|SHORT|1797919200000|A": 1797922865466,
   "IDEA|XRPUSDT|1h|SHORT|1797930000000|B": 1797933651455
