@@ -15684,6 +15684,47 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.39522516,
+   "bar_ts": 1798117200000,
+   "closed_ms": null,
+   "created_ms": 1798120853413,
+   "entry": 41.78,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|LTCUSDT|1h|SHORT|1798117200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "momentum",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 82,
+    "regime": 25.3,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "bollinger_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 42.37283774,
+   "strategy": "idea_tier_A",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 40.59432452,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -15751,6 +15792,7 @@
   "IDEA|LTCUSDT|1h|SHORT|1797908400000|B": 1797912070852,
   "IDEA|LTCUSDT|1h|SHORT|1797955200000|B": 1797958864356,
   "IDEA|LTCUSDT|1h|SHORT|1797991200000|B": 1797994868186,
+  "IDEA|LTCUSDT|1h|SHORT|1798117200000|A": 1798120853413,
   "IDEA|SOLUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|SOLUSDT|1h|LONG|1797973200000|A": 1797978672698,
   "IDEA|SOLUSDT|1h|LONG|1797980400000|B": 1797985849477,
