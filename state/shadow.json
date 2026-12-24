@@ -15950,6 +15950,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 416.41392666,
+   "bar_ts": 1798120800000,
+   "closed_ms": 1798139700000,
+   "created_ms": 1798126244204,
+   "entry": 49049.29,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BTCUSDT|1h|LONG|1798120800000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 94,
+    "regime": 28.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0942317955471232,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 48424.66911001,
+   "strategy": "idea_tier_B",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 50298.53177998,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -16068,44 +16106,6 @@
    "symbol": "LTCUSDT",
    "tf": "1h",
    "tp": 40.94401494,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 416.41392666,
-   "bar_ts": 1798120800000,
-   "closed_ms": null,
-   "created_ms": 1798126244204,
-   "entry": 49049.29,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BTCUSDT|1h|LONG|1798120800000|B",
-   "meta": {
-    "families": [
-     "breakout"
-    ],
-    "idea": true,
-    "quality": 94,
-    "regime": 28.5,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "bollinger_breakout",
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 48424.66911001,
-   "strategy": "idea_tier_B",
-   "symbol": "BTCUSDT",
-   "tf": "1h",
-   "tp": 50298.53177998,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
