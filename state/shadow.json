@@ -16186,6 +16186,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 17.17760727,
+   "bar_ts": 1798135200000,
+   "closed_ms": 1798164900000,
+   "created_ms": 1798138851663,
+   "entry": 1546.26,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|SHORT|1798135200000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": 17.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0720128234716595,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 1572.026410905,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1494.72717819,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -16336,43 +16373,6 @@
    "symbol": "AVAXUSDT",
    "tf": "1h",
    "tp": 5.75281219,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 17.17760727,
-   "bar_ts": 1798135200000,
-   "closed_ms": null,
-   "created_ms": 1798138851663,
-   "entry": 1546.26,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ETHUSDT|1h|SHORT|1798135200000|B",
-   "meta": {
-    "families": [
-     "oscillator"
-    ],
-    "idea": true,
-    "quality": 59,
-    "regime": 17.6,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "rsi_reversion"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 1572.026410905,
-   "strategy": "idea_tier_B",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1494.72717819,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
