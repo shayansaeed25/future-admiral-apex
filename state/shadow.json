@@ -17099,6 +17099,117 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 15.87876651,
+   "bar_ts": 1798203600000,
+   "closed_ms": null,
+   "created_ms": 1798207267252,
+   "entry": 1589.4,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|SHORT|1798203600000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 58,
+    "regime": 29.9,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 1613.2181497650001,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1541.76370047,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00809813,
+   "bar_ts": 1798203600000,
+   "closed_ms": null,
+   "created_ms": 1798207267252,
+   "entry": 0.8195,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|SHORT|1798203600000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 56,
+    "regime": 29.9,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.831647195,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.79520561,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 474.41603773,
+   "bar_ts": 1798203600000,
+   "closed_ms": null,
+   "created_ms": 1798207267252,
+   "entry": 49769.33,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BTCUSDT|1h|SHORT|1798203600000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 56,
+    "regime": 29.9,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 50480.954056595,
+   "strategy": "idea_tier_B",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 48346.08188681,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -17132,7 +17243,6 @@
   "IDEA|BNBUSDT|1h|LONG|1798149600000|B": 1798153253270,
   "IDEA|BNBUSDT|1h|LONG|1798189200000|A": 1798194646617,
   "IDEA|BNBUSDT|1h|LONG|1798200000000|B": 1798205445842,
-  "IDEA|BNBUSDT|1h|SHORT|1797944400000|B": 1797948051597,
   "IDEA|BTCUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|BTCUSDT|1h|LONG|1797973200000|A": 1797978672698,
   "IDEA|BTCUSDT|1h|LONG|1798005600000|B": 1798009254121,
@@ -17142,6 +17252,7 @@
   "IDEA|BTCUSDT|1h|LONG|1798142400000|B": 1798146049250,
   "IDEA|BTCUSDT|1h|LONG|1798182000000|B": 1798185657263,
   "IDEA|BTCUSDT|1h|SHORT|1798135200000|B": 1798138851663,
+  "IDEA|BTCUSDT|1h|SHORT|1798203600000|B": 1798207267252,
   "IDEA|DOGEUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|DOGEUSDT|1h|LONG|1797973200000|A": 1797978672698,
   "IDEA|DOGEUSDT|1h|LONG|1798009200000|B": 1798012853228,
@@ -17167,6 +17278,7 @@
   "IDEA|ETHUSDT|1h|LONG|1798189200000|A": 1798194646617,
   "IDEA|ETHUSDT|1h|SHORT|1798120800000|B": 1798124451493,
   "IDEA|ETHUSDT|1h|SHORT|1798135200000|B": 1798138851663,
+  "IDEA|ETHUSDT|1h|SHORT|1798203600000|B": 1798207267252,
   "IDEA|LINKUSDT|1h|LONG|1797969600000|A": 1797973254073,
   "IDEA|LINKUSDT|1h|LONG|1797973200000|A": 1797978672698,
   "IDEA|LINKUSDT|1h|LONG|1798088400000|B": 1798092053373,
@@ -17194,6 +17306,7 @@
   "IDEA|XRPUSDT|1h|LONG|1798088400000|B": 1798093843788,
   "IDEA|XRPUSDT|1h|LONG|1798120800000|B": 1798124451493,
   "IDEA|XRPUSDT|1h|LONG|1798142400000|B": 1798146049250,
-  "IDEA|XRPUSDT|1h|LONG|1798189200000|B": 1798194646617
+  "IDEA|XRPUSDT|1h|LONG|1798189200000|B": 1798194646617,
+  "IDEA|XRPUSDT|1h|SHORT|1798203600000|B": 1798207267252
  }
 }
