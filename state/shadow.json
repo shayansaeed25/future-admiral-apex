@@ -16837,6 +16837,80 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 452.6249927,
+   "bar_ts": 1798182000000,
+   "closed_ms": 1798211700000,
+   "created_ms": 1798185657263,
+   "entry": 49836.98,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BTCUSDT|1h|LONG|1798182000000|B",
+   "meta": {
+    "families": [
+     "momentum"
+    ],
+    "idea": true,
+    "quality": 77,
+    "regime": 37.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0880852463806074,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 49158.04251095001,
+   "strategy": "idea_tier_B",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 51194.854978100004,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.00772411,
+   "bar_ts": 1798189200000,
+   "closed_ms": 1798211700000,
+   "created_ms": 1798194646617,
+   "entry": 0.822,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|LONG|1798189200000|B",
+   "meta": {
+    "families": [
+     "momentum"
+    ],
+    "idea": true,
+    "quality": 67,
+    "regime": 37.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0851360221436517,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 0.810413835,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.8451723299999999,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -17022,80 +17096,6 @@
    "symbol": "DOGEUSDT",
    "tf": "1h",
    "tp": 0.05178439,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 452.6249927,
-   "bar_ts": 1798182000000,
-   "closed_ms": null,
-   "created_ms": 1798185657263,
-   "entry": 49836.98,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BTCUSDT|1h|LONG|1798182000000|B",
-   "meta": {
-    "families": [
-     "momentum"
-    ],
-    "idea": true,
-    "quality": 77,
-    "regime": 37.1,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "macd_cross"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 49158.04251095001,
-   "strategy": "idea_tier_B",
-   "symbol": "BTCUSDT",
-   "tf": "1h",
-   "tp": 51194.854978100004,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00772411,
-   "bar_ts": 1798189200000,
-   "closed_ms": null,
-   "created_ms": 1798194646617,
-   "entry": 0.822,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|XRPUSDT|1h|LONG|1798189200000|B",
-   "meta": {
-    "families": [
-     "momentum"
-    ],
-    "idea": true,
-    "quality": 67,
-    "regime": 37.6,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "macd_cross"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 0.810413835,
-   "strategy": "idea_tier_B",
-   "symbol": "XRPUSDT",
-   "tf": "1h",
-   "tp": 0.8451723299999999,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
