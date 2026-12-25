@@ -16266,6 +16266,43 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00157135,
+   "bar_ts": 1798135200000,
+   "closed_ms": 1798176600000,
+   "created_ms": 1798138851663,
+   "entry": 0.1299,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ADAUSDT|1h|SHORT|1798135200000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 58,
+    "regime": 17.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0661342158016989,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.132257025,
+   "strategy": "idea_tier_B",
+   "symbol": "ADAUSDT",
+   "tf": "1h",
+   "tp": 0.12518595,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -16416,43 +16453,6 @@
    "symbol": "AVAXUSDT",
    "tf": "1h",
    "tp": 5.75281219,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00157135,
-   "bar_ts": 1798135200000,
-   "closed_ms": null,
-   "created_ms": 1798138851663,
-   "entry": 0.1299,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ADAUSDT|1h|SHORT|1798135200000|B",
-   "meta": {
-    "families": [
-     "oscillator"
-    ],
-    "idea": true,
-    "quality": 58,
-    "regime": 17.6,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "rsi_reversion"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.132257025,
-   "strategy": "idea_tier_B",
-   "symbol": "ADAUSDT",
-   "tf": "1h",
-   "tp": 0.12518595,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
@@ -16888,7 +16888,6 @@
   "IDEA|DOTUSDT|1h|LONG|1798081200000|B": 1798084854535,
   "IDEA|DOTUSDT|1h|LONG|1798120800000|B": 1798126244204,
   "IDEA|DOTUSDT|1h|LONG|1798153200000|B": 1798156854200,
-  "IDEA|DOTUSDT|1h|SHORT|1797912000000|B": 1797915670761,
   "IDEA|DOTUSDT|1h|SHORT|1797937200000|A": 1797940874526,
   "IDEA|DOTUSDT|1h|SHORT|1797991200000|B": 1797994868186,
   "IDEA|DOTUSDT|1h|SHORT|1798131600000|B": 1798135255294,
