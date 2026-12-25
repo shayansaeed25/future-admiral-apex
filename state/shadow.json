@@ -17210,6 +17210,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00788546,
+   "bar_ts": 1798221600000,
+   "closed_ms": null,
+   "created_ms": 1798225254446,
+   "entry": 0.8149,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|LONG|1798221600000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 60,
+    "regime": 8.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 0.8030718099999999,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.83855638,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -17302,6 +17340,7 @@
   "IDEA|XRPUSDT|1h|LONG|1798120800000|B": 1798124451493,
   "IDEA|XRPUSDT|1h|LONG|1798142400000|B": 1798146049250,
   "IDEA|XRPUSDT|1h|LONG|1798189200000|B": 1798194646617,
+  "IDEA|XRPUSDT|1h|LONG|1798221600000|B": 1798225254446,
   "IDEA|XRPUSDT|1h|SHORT|1798203600000|B": 1798207267252
  }
 }
