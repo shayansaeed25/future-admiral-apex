@@ -16223,6 +16223,49 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.00697969,
+   "bar_ts": 1798138800000,
+   "closed_ms": 1798166700000,
+   "created_ms": 1798142465784,
+   "entry": 0.551,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|SHORT|1798138800000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "momentum",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 67,
+    "regime": 14.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross",
+     "supertrend_flip",
+     "donchian_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0631546673276318,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.5614695350000001,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.5300609300000001,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -16410,49 +16453,6 @@
    "symbol": "ADAUSDT",
    "tf": "1h",
    "tp": 0.12518595,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.00697969,
-   "bar_ts": 1798138800000,
-   "closed_ms": null,
-   "created_ms": 1798142465784,
-   "entry": 0.551,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|DOTUSDT|1h|SHORT|1798138800000|B",
-   "meta": {
-    "families": [
-     "breakout",
-     "momentum",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 67,
-    "regime": 14.1,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "macd_cross",
-     "supertrend_flip",
-     "donchian_breakout",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.5614695350000001,
-   "strategy": "idea_tier_B",
-   "symbol": "DOTUSDT",
-   "tf": "1h",
-   "tp": 0.5300609300000001,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
