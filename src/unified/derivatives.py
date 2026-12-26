@@ -78,8 +78,9 @@ def _fetch_funding_oi_map(symbols: list[str], demo_data: bool = False) -> dict[s
                             "oi_usd_m": round((oi_coins * mark) / 1e6, 2) if (mark > 0 and oi_coins > 0) else None,
                             "source": "hyperliquid",
                         }
-        except Exception:
-            pass
+        except Exception as exc:  # noqa: BLE001
+            log.debug("hyperliquid funding/OI fetch failed: %s", exc)
+
     return out
 
 

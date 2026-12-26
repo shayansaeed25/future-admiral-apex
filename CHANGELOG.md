@@ -1,5 +1,25 @@
 # Changelog
 
+## 6.1.0 - Auto Paper Desk + one merged codebase
+### Merge (your v6.0.0 + my 5.5)
+Your repository had diverged: `v6.0.0` (partial take-profit / break-even in the backtester, 10-factor regime with playbook, FOMC calendar, fractal-pivot trap alerts,
+multi-source macro) and my `5.5` (tracking fix, Accuracy Lab, journal separation, shadow tracking, security work). They were combined with a 3-way merge against the
+common 5.4 ancestor: 10 conflicts, all resolved by hand, 158 tests of both lineages pass together. Where both fixed the same bug (the skipped first candle) the rules were
+unified: fine candles are used when available, and the same-timeframe fallback keeps the creation candle (v6's rule). Zero-risk signals now close flat instead of dividing by zero.
+Note: `partial_tp_r` (v6) exists only in the backtester; keep it 0.0 for engine signals because live tracking does not implement partial exits. The desk always ignores it.
+### New: Auto Paper Desk (`desk.py`)
+Autonomous paper trading, long and short, 5m/15m/30m/1h: probability shrinkage, E[PnL] and capital-turnover ranking, strict vs explore tiers, risk limits (per-trade, leverage, margin, daily loss, drawdown),
+intraday time stop, full decision log, equity curve, per-coin / timeframe / strategy results, live-vs-break-even verdict. CLI: `unified desk tick|run|status|export|pause|resume|reset|replay`.
+Runs on your PC (`start_desk.bat`), inside the terminal (`serve --desk`), in GitHub Actions (`desk.yml`, opt-in via `DESK_ENABLED`), or in Docker (`--profile desk`).
+New **Auto Desk** dashboard tab (wallet, long vs short, risk gauges, seeds, signal ring, live trades, decision log, equity/coins/timeframes/trades, open positions, ranker, honesty panel); works on the cloud page from `data/desk.json`.
+### Fixed
+* **Discord message every 30 minutes:** the scan posted a heartbeat on every run (`heartbeat = "always"`). Default is now `"signals"` (only when a signal is found); `"daily"` sends one summary a day.
+* The desk re-ranked every minute when no combination qualified, and retried every minute during a data outage; both now wait (6 h / 10 min).
+* Bybit fallback rejected 1m/5m/30m candles; now supported. `Store.lock` takes a lock name so the desk and the scanner never block each other.
+* Cloud build no longer deletes `docs/data/desk.json` (it belongs to the desk worker).
+### Tests
+199 Python tests (32 desk tests incl. a 2-day replay with accounting-identity and risk-limit invariants, web/CLI/cloud integration) and an extended jsdom UI smoke test (desk panels, hostile-data XSS check, live/token/cloud).
+
 ## 5.5.0 - Accuracy you can audit (Future Admiral edition)
 ### Accuracy / correctness
 * **Fixed forward-test outcome tracking.** The tracker only examined candles that *opened* after a signal was created, so the rest of the first candle (30-60 min on 1h, hours on 4h, almost a day on 1d) was never looked at. Reproduced: a stop hit 10 minutes after creation was recorded as a take-profit (+1.9R). Signals are now evaluated on 5m/15m/1h candles (`tracking.py`), gaps through the stop fill at the open, expiry is time-based.

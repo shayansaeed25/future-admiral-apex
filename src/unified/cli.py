@@ -54,7 +54,7 @@ def cmd_serve(a, cfg):
               "Run `python -m unified token --save` (or set APEX_ACCESS_TOKEN) first.", file=sys.stderr)
         return 2
     web_mod.serve(cfg, host=a.host, port=a.port, open_browser=a.open, demo_data=a.demo_data, token=token,
-                  readonly=readonly, extra_hosts=extra, config_path=a.config)
+                  readonly=readonly, extra_hosts=extra, config_path=a.config, desk_worker=a.desk)
     return 0
 
 
@@ -112,18 +112,126 @@ def cmd_scan(a, cfg):
             run["shadow"] = shadow.run(cfg, store, eng.feed)
         except Exception as exc:  # noqa: BLE001
             run["shadow"] = {"error": str(exc)[:160]}
-    if not a.dry_run and cfg.autodesk.get("enabled", True) and run.get("status") == "ok":
-        try:
-            from .autodesk import AutoDesk
-            ad_st = AutoDesk(cfg, store, eng.feed, eng.discord).tick()
-            run["autodesk"] = {"equity": ad_st["wallet"]["equity"], "open": len(ad_st["open_positions"]),
-                               "closed": len(ad_st["closed_trades"]), "pnl": ad_st["wallet"]["realized_pnl"]}
-        except Exception as exc:  # noqa: BLE001
-            run["autodesk"] = {"error": str(exc)[:160]}
     print(json.dumps({k: v for k, v in run.items() if k != "new"}, indent=1))
     for s in run.get("new", []):
         print(f"  {s['side']:<5} {s['symbol']:<10} {s['tf']:<3} {s['strategy']:<18} entry {s['entry']:.6g} sl {s['stop']:.6g} tp {s['tp']:.6g}")
     return 1 if run.get("status") == "error" else 0
+
+
+def _desk_obj(cfg, real_feed=True):
+    from . import desk as desk_mod
+    from .data import PROVIDERS, Feed, _session
+    store = Store(cfg.state_dir)
+    feed = None
+    if real_feed:
+        sess = _session()
+        provs = [PROVIDERS[n](sess, cfg.universe.get("exclude", [])) for n in cfg.universe["data_providers"] if n in PROVIDERS]
+        feed = Feed(provs, list(cfg.universe["fallback"]))
+    hook = Discord(cfg.discord_webhook) if cfg.discord_webhook else None
+    return desk_mod.Desk(cfg, store, feed, hook), desk_mod
+
+
+def _export_desk(dsk, desk_mod, path):
+    now = int(time.time() * 1000)
+    view = desk_mod.build_view(dsk.load(), dsk.dc, dsk.log.tail(160), now, dsk.log.count())
+    view["synthetic"] = False
+    view["worker"] = {"in_process": False, "readonly": True}
+    out = Path(path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(web_mod._clean(view), separators=(",", ":")), encoding="utf-8")
+
+
+def cmd_desk(a, cfg):
+    """Auto Paper Desk: tick | run | status | export | pause | resume | reset | replay. Paper money only."""
+    act = a.action
+    if act == "status":
+        dsk, mod = _desk_obj(cfg, real_feed=False)
+        v = mod.build_view(dsk.load(), dsk.dc, [], int(time.time() * 1000), dsk.log.count())
+        acc, k, s = v["account"], v["kpis"], v["status"]
+        print(f"state {s['state']} · equity ${acc['equity']:,.2f} ({acc['pnl_total']:+,.2f}, {acc['pnl_pct']:+.2f}%) · today {acc['today_pnl']:+,.2f}")
+        print(f"trades {k['trades']} · win rate {('%.0f%%' % (k['win_rate'] * 100)) if k['win_rate'] is not None else 'n/a'} · open {len(v['open'])} · combos {s['combos']} ({s['strict']} strict)")
+        return 0
+    if act in ("pause", "resume", "reset"):
+        dsk, _ = _desk_obj(cfg, real_feed=False)
+        if act == "reset":
+            if not a.yes:
+                print("Reset erases the paper account and its history. Re-run with --yes.", file=sys.stderr)
+                return 2
+            dsk.reset()
+        else:
+            dsk.control(act)
+        print(f"desk {act} done")
+        return 0
+    if act == "export":
+        dsk, mod = _desk_obj(cfg, real_feed=False)
+        _export_desk(dsk, mod, a.out)
+        print(f"exported -> {a.out}")
+        return 0
+    if act == "replay":
+        return _desk_replay(cfg, a)
+    dsk, mod = _desk_obj(cfg)
+    if act == "tick":
+        try:
+            rep = dsk.tick(force_rank=a.force_rank)
+        except RuntimeError as exc:
+            print(f"desk busy: {exc}", file=sys.stderr)
+            return 0
+        print(json.dumps(rep))
+        if a.export:
+            _export_desk(dsk, mod, a.export)
+        return 0
+    if act == "run":
+        every = a.every or dsk.dc.tick_seconds
+        print(f"Auto Paper Desk running every {every}s (paper money). Ctrl+C to stop.", flush=True)
+        try:
+            while True:
+                try:
+                    rep = dsk.tick()
+                    print(f"{time.strftime('%H:%M:%S')} equity ${rep['equity']:,.2f} open {rep['open']} trades {rep['trades']} opened {rep['opened']} closed {rep['closed']}", flush=True)
+                    if a.export:
+                        _export_desk(dsk, mod, a.export)
+                except RuntimeError as exc:
+                    print(f"busy: {exc}", flush=True)
+                time.sleep(every)
+        except KeyboardInterrupt:
+            print("\nstopped")
+        return 0
+    return 2
+
+
+def _desk_replay(cfg, a):
+    """Replay the desk on recent REAL history in a throw-away store. Indicative only: needs internet and ranks on the same history."""
+    from . import desk as desk_mod
+    from .data import PROVIDERS, Feed, _session
+    sess = _session()
+    provs = [PROVIDERS[n](sess, cfg.universe.get("exclude", [])) for n in cfg.universe["data_providers"] if n in PROVIDERS]
+    live = Feed(provs, list(cfg.universe["fallback"]))
+    base = desk_mod.Desk(cfg, Store(Path(tempfile.mkdtemp())), None)
+    series = {}
+    for sym in base.symbols:
+        for tf in dict.fromkeys(list(base.dc.timeframes) + ["1m", "5m"]):
+            try:
+                series[(sym, tf)] = live.candles(sym, tf, 1000)
+            except Exception as exc:  # noqa: BLE001
+                print(f"skip {sym} {tf}: {exc}", file=sys.stderr)
+    if not series:
+        print("no market data reachable", file=sys.stderr)
+        return 1
+    feed = desk_mod.ReplayFeed(series)
+    with tempfile.TemporaryDirectory() as tmp:
+        dsk = desk_mod.Desk(cfg, Store(Path(tmp)), feed, None)
+        end = max(int(b.ts[-1]) + 60_000 for b in series.values())
+        t = end - int(a.days * 86_400_000)
+        while t <= end:
+            feed.now_ms = t
+            dsk.tick(now_ms=t)
+            t += 5 * 60_000
+        v = desk_mod.build_view(dsk.load(), dsk.dc, [], end, 0)
+    acc, k = v["account"], v["kpis"]
+    print(f"REPLAY (indicative, paper): {a.days:g} days · trades {k['trades']} · win rate {('%.0f%%' % (k['win_rate'] * 100)) if k['win_rate'] is not None else 'n/a'}"
+          f" · pnl {acc['pnl_total']:+,.2f} ({acc['pnl_pct']:+.2f}%) · longs {k['longs']['pnl']:+.2f} / shorts {k['shorts']['pnl']:+.2f}")
+    print("Not a forecast: costs are modelled, selection used the same history, and few trades prove nothing.")
+    return 0
 
 
 def cmd_track_manual(a, cfg):
@@ -228,17 +336,6 @@ def cmd_report(a, cfg):
     return 0
 
 
-def cmd_autodesk(a, cfg):
-    from .autodesk import AutoDesk
-    eng, store = _build(cfg)
-    desk = AutoDesk(cfg, store, eng.feed, eng.discord)
-    st = desk.reset_wallet(a.reset) if a.reset is not None else desk.tick(force_open=True)
-    w, s = st["wallet"], st.get("stats", {})
-    print(f"Auto-Desk Equity: ${w['equity']:,.2f} (Realized {w['realized_pnl']:+.2f} | Unrealized {w['unrealized_pnl']:+.2f}) · "
-          f"Open: {len(st['open_positions'])} · Closed: {s.get('total_trades', 0)} · WR: {s.get('win_rate', 0):.1f}%")
-    return 0
-
-
 def cmd_loop(a, cfg):
     eng, _ = _build(cfg)
     while True:
@@ -294,8 +391,19 @@ def main(argv=None) -> int:
     s.add_argument("--demo-data", action="store_true", help="use offline synthetic market data for UI preview (isolated state)")
     s.add_argument("--token", default="", help="access token (or env APEX_ACCESS_TOKEN); required for non-loopback hosts")
     s.add_argument("--readonly", action="store_true", help="disable scan / settings / Discord actions (viewer deployments)")
+    s.add_argument("--desk", action="store_true", help="also run the Auto Paper Desk inside this terminal (paper money, every tick_seconds)")
     s.add_argument("--allow-host", action="append", help="extra Host header to accept when no token is set (repeatable)")
     s.set_defaults(fn=cmd_serve)
+
+    s = sub.add_parser("desk", help="Auto Paper Desk (autonomous paper trading, never real orders)")
+    s.add_argument("action", choices=["tick", "run", "status", "export", "pause", "resume", "reset", "replay"])
+    s.add_argument("--every", type=int, default=0, help="run: seconds between ticks (default: config tick_seconds)")
+    s.add_argument("--export", default="", help="tick/run: write the dashboard JSON here after each tick (e.g. docs/data/desk.json)")
+    s.add_argument("--out", default="docs/data/desk.json", help="export: output file")
+    s.add_argument("--force-rank", action="store_true")
+    s.add_argument("--yes", action="store_true", help="reset: confirm")
+    s.add_argument("--days", type=float, default=2.0, help="replay: how many recent days to replay")
+    s.set_defaults(fn=cmd_desk)
 
     s = sub.add_parser("track-manual", help="record a hand-picked trade (JSON) in the manual desk journal")
     s.add_argument("--json", default="", help="trade as JSON: {symbol, side, entry, sl, tp, tf}")
@@ -336,10 +444,6 @@ def main(argv=None) -> int:
     s = sub.add_parser("report", help="write the static HTML report")
     s.add_argument("--out", default="site/report.html")
     s.set_defaults(fn=cmd_report)
-
-    s = sub.add_parser("autodesk", help="run one Autonomous Paper/Demo Quant Desk cycle")
-    s.add_argument("--reset", type=float, default=None, help="reset virtual demo wallet to this USDT amount")
-    s.set_defaults(fn=cmd_autodesk)
 
     s = sub.add_parser("loop", help="run scan every N minutes (VPS / Docker)")
     s.add_argument("--every", type=float, default=30.0)

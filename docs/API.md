@@ -32,3 +32,6 @@ Cached endpoints accept `?refresh=1` (rate limited to once per 5 s) and return `
 
 | POST | `/api/signal/track` | `{symbol, side, entry, sl, tp2?, tp1?, tf?}` hand-tracked trade (flagged manual) |
 | POST | `/api/signal/close` | `{key, outcome: tp\|sl\|expired}` manual trades only; engine signals return 400 |
+| GET | `/api/desk` | Auto Paper Desk view: account, KPIs, open/closed trades, curve, decision log, ranker board, seeds, verdict |
+| POST | `/api/desk/tick` | run one desk cycle now (blocked in read-only and demo) |
+| POST | `/api/desk/control` | `{action: pause\|resume\|reset, confirm?: true}` (reset needs `confirm: true`) |

@@ -6,6 +6,7 @@ day on 1d) was never examined and a stop-out could be recorded as a take-profit.
 (`FINE_TF`) so the unobserved gap shrinks to at most one fine candle, and we price gaps through the stop at the open.
 
 Rules are identical to backtest.py: stop-first when one candle touches both levels, costs charged in R.
+When only same-timeframe candles are available the candle that contains the creation moment is kept (v6 rule) rather than skipped.
 """
 from __future__ import annotations
 
@@ -24,11 +25,20 @@ MAX_FINE_BARS = 1000
 
 def resolve(s: Signal, bars: Bars, p: BacktestParams, expiry_bars: int) -> bool:
     """Update `s` in place if one of its levels (or its expiry) was reached. `bars` may be any resolution."""
+    if not (s.risk > 0 and math.isfinite(s.risk)):          # degenerate levels (stop == entry, NaN): close flat instead of dividing by zero
+        s.status, s.result_r, s.closed_ms = "expired", 0.0, int(bars.closed_at_ms(len(bars) - 1)) if len(bars) else s.created_ms
+        return True
     cost = 2.0 * (p.fee_bps + p.slippage_bps) / 10_000.0 * s.entry / s.risk
     side = 1 if s.side == "LONG" else -1
     sig_ms = TF_SECONDS[s.tf] * 1000
     max_bars = max(1, math.ceil(expiry_bars * sig_ms / bars.tf_ms))
-    for count, j in enumerate(np.nonzero(bars.ts >= s.created_ms)[0], start=1):
+    if bars.tf_ms < sig_ms:     # fine candles: start with the first candle that OPENS after creation (nothing before the signal leaks in)
+        idx = np.nonzero(bars.ts >= s.created_ms)[0]
+    elif s.bar_ts and s.bar_ts > 0:   # same-timeframe fallback: keep the candle that contains the creation moment instead of dropping it
+        idx = np.nonzero((bars.ts > s.bar_ts) & (bars.ts + bars.tf_ms > s.created_ms))[0]
+    else:
+        idx = np.nonzero(bars.ts + bars.tf_ms > s.created_ms)[0]
+    for count, j in enumerate(idx, start=1):
         lo, hi, op = float(bars.l[j]), float(bars.h[j]), float(bars.o[j])
         if side == 1:
             hit_sl, hit_tp, gap = lo <= s.stop, hi >= s.tp, op < s.stop

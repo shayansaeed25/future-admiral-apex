@@ -225,7 +225,7 @@ class Hardening55(unittest.TestCase):
 
         with mock.patch.object(dp.requests, "post", side_effect=boom), mock.patch.object(dp.requests, "get") as g:
             g.side_effect = lambda url, **k: R(0.6, 60000.0) if "kraken" in url else (_ for _ in ()).throw(RuntimeError("blocked"))
-            score, text = dp._fetch_btc_derivatives()
+            text = dp._fetch_btc_derivatives()[1]
             self.assertIn("Kraken", text)
             self.assertIn("+0.0080%", text)                       # 0.6 / 60000 * 8 = 8e-5 = 0.008 %
             g.side_effect = lambda url, **k: R(600.0, 60000.0) if "kraken" in url else (_ for _ in ()).throw(RuntimeError("blocked"))

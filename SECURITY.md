@@ -37,3 +37,8 @@ Open a private issue with reproduction steps. Do not include real keys.
 `state/signals.json`, `state/leaderboard.json` and `docs/data/snapshot.json` are committed by the scan workflow. In a **public** repository they
 are public regardless of `publish_journal`. Keep the repository private (and accept that GitHub Pages then needs a paid plan) or
 host the dashboard elsewhere (Cloudflare Pages + Access). Never commit `.env`; never zip it to share the project.
+
+## Auto Paper Desk
+The desk places **no real orders** and has no exchange keys: it reads public candles and writes `state/desk.json`. Its API actions (`/api/desk/tick`, `/api/desk/control`) are
+mutating routes: token-protected, blocked in read-only mode, audited, and disabled for the demo desk. Reset requires an explicit `confirm`. The cloud workflow only runs when you add the variable
+`DESK_ENABLED=true` and commits `state/desk*.json` and `docs/data/desk.json`; in a public repository those files (like the rest of `state/`) are public.

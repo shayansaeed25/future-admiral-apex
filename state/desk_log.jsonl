@@ -1,0 +1,15 @@
+{"ts":1798288463779,"kind":"RANK","symbol":"-","msg":"re-ranked 624 combos: 7 strict, 56 explore","data":{"strict":7,"explore":56}}
+{"ts":1798288463779,"kind":"SEED","symbol":"XRPUSDT","msg":"admiral_pullback 15m SHORT on a fresh candle (explore)"}
+{"ts":1798288463779,"kind":"SEED","symbol":"XRPUSDT","msg":"smc_ema20_pullback 15m SHORT on a fresh candle (explore)"}
+{"ts":1798288463779,"kind":"SEED","symbol":"DOGEUSDT","msg":"smc_ema20_pullback 15m SHORT on a fresh candle (explore)"}
+{"ts":1798288463779,"kind":"SEED","symbol":"AVAXUSDT","msg":"admiral_pullback 15m SHORT on a fresh candle (explore)"}
+{"ts":1798288463779,"kind":"SEED","symbol":"AVAXUSDT","msg":"smc_ema20_pullback 15m SHORT on a fresh candle (explore)"}
+{"ts":1798288463779,"kind":"RANK","symbol":"AVAXUSDT","msg":"smc_ema20_pullback 15m SHORT p=0.47 E=$+0.38 yield=0.20%/h","data":{"p":0.474,"e":0.378,"score":3e-05}}
+{"ts":1798288463779,"kind":"RANK","symbol":"DOGEUSDT","msg":"smc_ema20_pullback 15m SHORT p=0.45 E=$+0.16 yield=0.07%/h","data":{"p":0.445,"e":0.16,"score":1e-05}}
+{"ts":1798288463779,"kind":"RANK","symbol":"XRPUSDT","msg":"admiral_pullback 15m SHORT p=0.45 E=$+0.17 yield=0.07%/h","data":{"p":0.453,"e":0.165,"score":1e-05}}
+{"ts":1798288463779,"kind":"OPEN","symbol":"AVAXUSDT","msg":"SHORT 15m smc_ema20_pullback @ 5.726 size $397 margin $79 (explore)","data":{"stop":5.7551811,"tp":5.6676378,"risk":2.5}}
+{"ts":1798288463779,"kind":"FILL","symbol":"AVAXUSDT","msg":"paper fill at mid, costs 6 bps per side charged on exit"}
+{"ts":1798288463779,"kind":"OPEN","symbol":"DOGEUSDT","msg":"SHORT 15m smc_ema20_pullback @ 0.04917 size $423 margin $85 (explore)","data":{"stop":0.04940141,"tp":0.04870717,"risk":2.5}}
+{"ts":1798288463779,"kind":"FILL","symbol":"DOGEUSDT","msg":"paper fill at mid, costs 6 bps per side charged on exit"}
+{"ts":1798288463779,"kind":"OPEN","symbol":"XRPUSDT","msg":"SHORT 15m admiral_pullback @ 0.803 size $449 margin $90 (explore)","data":{"stop":0.80650673,"tp":0.79598654,"risk":2.5}}
+{"ts":1798288463779,"kind":"FILL","symbol":"XRPUSDT","msg":"paper fill at mid, costs 6 bps per side charged on exit"}

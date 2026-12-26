@@ -2,7 +2,7 @@
 /* Views: every renderer escapes dynamic data (esc/safeUrl); no silent catches (reportError); no inline handlers. */
 
 const TABS = [
-  ["autodesk", "Quant Auto-Desk"], ["cmd", "Command Center"], ["watchlist", "Watchlist Desk"], ["radar", "DeepPocket Radar"], ["liquidity", "Liquidity & OI"],
+  ["cmd", "Command Center"], ["desk", "Auto Desk"], ["watchlist", "Watchlist Desk"], ["radar", "DeepPocket Radar"], ["liquidity", "Liquidity & OI"],
   ["warroom", "AI War Room"], ["selector", "Auto-Selector"], ["backtest", "Backtest Lab"], ["portfolio", "Portfolio & Journal"],
   ["accuracy", "Accuracy Lab"], ["risk", "Risk Desk"], ["settings", "Settings & Keys"], ["system", "System & Security"],
 ];
@@ -40,7 +40,7 @@ function switchTab(tab) {
   document.querySelectorAll(".tab-pane").forEach(p => p.classList.toggle("active", p.id === "tab-" + tab));
   try { history.replaceState(null, "", "#/" + tab); } catch (e) { /* ignore */ }
   STATE.tab = tab;
-  const lazy = { autodesk: () => loadAutoDesk(), watchlist: () => !STATE.watchlist && loadWatchlist(false), radar: () => !STATE.radar && loadDeepPocket(false), liquidity: () => !STATE.deriv && loadDerivatives(false),
+  const lazy = { desk: () => loadDesk(), watchlist: () => !STATE.watchlist && loadWatchlist(false), radar: () => !STATE.radar && loadDeepPocket(false), liquidity: () => !STATE.deriv && loadDerivatives(false),
     portfolio: () => loadAnalytics(), accuracy: () => loadAccuracy(), risk: () => { populateRiskSignals(); loadCorrelation(false); calcRisk(); }, system: () => loadSystem(), settings: () => hydrateSettings() };
   if (lazy[tab]) lazy[tab]();
   if (tab === "cmd" && STATE.chartMode === "quant") setTimeout(drawChart, 40);
@@ -48,7 +48,7 @@ function switchTab(tab) {
 ACT.switchTab = switchTab;
 function refreshCurrent() {
   const t = STATE.tab || "cmd";
-  const map = { autodesk: loadAutoDesk, cmd: () => { loadOverview(); loadTickers(); loadChart(); }, watchlist: () => loadWatchlist(true), radar: () => loadDeepPocket(true), liquidity: () => loadDerivatives(true),
+  const map = { desk: () => loadDesk(), cmd: () => { loadOverview(); loadTickers(); loadChart(); }, watchlist: () => loadWatchlist(true), radar: () => loadDeepPocket(true), liquidity: () => loadDerivatives(true),
     portfolio: loadAnalytics, accuracy: loadAccuracy, risk: () => loadCorrelation(true), system: loadSystem, selector: loadOverview, settings: loadOverview };
   if (map[t]) map[t]();
 }
@@ -655,193 +655,4 @@ ACT.closeSig = async el => {
   }
   const r = await post("/api/signal/close", { key, outcome });
   toast(r.detail || "Signal closed.", "ok"); loadOverview(); loadAnalytics();
-};
-
-
-/* ---------------- v7.0 Autonomous Paper/Demo Quant Desk ---------------- */
-let AD_STATE = null, AD_SUBTAB = "candidates", AD_RING_TIMER = null;
-const usdSigned = v => { const n = Number(v || 0); return `${n >= 0 ? "+" : "-"}$${Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; };
-
-function renderAutoDesk(d) {
-  if (!d || !d.wallet) return;
-  AD_STATE = d;
-  const w = d.wallet, s = d.stats || {}, cfg = d.config || {}, opens = d.open_positions || [], closed = d.closed_trades || [];
-  const totPnl = Number(w.realized_pnl || 0) + Number(w.unrealized_pnl || 0);
-  setText("ad-equity", `$${Number(w.equity || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`);
-  setText("ad-tot-pnl", `${usdSigned(totPnl)} (${sgn(w.total_return_pct || 0, 2)}%)`);
-  if ($("ad-tot-pnl")) $("ad-tot-pnl").className = "mono " + cls(totPnl);
-  setText("ad-today-pnl", usdSigned(w.today_pnl || 0));
-  if ($("ad-today-pnl")) $("ad-today-pnl").className = "mono " + cls(w.today_pnl || 0);
-  setText("ad-unreal-pnl", usdSigned(w.unrealized_pnl || 0));
-  if ($("ad-unreal-pnl")) $("ad-unreal-pnl").className = "mono " + cls(w.unrealized_pnl || 0);
-  setText("ad-margin", `$${fmt(w.margin_used || 0, 2)}`);
-  setText("ad-dd", `-${Number(w.max_dd_pct || 0).toFixed(2)}%`);
-  setText("ad-pf", Number(s.profit_factor || 0).toFixed(2));
-  setText("ad-ticks", String(d.ticks || 0));
-  setText("nb-ad", opens.length ? `${opens.length} LIVE` : (cfg.enabled ? "AUTO" : "OFF"));
-
-  const sp = $("ad-status-pill");
-  if (sp) {
-    if (w.halted_today) { sp.textContent = "HALTED (DD)"; sp.className = "pill rose"; }
-    else if (cfg.enabled) { sp.textContent = `AUTO ON · ${cfg.timeframe || "15m"}`; sp.className = "pill green"; }
-    else { sp.textContent = "PAUSED"; sp.className = "pill amber"; }
-  }
-  const tog = $("btn-ad-toggle");
-  if (tog) tog.textContent = cfg.enabled ? "⏸ Pause Auto" : "▶ Resume Auto";
-  if ($("ad-tf") && cfg.timeframe) $("ad-tf").value = cfg.timeframe;
-  if ($("ad-lev") && cfg.max_leverage) $("ad-lev").value = String(cfg.max_leverage);
-  if ($("ad-risk") && cfg.risk_per_trade_pct) $("ad-risk").value = String(cfg.risk_per_trade_pct);
-
-  const ro = !!(NL.cloud || NL.meta?.readonly);
-  ["btn-ad-tick", "btn-ad-toggle", "btn-ad-reset", "ad-tf", "ad-lev", "ad-risk"].forEach(id => { const el = $(id); if (el) el.disabled = ro; });
-
-  setText("ad-long-pnl", usdSigned(s.long_pnl || 0));
-  setText("ad-long-sub", `${s.long_trades || 0} trades · ${s.long_wins || 0} wins`);
-  setText("ad-short-pnl", usdSigned(s.short_pnl || 0));
-  setText("ad-short-sub", `${s.short_trades || 0} trades · ${s.short_wins || 0} wins`);
-  setText("ad-wr-txt", `WR ${Number(s.win_rate || 0).toFixed(1)}% (${s.wins || 0}W / ${s.losses || 0}L)`);
-  if ($("ad-wr-fill")) $("ad-wr-fill").style.width = `${s.total_trades ? Math.max(4, Math.min(100, s.win_rate)) : 50}%`;
-
-  const ring = d.strand_ring || {};
-  setText("ad-ring-sym", ring.symbol || "BTCUSDT");
-  const seedMeta = [
-    ["momentum", "Momentum"], ["order_flow", "Order Flow"], ["funding", "Funding"],
-    ["open_interest", "Open Interest"], ["liq_map", "Liq Map"], ["volatility", "Volatility"]
-  ];
-  if ($("ad-seed-list")) {
-    $("ad-seed-list").innerHTML = seedMeta.map(([k, lbl]) => {
-      const v = Number((ring.seeds || {})[k] || 0);
-      const pct = Math.max(4, Math.min(100, (v + 100) / 2));
-      const fc = v >= 12 ? "var(--emerald)" : v <= -12 ? "var(--rose)" : "var(--amber)";
-      const det = (ring.seed_details || {})[k] || "";
-      return `<div class="ad-seed-item"><div class="ad-seed-top"><span>${lbl}</span><span class="mono" style="color:${fc}">${v >= 0 ? "+" : ""}${v.toFixed(0)}</span></div><div class="ad-seed-bar"><div class="ad-seed-fill" style="width:${pct}%;background:${fc}"></div></div><div class="ad-seed-det" title="${esc(det)}">${esc(det || "—")}</div></div>`;
-    }).join("");
-  }
-  drawStrandRing(ring);
-  clearInterval(AD_RING_TIMER);
-  if (STATE.tab === "autodesk") AD_RING_TIMER = setInterval(() => { if (STATE.tab === "autodesk" && AD_STATE) drawStrandRing(AD_STATE.strand_ring); }, 140);
-
-  setText("ad-open-cnt", `${opens.length} / ${cfg.max_open_positions || 5} open`);
-  if ($("ad-pos-list")) {
-    $("ad-pos-list").innerHTML = opens.length ? opens.map(p => {
-      const u = Number(p.unrealized_pnl || 0), upct = Number(p.unrealized_pct || 0);
-      return `<div class="ad-pos-card ${p.side === "LONG" ? "long" : "short"}">
-        <div class="ad-pos-top">
-          <div style="display:flex;align-items:center;gap:7px">
-            <b>${symLink(p.symbol)}</b>
-            <span class="pill ${sideCls(p.side)}">${esc(p.side)} ${esc(p.leverage)}x</span>
-            ${p.tp1_hit ? '<span class="pill amber">TP1+BE</span>' : ""}
-          </div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span class="mono ${cls(u)}" style="font-size:14px;font-weight:800">${usdSigned(u)} (${sgn(upct, 1)}%)</span>
-            ${ro ? "" : `<button class="btn btn-sm" data-act="closeAutoPos" data-id="${esc(p.id)}" title="Close at live price">✕</button>`}
-          </div>
-        </div>
-        <div class="ad-pos-meta mono">
-          <span>Entry ${fmt(p.entry)} → Live ${fmt(p.live_price || p.entry)}</span>
-          <span>SL <b class="dn">${fmt(p.sl)}</b> · TP1 <b class="up">${fmt(p.tp1)}</b> · TP2 <b class="up">${fmt(p.tp2)}</b></span>
-        </div>
-        <div class="ad-pos-meta">
-          <span>Margin $${fmt(p.margin, 2)} · Risk $${fmt(p.risk_usd, 2)}</span>
-          <span>p=${Number(p.p_shrunk || 0.5).toFixed(2)} · Score ${Number(p.score || 0).toFixed(2)}</span>
-        </div>
-      </div>`;
-    }).join("") : `<div style="color:var(--muted);font-size:13px;padding:8px 0">No open positions right now. ${ro ? "Cloud sync updates every 15 minutes." : "Click <b>⚡ Run Cycle Now</b> to evaluate &amp; open qualified setups."}</div>`;
-  }
-
-  const logs = [...(d.decision_log || [])].reverse();
-  setText("ad-log-cnt", `${logs.length} events`);
-  const kindCls = k => k === "OPEN" ? "green" : k === "CLOSE" ? "cyan" : k === "TP1" ? "amber" : (k === "HALT" || k === "WARN") ? "rose" : "muted";
-  if ($("ad-log-list")) {
-    $("ad-log-list").innerHTML = logs.slice(0, 60).map(l => `<div class="ad-log-row"><span class="ad-log-time">${esc(l.time || "")}</span><span class="pill ${kindCls(l.kind)}" style="font-size:10px;padding:1px 6px">${esc(l.kind)}</span><b style="font-size:11.5px;min-width:52px">${esc((l.symbol || "").replace("USDT", ""))}</b><span class="ad-log-msg" title="${esc(l.msg)}">${esc(l.msg)}</span>${l.pnl != null ? `<span class="mono ${cls(l.pnl)}" style="font-weight:700">${usdSigned(l.pnl)}</span>` : ""}</div>`).join("");
-  }
-
-  const cands = d.candidates || [];
-  if ($("ad-cand-body")) {
-    $("ad-cand-body").innerHTML = cands.length ? cands.map(c => `<tr><td>${symLink(c.symbol)}</td><td><span class="pill ${sideCls(c.side)}">${esc(c.side)}</span></td><td class="mono">${esc(c.agree_seeds)}/6</td><td class="mono">${Number(c.p_markov || 0.5).toFixed(2)}</td><td class="mono">${Number(c.p_shrunk || 0.5).toFixed(2)}</td><td class="mono ${cls(c.ev_usd)}">${usdSigned(c.ev_usd)}</td><td class="mono cy"><b>${Number(c.score || 0).toFixed(2)}</b></td><td><span class="pill ${c.qualified ? "green" : "muted"}" title="${esc(c.skip_reason)}">${c.qualified ? "READY" : "SKIP"}</span></td></tr>`).join("") : empty(8, "Run a cycle to rank all 12 coins.");
-  }
-  const coins = s.by_coin || [];
-  const maxAbs = Math.max(1, ...coins.map(c => Math.abs(Number(c.pnl_usd || 0))));
-  if ($("ad-pane-coins")) {
-    $("ad-pane-coins").innerHTML = coins.length ? coins.map(c => {
-      const p = Number(c.pnl_usd || 0), wPct = Math.max(5, Math.min(100, Math.abs(p) / maxAbs * 100));
-      return `<div class="ad-coin-bar-row"><b class="mono">${esc(c.symbol.replace("USDT", ""))}</b><div class="ad-coin-track"><div class="ad-coin-fill" style="width:${wPct}%;background:${p >= 0 ? "var(--emerald)" : "var(--rose)"}"></div></div><span class="mono ${cls(p)}" style="text-align:right;font-weight:700">${usdSigned(p)}</span></div>`;
-    }).join("") : `<div style="color:var(--muted);font-size:13px;padding:12px">Per-coin PnL appears once trades open or close.</div>`;
-  }
-  if ($("ad-trades-body")) {
-    const revClosed = [...closed].reverse().slice(0, 60);
-    $("ad-trades-body").innerHTML = revClosed.length ? revClosed.map(t => `<tr><td>${symLink(t.symbol)}</td><td><span class="pill ${sideCls(t.side)}">${esc(t.side)} ${esc(t.leverage)}x</span></td><td class="mono">${fmt(t.entry)} → ${fmt(t.exit)}</td><td><span class="pill ${t.reason === "TP" ? "green" : t.reason === "SL" ? "rose" : "amber"}">${esc(t.reason)}</span></td><td class="mono">${Number(t.hold_min || 0).toFixed(0)}m</td><td class="mono ${cls(t.pnl_usd)}"><b>${usdSigned(t.pnl_usd)}</b> (${sgn(t.result_r, 1)}R)</td></tr>`).join("") : empty(6, "No closed Auto-Desk trades yet.");
-  }
-  if (AD_SUBTAB === "equity") {
-    const eqPts = (d.equity_curve || []).map(x => Number(x.equity || w.initial_equity));
-    drawLineCurve("ad-eq-canvas", eqPts.length >= 2 ? eqPts : [w.initial_equity, w.equity], "Demo Wallet Equity ($)");
-  }
-}
-
-async function loadAutoDesk() {
-  try {
-    const d = await api("/api/autodesk");
-    renderAutoDesk(d);
-  } catch (e) { reportError("Auto-Desk", e); }
-}
-ACT.loadAutoDesk = loadAutoDesk;
-
-ACT.adSubTab = (tab) => {
-  AD_SUBTAB = tab;
-  document.querySelectorAll(".ad-subtab").forEach(b => b.classList.toggle("active", b.dataset.adsub === tab));
-  ["candidates", "coins", "trades", "equity"].forEach(p => { const el = $("ad-pane-" + p); if (el) el.hidden = (p !== tab); });
-  if (tab === "equity" && AD_STATE) {
-    const w = AD_STATE.wallet, pts = (AD_STATE.equity_curve || []).map(x => Number(x.equity || w.initial_equity));
-    setTimeout(() => drawLineCurve("ad-eq-canvas", pts.length >= 2 ? pts : [w.initial_equity, w.equity], "Demo Wallet Equity ($)"), 25);
-  }
-};
-
-ACT.runAutoDeskTick = async (el) => {
-  await withBusy(el || $("btn-ad-tick"), "⏳ Scanning...", async () => {
-    try {
-      const d = await post("/api/autodesk/tick", { force_open: true });
-      renderAutoDesk(d);
-      toast(`Auto-Desk cycle complete · ${d.open_positions.length} open · Equity $${fmt(d.wallet.equity, 2)}`, "ok");
-    } catch (e) { reportError("Auto-Desk Cycle", e); }
-  });
-};
-
-ACT.saveAutoDeskCfg = async () => {
-  try {
-    const d = await post("/api/autodesk/config", {
-      timeframe: $("ad-tf").value,
-      max_leverage: Number($("ad-lev").value),
-      risk_per_trade_pct: Number($("ad-risk").value),
-    });
-    renderAutoDesk(d);
-    toast(`Auto-Desk updated (${d.config.timeframe} · ${d.config.max_leverage}x · ${d.config.risk_per_trade_pct}% risk)`, "ok");
-  } catch (e) { reportError("Auto-Desk Config", e); }
-};
-
-ACT.toggleAutoDesk = async () => {
-  try {
-    const next = !(AD_STATE?.config?.enabled ?? true);
-    const d = await post("/api/autodesk/config", { enabled: next });
-    renderAutoDesk(d);
-    toast(next ? "Autonomous Desk RESUMED." : "Autonomous Desk PAUSED.", "ok");
-  } catch (e) { reportError("Auto-Desk Toggle", e); }
-};
-
-ACT.closeAutoPos = async (el) => {
-  const id = el?.dataset?.id; if (!id) return;
-  try {
-    const r = await post("/api/autodesk/close", { id });
-    if (r.state) renderAutoDesk(r.state);
-    toast(`Closed ${r.closed.symbol} (${usdSigned(r.closed.pnl_usd)})`, r.closed.pnl_usd >= 0 ? "ok" : "warn");
-  } catch (e) { reportError("Close Position", e); }
-};
-
-ACT.resetAutoDesk = async () => {
-  const amt = prompt("Enter starting Demo Wallet balance in USDT (e.g. 300 or 1000):", String(AD_STATE?.wallet?.initial_equity || 1000));
-  if (!amt) return;
-  try {
-    const d = await post("/api/autodesk/reset", { initial_equity: Number(amt) });
-    renderAutoDesk(d);
-    toast(`Demo Wallet reset to $${fmt(d.wallet.initial_equity, 2)} USDT`, "ok");
-  } catch (e) { reportError("Reset Wallet", e); }
 };

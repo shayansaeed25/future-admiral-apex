@@ -137,7 +137,10 @@ async function cloudApi(url, opts = {}) {
   if (p === "/api/analytics") return need(s.analytics, "Analytics");
   if (p === "/api/correlation") return need(s.correlation, "Correlation");
   if (p === "/api/accuracy") return need(s.accuracy, "Accuracy");
-  if (p === "/api/autodesk") return need(s.autodesk, "Autonomous Quant Desk");
+  if (p === "/api/desk") {                                   // the desk worker publishes data/desk.json more often than the scan publishes the snapshot
+    try { const r = await fetch("data/desk.json?t=" + Date.now()); if (r.ok) return await r.json(); } catch (e) { /* fall back to the snapshot */ }
+    return need(s.desk, "Auto Desk");
+  }
   if (p === "/api/status") return { version: s.version, mode: "CLOUD_PAGES", cloud: true, built_at: s.built_at, errors: s.errors || {} };
   if (p === "/api/audit") return { entries: [] };
   if (p === "/api/candles") return cloudCandles(u.searchParams.get("symbol") || "BTCUSDT", u.searchParams.get("tf") || "1h", Number(u.searchParams.get("limit") || 240));

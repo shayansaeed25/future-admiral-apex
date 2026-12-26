@@ -33,3 +33,13 @@ sirf sahi format qabool hota hai, aur screen par sirf aakhri 4 characters dikhte
 Sidebar → **Accuracy Lab**. Yahan sirf woh trades hain jo signal ke **baad** band hue. Bar = win rate ka 90% interval, peeli lakeer = break-even (2R par ~36%).
 **20 closed trades se pehle koi verdict nahi.** Screener ke Tier A/B ideas backtest nahi hue; unhein paper-track kar ke yahan naapa jata hai.
 Aap ke 📌 manual trades alag rehte hain (Portfolio mein "My manual trades" chunein) aur engine ki accuracy mein nahi gintay jate.
+
+## Discord par har 30 minute message kyun aata hai?
+Cloud scan har 30 minute chalta hai aur purani setting `heartbeat = "always"` thi, yani har scan par "Scan complete" message. Ab default `heartbeat = "signals"` hai: message sirf tab aata hai jab koi signal mile.
+Config (`config/config.toml`, `[live]`): `"signals"` (default), `"daily"` (din mein ek summary), `"always"` (purana shor), `"never"`.
+
+## Auto Paper Desk (khud trade karne wala demo desk)
+* Sidebar → **Auto Desk**. Yeh **paper money** hai (1000 USDT ka nakli account): khud long aur short trade kholta hai, khud band karta hai, har faisla "Decision Log" mein likhta hai.
+* **Chalane ka tareeqa (sirf EK jagah chunein):** PC par `start_desk.bat` · cloud par GitHub repo → Settings → Variables → `DESK_ENABLED` = `true`, phir Actions → *Auto Paper Desk* → Run workflow (public repo chahiye, warna minutes kam padte hain) · server par `docker compose --profile desk up -d`.
+* Timeframe: 5m, 15m, 30m, 1h (Binance 10 minute ka candle nahi deta). `config.toml` ke `[desk]` mein risk, leverage, limits badal sakte hain.
+* **Yaad rakhein:** video wale munafa verify nahi ho sakte. Yeh desk apne asal numbers dikhata hai; 20 closed trades se pehle koi verdict nahi, aur chhote timeframes par costs aksar edge kha jate hain. Pehle kam az kam kuch sau trades forward chalne dein.

@@ -1,6 +1,6 @@
 [project]
 name = "northline-apex"
-version = "5.5.0"
+version = "6.1.0"
 description = "Binance-first institutional crypto terminal: backtest-ranked multi-strategy signal engine, secured web UI, Discord alerts, Binance demo execution and a static cloud dashboard."
 requires-python = ">=3.11"
 dependencies = ["numpy>=1.26", "requests>=2.31"]

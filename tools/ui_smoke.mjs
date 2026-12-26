@@ -79,6 +79,32 @@ if (mode !== "cloud") {
   }
 }
 
+// ---- auto desk
+const hasDesk = mode !== "cloud" || !!(await (await fetch(base + "/data/snapshot.json")).json()).desk;
+if (hasDesk) {
+  await tab("desk", () => /\$/.test($("dk-equity").textContent) && $("dk-mini").querySelectorAll("div").length >= 6 && $("dk-ring").querySelector("svg"), "auto desk wallet, KPI tiles and signal ring render");
+  ok($("dk-ring").querySelectorAll(".ring-node").length >= 3, "signal ring has coin nodes");
+  ok(d.querySelectorAll("#dk-log .ln").length > 5 && d.querySelector("#dk-log .tag.OPEN, #dk-log .tag.RANK"), "decision log is populated with tagged lines");
+  ok(d.querySelectorAll("#dk-feed .fcard").length >= 1, "live trades feed has cards");
+  ok(d.querySelectorAll("#dk-risk .gauge").length === 3, "three risk gauges");
+  ok(/PAPER MONEY/.test(d.querySelector("#tab-desk").textContent), "desk is clearly labelled paper money");
+  if (mode === "live") ok(!$("dk-demo").hidden, "demo desk is flagged as synthetic");
+  ok(d.querySelector("#dk-btn-tick").disabled === true, "desk controls are locked for a demo / cloud desk");
+  const ring = d.querySelector("#dk-ring .ring-node"); ring.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
+  ok(/ · /.test($("dk-seed-sym").textContent) && $("dk-seeds").querySelectorAll(".dk-seed").length === 5, "clicking a coin on the ring shows its five seeds");
+  for (const tabName of ["coins", "tf", "trades", "equity"]) { A().deskTab(tabName); await sleep(50); }
+  A().deskTab("trades");
+  ok(d.querySelectorAll("#dk-pane-trades tr").length > 1, "desk trades table renders");
+  w.__pwn = 0;
+  const bad = JSON.parse(JSON.stringify(w.eval("DESK.d"))), evilx = `<img src=x onerror="window.__pwn=9">`;
+  bad.open = [{ id: 1, symbol: evilx, tf: evilx, strategy: evilx, mode: evilx, side: evilx, entry: 1, stop: 1, tp: 2, last: 1, upnl: 0, p: .5, e_usd: 1, progress: .5, expires_ms: Date.now() + 6e5, opened_ms: Date.now() }];
+  bad.closed = [{ symbol: evilx, tf: evilx, side: evilx, reason: evilx, result_r: 1, pnl: 1, hold_min: 1, closed_ms: Date.now() }]; bad.log = [{ ts: Date.now(), kind: evilx, symbol: evilx, msg: evilx }];
+  bad.board = [{ key: `${evilx}|${evilx}|${evilx}`, mode: evilx, win_rate: .5, wilson: .4, n: 9, pf: 1, hold_bars: 3, live_wins: 0, live_n: 0, paused_until_ms: 0 }]; bad.notes = [evilx]; bad.seeds = { [`${evilx}|${evilx}`]: { momentum: .2, trend: .1, volume: 0, volatility: 0, consensus: .5 } };
+  w.renderDesk(bad); await sleep(200);
+  ok(w.__pwn === 0 && !d.querySelector('#tab-desk img[src="x"]'), "hostile desk data (symbols, strategies, log, notes) stays inert");
+  w.switchTab("cmd");
+}
+
 // ---- accuracy lab + ideas strip
 const hasAcc = mode !== "cloud" || !!(await (await fetch(base + "/data/snapshot.json")).json()).accuracy;
 if (hasAcc) {
@@ -133,7 +159,7 @@ ok([...d.querySelectorAll(".palette-item")].some(e => /Chart SOLUSDT/.test(e.tex
 d.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
 ok(S().sym === "SOLUSDT" && $("palette").hidden, "palette Enter selects coin and closes");
 d.body.dispatchEvent(new w.KeyboardEvent("keydown", { key: "3", bubbles: true }));
-ok(d.querySelector(".nav-item.active").dataset.tab === "radar", "number shortcut switches tab");
+ok(d.querySelector(".nav-item.active").dataset.tab === "watchlist", "number shortcut switches tab (3 = Watchlist, 2 = Auto Desk)");
 
 // ---- click delegation
 w.switchTab("watchlist"); await until(() => d.querySelector("#wl-body .sym-link"));

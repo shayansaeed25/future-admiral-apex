@@ -32,6 +32,7 @@ MAX_JSON_BYTES = 64 * 1024
 # Requests that change state, spend quota or talk to third parties. Blocked entirely in read-only mode.
 MUTATING_PATHS = frozenset({
     "/api/scan", "/api/settings", "/api/signal/discord", "/api/signal/track", "/api/signal/close", "/api/briefing/discord", "/api/check", "/api/selftest",
+    "/api/desk/tick", "/api/desk/control",
 })
 # Reachable without a token even when one is configured (needed so the login screen can load).
 PUBLIC_API_PATHS = frozenset({"/api/health"})

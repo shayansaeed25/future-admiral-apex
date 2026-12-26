@@ -22,3 +22,9 @@ Page se 📌 Track Trade karne par trade validated `manual_signal` input ke zari
 
 ## Phone par live terminal (PC chalu rakh kar)
 `start_cloudflare_tunnel.bat`: Access Key banata hai, terminal start karta hai, `https://....trycloudflare.com` link deta hai. Bina key ke koi andar nahi ja sakta.
+
+## Auto Paper Desk ko cloud par chalana (optional)
+1. Repo → Settings → Secrets and variables → Actions → **Variables** → New: `DESK_ENABLED` = `true`.
+2. Actions → **Auto Paper Desk (24/7, paper money)** → Run workflow. Yeh har 6 ghante ka job hai jo andar har minute ek cycle chalata hai aur har 15 minute `state/desk*.json` aur `docs/data/desk.json` publish karta hai.
+3. **Minutes ka hisaab:** 24/7 = ~43,000 minute/mahina. Public repo mein free; private repo (free plan) mein sirf 2,000. Private ho to PC (`start_desk.bat`) ya VPS (`docker compose --profile desk up -d`) istemal karein.
+4. Cloud aur PC dono par desk na chalayein: do alag khate ban jate hain. `sync_from_github.bat` cloud state local mein le aata hai.

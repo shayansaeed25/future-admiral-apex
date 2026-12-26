@@ -1,6 +1,8 @@
 """DeepPocket + Future Admiral Institutional Intelligence Layer (v6.0)."""
 from __future__ import annotations
 
+import logging
+
 import math
 import re
 import xml.etree.ElementTree as ET
@@ -18,6 +20,7 @@ from .models import Bars
 from .strategies import STRATEGIES
 
 USER_AGENT = {"User-Agent": "Mozilla/5.0 (NorthlineApexPro/6.0)"}
+log = logging.getLogger("unified.deeppocket")
 
 WATCHLIST_20 = [
     "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "BNBUSDT",
@@ -140,16 +143,16 @@ def _fetch_fear_greed() -> tuple[float | None, str]:
         return None, "Unavailable"
 
 
-def _fetch_btc_derivatives() -> tuple[float | None, str]:
-    def _score_rate(rate_8h: float, src_lbl: str) -> tuple[float, str]:
+def _fetch_btc_derivatives() -> tuple[float | None, str, str]:
+    def _score_rate(rate_8h: float, src_lbl: str) -> tuple[float, str, str]:
         bps = rate_8h * 10_000
         if bps >= 6.0:
-            sc = -40.0
+            sc, trap = -40.0, "LONGS CROWDED"
         elif bps <= -4.0:
-            sc = 35.0
+            sc, trap = 35.0, "SHORTS CROWDED"
         else:
-            sc = _clamp(bps * 10.0, -35.0, 35.0)
-        return round(sc, 1), f"funding {rate_8h * 100:+.4f}% ({bps:+.2f} bps · {src_lbl})"
+            sc, trap = _clamp(bps * 10.0, -35.0, 35.0), "BALANCED"
+        return round(sc, 1), f"funding {rate_8h * 100:+.4f}% ({bps:+.2f} bps · {src_lbl})", trap
 
     try:
         r = requests.get("https://fapi.binance.com/fapi/v1/premiumIndex", params={"symbol": "BTCUSDT"}, headers=USER_AGENT, timeout=4.5)
@@ -178,16 +181,14 @@ def _fetch_btc_derivatives() -> tuple[float | None, str]:
         r = requests.get("https://futures.kraken.com/derivatives/api/v3/tickers", headers=USER_AGENT, timeout=5.5)
         if r.ok:
             for t in r.json().get("tickers", []):
-                if t.get("symbol") == "PF_XBTUSD" and t.get("fundingRate") is not None:
-                    mp = float(t.get("markPrice") or 0.0)
-                    fr_raw = float(t["fundingRate"])
-                    fr_frac = (fr_raw / mp) if mp > 1.0 else fr_raw
-                    rate_8h = fr_frac * 8.0
-                    if abs(rate_8h) <= 0.01:
+                if t.get("symbol") == "PF_XBTUSD" and t.get("fundingRate") is not None and float(t.get("markPrice") or 0) > 0:
+                    # Kraken reports funding as an absolute quote amount per hour: convert to a fraction, then to an 8h equivalent
+                    rate_8h = float(t["fundingRate"]) / float(t["markPrice"]) * 8.0
+                    if abs(rate_8h) <= 0.01:          # > 1 % per 8h is a unit error, not a market
                         return _score_rate(rate_8h, "Kraken")
     except Exception:
         pass
-    return None, "Unavailable"
+    return None, "Unavailable", "UNKNOWN"
 
 
 def _fetch_taker_cvd(b1: Bars | None, demo_data: bool = False) -> tuple[float | None, str]:
@@ -338,8 +339,7 @@ def compute_market_regime(feed: Feed, demo_data: bool = False, etf_api_key: str 
         news, macro, etf = f_news.result(), f_macro.result(), f_etf.result()
         br_sc, br_txt, br_counts = f_breadth.result()
         fg_sc, fg_txt = (28.0, "Fear & Greed 64/100 (Preview)") if demo_data else f_fg.result()
-        der_sc, der_txt = (12.0, "funding +0.0100% (Preview)") if demo_data else f_der.result()
-        trap = "UNKNOWN" if der_sc is None else ("LONGS CROWDED" if der_sc <= -35.0 else ("SHORTS CROWDED" if der_sc >= 30.0 else "BALANCED"))
+        der_sc, der_txt, trap = (12.0, "funding +0.0100% (Preview)", "BALANCED") if demo_data else f_der.result()
 
     b1: Bars | None = None
     try:
@@ -476,10 +476,12 @@ def scan_smart_money(feed: Feed, symbols: list[str], tf: str = "1h", regime_scor
             vavg = ix.sma(v, 20)[i - 1] if i > 20 else float(np.mean(v[-20:]))
             vol_ratio = float(v[i] / vavg) if vavg and np.isfinite(vavg) and vavg > 0 else 1.0
             long_strats, short_strats, long_fams, short_fams = [], [], set(), set()
+            sig_now_any = False
             for sid, strat in STRATEGIES.items():
                 if len(bars) < strat.warmup + 5:
                     continue
                 sig = strat.fn(bars)
+                sig_now_any = sig_now_any or bool(int(sig[i]))
                 s_val = int(sig[i]) or int(sig[i - 1])
                 if s_val == 1:
                     long_strats.append(sid); long_fams.add(family_map.get(sid, "other"))
@@ -503,17 +505,18 @@ def scan_smart_money(feed: Feed, symbols: list[str], tf: str = "1h", regime_scor
             px = float(c[i])
             risk = float(1.5 * atr_val) if np.isfinite(atr_val) and atr_val > 0 else px * 0.015
             sgn = 1 if side == "LONG" else -1
-            atr_clean = float(atr_val) if np.isfinite(atr_val) and atr_val > 0 else px * 0.01
             return {
-                "symbol": sym, "tf": tf, "price": px, "atr": round(atr_clean, 8), "bar_ts": int(bars.ts[i]),
-                "side": side, "quality": quality, "tier": tier,
+                "symbol": sym, "tf": tf, "price": px, "side": side, "quality": quality, "tier": tier,
+                "bar_ts": int(bars.ts[i]), "atr": float(atr_val) if np.isfinite(atr_val) else None, "validated": False,
+                "fresh": bool(int(sig_now_any)),
                 "vol_ratio": round(vol_ratio, 2), "rsi": round(float(r14), 1) if np.isfinite(r14) else 50.0,
                 "families": sorted(fams), "triggers": active_strats[:4],
                 "sl": round(px - sgn * risk, 6) if side != "NEUTRAL" else None,
                 "tp1": round(px + sgn * risk * 1.0, 6) if side != "NEUTRAL" else None,
                 "tp2": round(px + sgn * risk * 2.0, 6) if side != "NEUTRAL" else None,
             }
-        except Exception:
+        except Exception as exc:  # noqa: BLE001
+            log.warning("screener: %s skipped (%s)", sym, exc)
             return None
 
     rows = [r for r in ThreadPoolExecutor(max_workers=6).map(_eval_one, target_syms) if r is not None]

@@ -55,13 +55,13 @@ class Store:
                 os.unlink(tmp)
 
     @contextmanager
-    def lock(self, timeout: float = 0.0):
+    def lock(self, timeout: float = 0.0, name: str = ".lock"):
         """Exclusive run lock (POSIX flock / Windows msvcrt).
 
         timeout=0 fails fast (scheduled runs skip when another run is active); a positive timeout polls, which is what
         short UI actions (tracking a trade) use so they do not fail just because a scan is in progress.
         """
-        path = self.path(".lock")
+        path = self.path(name)
         fh = open(path, "a+")
         locked = False
         try:

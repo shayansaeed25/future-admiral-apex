@@ -37,13 +37,13 @@
       <img class="brand-logo-img" src="assets/logo.png" alt="Future Admiral Investment">
       <div>
         <div class="brand-name">FUTURE ADMIRAL</div>
-        <div class="brand-sub">Northline Apex · <span id="ver-tag">v7.0</span></div>
+        <div class="brand-sub">Northline Apex · <span id="ver-tag">v5.5</span></div>
       </div>
     </div>
     <div class="nav-scroll">
       <div class="nav-group">Market Desk</div>
-      <button class="nav-item" data-tab="autodesk"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-bolt"/></svg></span>⚡ Quant Auto-Desk</span><span class="nav-badge" id="nb-ad">AUTO</span></button>
       <button class="nav-item active" data-tab="cmd"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-bolt"/></svg></span>Command Center</span><span class="nav-badge" id="nb-setups">0</span></button>
+      <button class="nav-item" data-tab="desk"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-bot"/></svg></span>Auto Desk</span><span class="nav-badge" id="nb-desk">—</span></button>
       <button class="nav-item" data-tab="watchlist"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-list"/></svg></span>Watchlist Desk</span><span class="nav-badge">20</span></button>
       <button class="nav-item" data-tab="radar"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-radar"/></svg></span>DeepPocket Radar</span><span class="nav-badge" id="nb-regime">—</span></button>
       <button class="nav-item" data-tab="liquidity"><span class="nav-left"><span class="nav-ico"><svg class="ico"><use href="#i-layers"/></svg></span>Liquidity &amp; OI</span><span class="nav-badge">12</span></button>
@@ -97,158 +97,6 @@
 
     <main class="content">
       <!-- ==================== TAB 1: COMMAND CENTER ==================== -->
-            <!-- ===================== AUTONOMOUS QUANT PAPER/DEMO DESK (v7.0) ===================== -->
-      <section class="tab-pane" id="tab-autodesk">
-        <div class="ad-hero-grid">
-          <div class="ad-wallet-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-              <span style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">💼 Autonomous Demo Wallet (USDT)</span>
-              <span class="pill green" id="ad-status-pill">AUTO ON</span>
-            </div>
-            <div class="ad-big-pnl mono" id="ad-equity">$1,000.00</div>
-            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)">
-              <span>Total PnL: <b class="mono" id="ad-tot-pnl">$0.00</b></span>
-              <span>Today: <b class="mono" id="ad-today-pnl">$0.00</b></span>
-              <span>Unrealized: <b class="mono" id="ad-unreal-pnl">$0.00</b></span>
-            </div>
-            <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);margin-top:6px">
-              <span>Margin Used: <b class="mono" id="ad-margin">$0.00</b></span>
-              <span>Max DD: <b class="mono dn" id="ad-dd">0.0%</b></span>
-              <span>PF: <b class="mono cy" id="ad-pf">0.00</b></span>
-              <span>Cycles: <b class="mono" id="ad-ticks">0</b></span>
-            </div>
-          </div>
-
-          <div class="ad-wallet-card">
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">⚔️ Long vs Short Performance (Both Directions)</span>
-              <span class="mono" style="font-size:12.5px;font-weight:700" id="ad-wr-txt">WR 0.0% (0W / 0L)</span>
-            </div>
-            <div class="ad-dir-split">
-              <div class="ad-dir-box">
-                <div style="font-size:11px;font-weight:700;color:var(--emerald)">🟢 LONGS</div>
-                <div class="mono up" style="font-size:18px;font-weight:800;margin-top:2px" id="ad-long-pnl">$0.00</div>
-                <div style="font-size:11.5px;color:var(--muted)" id="ad-long-sub">0 trades · 0 wins</div>
-              </div>
-              <div class="ad-dir-box">
-                <div style="font-size:11px;font-weight:700;color:var(--rose)">🔴 SHORTS</div>
-                <div class="mono dn" style="font-size:18px;font-weight:800;margin-top:2px" id="ad-short-pnl">$0.00</div>
-                <div style="font-size:11.5px;color:var(--muted)" id="ad-short-sub">0 trades · 0 wins</div>
-              </div>
-            </div>
-            <div class="ad-wr-bar"><div class="ad-wr-fill" id="ad-wr-fill" style="width:50%"></div></div>
-          </div>
-
-          <div class="ad-wallet-card">
-            <div style="font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.7px">🎛️ Autonomous Engine Controls</div>
-            <div class="ad-controls">
-              <select id="ad-tf" class="sel sel-sm" data-change="saveAutoDeskCfg">
-                <option value="5m">5m Scalp</option>
-                <option value="15m" selected>15m Fast</option>
-                <option value="30m">30m Swing</option>
-                <option value="1h">1h Core</option>
-              </select>
-              <select id="ad-lev" class="sel sel-sm" data-change="saveAutoDeskCfg">
-                <option value="2">2x Lev</option>
-                <option value="3">3x Lev</option>
-                <option value="5" selected>5x Lev</option>
-                <option value="8">8x Lev</option>
-                <option value="10">10x Lev</option>
-              </select>
-              <select id="ad-risk" class="sel sel-sm" data-change="saveAutoDeskCfg">
-                <option value="0.5">0.5% Risk</option>
-                <option value="1">1.0% Risk</option>
-                <option value="1.5" selected>1.5% Risk</option>
-                <option value="2">2.0% Risk</option>
-                <option value="3">3.0% Risk</option>
-              </select>
-            </div>
-            <div class="ad-controls" style="margin-top:12px">
-              <button class="btn btn-sm btn-primary" id="btn-ad-tick" data-act="runAutoDeskTick">⚡ Run Cycle Now</button>
-              <button class="btn btn-sm" id="btn-ad-toggle" data-act="toggleAutoDesk">⏸ Pause Auto</button>
-              <button class="btn btn-sm" id="btn-ad-reset" data-act="resetAutoDesk">↺ Reset Wallet</button>
-            </div>
-            <div style="font-size:11px;color:var(--dim);margin-top:8px">Paper/Demo engine · Markov + Bayesian Shrinkage + E[PnL] + Capital Turnover · 24/7 Cloud synced</div>
-          </div>
-        </div>
-
-        <div class="ad-main-grid">
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title">🧬 6-Seed Strand Ring · Consensus Engine</div>
-                <div class="card-sub">Momentum · Order Flow CVD · Funding · Open Interest · Liquidity Magnet · Volatility</div>
-              </div>
-              <span class="pill amber" id="ad-ring-sym">BTCUSDT</span>
-            </div>
-            <div class="card-bd">
-              <div class="ad-ring-wrap">
-                <div class="ad-seed-list" id="ad-seed-list"></div>
-                <div class="ad-ring-box"><canvas id="ad-ring-canvas"></canvas></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title">🟢 Live Open Positions (Auto-Managed)</div>
-                <div class="card-sub">TP1 (1.2R) scales 50% + SL→BE · Dynamic Edge-Flip exit active</div>
-              </div>
-              <span class="pill cyan" id="ad-open-cnt">0 / 5 open</span>
-            </div>
-            <div class="card-bd">
-              <div class="ad-pos-list" id="ad-pos-list"><div style="color:var(--muted);font-size:13px">No open positions yet — click <b>⚡ Run Cycle Now</b> to scan &amp; open positive-edge trades.</div></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="ad-main-grid">
-          <div class="card">
-            <div class="card-hd">
-              <div>
-                <div class="card-title">📜 Live Decision Log</div>
-                <div class="card-sub">Every OPEN, SKIP (negative edge), TP1+BE scale, EDGE-FLIP, and CLOSE</div>
-              </div>
-              <span class="mono" style="font-size:11.5px;color:var(--dim)" id="ad-log-cnt">0 events</span>
-            </div>
-            <div class="card-bd">
-              <div class="ad-log-list" id="ad-log-list"></div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-hd">
-              <div class="card-title">📊 Desk Analytics &amp; Turnover Ranker</div>
-              <div class="ad-subtabs">
-                <button class="ad-subtab active" data-act="adSubTab('candidates')" data-adsub="candidates">CANDIDATES</button>
-                <button class="ad-subtab" data-act="adSubTab('coins')" data-adsub="coins">COINS</button>
-                <button class="ad-subtab" data-act="adSubTab('trades')" data-adsub="trades">TRADES</button>
-                <button class="ad-subtab" data-act="adSubTab('equity')" data-adsub="equity">EQUITY</button>
-              </div>
-            </div>
-            <div class="card-bd">
-              <div id="ad-pane-candidates" class="tbl-wrap" style="max-height:310px;overflow-y:auto">
-                <table>
-                  <thead><tr><th>Coin</th><th>Side</th><th>Seeds</th><th>Markov p</th><th>Shrunk p</th><th>E[PnL]</th><th>Score</th><th>Status</th></tr></thead>
-                  <tbody id="ad-cand-body"></tbody>
-                </table>
-              </div>
-              <div id="ad-pane-coins" hidden style="max-height:310px;overflow-y:auto"></div>
-              <div id="ad-pane-trades" hidden class="tbl-wrap" style="max-height:310px;overflow-y:auto">
-                <table>
-                  <thead><tr><th>Coin</th><th>Side</th><th>Entry → Exit</th><th>Reason</th><th>Hold</th><th>Net PnL</th></tr></thead>
-                  <tbody id="ad-trades-body"></tbody>
-                </table>
-              </div>
-              <div id="ad-pane-equity" hidden style="height:280px;background:var(--chart-bg);border:1px solid var(--border);border-radius:10px;padding:10px">
-                <canvas id="ad-eq-canvas"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section class="tab-pane active" id="tab-cmd">
         <!-- INSTANT MARKET PULSE VERDICT (BULLISH vs BEARISH) + COIN LIQUIDITY MAGNET -->
         <div class="pulse-grid">
@@ -460,6 +308,65 @@
             </div>
           </div>
         </div>
+      </section>
+
+            <!-- ==================== AUTO DESK ==================== -->
+      <section class="tab-pane" id="tab-desk">
+        <div class="dk-head">
+          <div class="dk-title"><span class="dk-logo">◆</span><div><div class="dk-name">AUTO DESK <span class="pill amber">PAPER MONEY</span></div><div class="dk-sub" id="dk-sub">Long ⇄ short · 5m 15m 30m 1h · every decision logged</div></div></div>
+          <div class="dk-ctl">
+            <span class="pill muted" id="dk-state">—</span><span class="dk-age" id="dk-age"></span>
+            <button class="btn btn-sm btn-primary" id="dk-btn-tick" data-act="deskTick">▶ Run one cycle</button>
+            <button class="btn btn-sm" id="dk-btn-pause" data-act="deskControl('pause')">⏸ Pause</button>
+            <button class="btn btn-sm" id="dk-btn-resume" data-act="deskControl('resume')">⏯ Resume</button>
+            <button class="btn btn-sm" id="dk-btn-reset" data-act="deskReset" style="color:var(--rose)">⟲ Reset</button>
+          </div>
+        </div>
+        <div class="rk-warn" id="dk-demo" hidden>DEMO DATA: this desk really traded two days of a synthetic market so you can preview every panel. Nothing here is real.</div>
+        <div class="card" id="dk-help" hidden>
+          <div class="card-hd"><div><div class="card-title">⚙️ The desk is not running yet</div><div class="card-sub">It only trades while a worker is alive. Pick ONE place to run it (two desks would keep two different books).</div></div></div>
+          <div class="card-bd"><ol class="steps">
+            <li><b>On this PC:</b> double-click <code>start_desk.bat</code> (opens this terminal and the desk together), or run <code>python -m unified serve --desk</code>.</li>
+            <li><b>In the cloud, 24/7:</b> GitHub repo → Settings → Variables → add <code>DESK_ENABLED</code> = <code>true</code>, then Actions → <i>Auto Paper Desk</i> → Run workflow (see docs/CLOUD_DEPLOY_URDU.md).</li>
+            <li><b>On a server:</b> <code>python -m unified desk run</code> or <code>docker compose --profile desk up -d</code>.</li>
+          </ol></div>
+        </div>
+        <div class="dk-row dk-r1">
+          <div class="card dk-card"><div class="dk-lbl">◆ PAPER WALLET</div>
+            <div class="dk-big" id="dk-equity">—</div>
+            <div class="dk-line"><span>All-time PnL</span><b id="dk-pnl">—</b></div>
+            <div class="dk-today" id="dk-today"></div>
+            <div class="dk-mini" id="dk-mini"></div>
+          </div>
+          <div class="card dk-card"><div class="dk-lbl">◆ LONG ⇄ SHORT · TODAY</div>
+            <div class="dk-ls" id="dk-ls"></div>
+            <div class="dk-splitbar"><i id="dk-split-l"></i><i id="dk-split-s"></i></div>
+            <div class="dk-lbl" style="margin-top:14px">◆ ALL-TIME</div>
+            <div class="dk-ls" id="dk-ls-all"></div>
+          </div>
+          <div class="card dk-card"><div class="dk-lbl">◆ RISK</div><div id="dk-risk"></div><div id="dk-verdict" style="margin-top:12px"></div></div>
+        </div>
+        <div class="dk-row dk-r2">
+          <div class="card dk-card"><div class="dk-lbl">◆ SEEDS <span id="dk-seed-sym" class="mono"></span></div><div id="dk-seeds"></div></div>
+          <div class="card dk-card dk-ringcard"><div class="dk-lbl">◆ SIGNAL RING · SEEDS → RANKER → VERDICT</div><div id="dk-ring"></div></div>
+          <div class="card dk-card"><div class="dk-lbl">◆ LIVE TRADES</div><div id="dk-feed" class="dk-feed"></div></div>
+        </div>
+        <div class="dk-row dk-r3">
+          <div class="card dk-card"><div class="dk-lbl">◆ DECISION LOG <span class="mono" id="dk-log-n"></span></div><div id="dk-log" class="dk-log"></div></div>
+          <div class="card dk-card">
+            <div class="dk-tabs"><button class="dk-tab active" data-act="deskTab('equity')" data-dtab="equity">EQUITY</button><button class="dk-tab" data-act="deskTab('coins')" data-dtab="coins">COINS</button><button class="dk-tab" data-act="deskTab('tf')" data-dtab="tf">TIMEFRAMES</button><button class="dk-tab" data-act="deskTab('trades')" data-dtab="trades">TRADES</button>
+              <span style="flex:1"></span><button class="btn btn-sm" data-act="deskRange('today')" id="dk-r-today">Today</button><button class="btn btn-sm btn-primary" data-act="deskRange('all')" id="dk-r-all">All</button></div>
+            <div id="dk-pane-equity" class="dk-pane"><canvas id="dk-eq" style="width:100%;height:300px"></canvas></div>
+            <div id="dk-pane-coins" class="dk-pane" hidden></div>
+            <div id="dk-pane-tf" class="dk-pane" hidden></div>
+            <div id="dk-pane-trades" class="dk-pane" hidden></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-hd"><div class="card-title">📌 Open positions</div><span class="pill cyan" id="dk-open-n">0</span></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Coin</th><th>Side</th><th>TF</th><th>Strategy</th><th>Entry</th><th>Now</th><th>Progress (SL → TP)</th><th>Unrealised</th><th>p / E[PnL]</th><th>Time left</th></tr></thead><tbody id="dk-open"></tbody></table></div></div>
+        <div class="card"><div class="card-hd"><div><div class="card-title">🏁 Ranker: which combinations may trade</div><div class="card-sub">score = E[PnL] ÷ (margin × minutes), shown as expected % of margin per hour. <b>strict</b> = passed the backtest gates, <b>explore</b> = promising but unvalidated, traded at a quarter of the risk.</div></div></div>
+          <div class="tbl-wrap"><table><thead><tr><th>Coin</th><th>TF</th><th>Strategy</th><th>Tier</th><th>Backtest win</th><th>Trades</th><th>PF</th><th>Hold</th><th>Live W/N</th></tr></thead><tbody id="dk-board"></tbody></table></div></div>
+        <div class="card"><div class="card-hd"><div class="card-title">🧭 Is it working? Read this before trusting it</div></div><div class="card-bd" id="dk-notes"></div></div>
       </section>
 
       <!-- ==================== TAB 2: WATCHLIST DESK ==================== -->
@@ -821,6 +728,10 @@
         <h4>Step 6: Signals ki accuracy kaise parkhein? (Accuracy Lab)</h4>
         <p>Backtest sirf <b>purani</b> kahani hai. <b>Accuracy Lab</b> mein sirf woh trades hain jo signal aane ke <b>baad</b> band hue. Bar = win rate ka 90% confidence interval, peeli lakeer = break-even (2R target par ~36%). Jab tak <b>20 closed trades</b> na hon, koi verdict nahi. "Screener ideas" ki accuracy khud nahi maani jati — unhein paper-track kiya jata hai aur yahan naap kar dikhaya jata hai. Aap ke <b>manual trades</b> (📌 Track Trade) alag rehte hain aur engine ki accuracy mein shamil nahi hote.</p>
       </div>
+      <div class="guide-step">
+        <h4>Step 7: Auto Desk (khud trade karne wala PAPER desk)</h4>
+        <p><b>Auto Desk</b> tab mein 1000 USDT ka <b>nakli</b> account khud long aur short trade kholta/band karta hai (5m, 15m, 30m, 1h). Har faisla Decision Log mein likha jata hai. Chalane ke liye <code>start_desk.bat</code> (PC) ya GitHub variable <code>DESK_ENABLED=true</code> (cloud) — sirf ek jagah. Discord par har scan ka message ab nahi aata (<code>heartbeat = "signals"</code>). Video wale munafe verify nahi ho sakte; yahan sirf apne naape hue numbers dikhte hain, aur 20 closed trades se pehle koi verdict nahi.</p>
+      </div>
     </div>
   </div>
 </div>
@@ -851,6 +762,7 @@
 <script src="js/core.js"></script>
 <script src="js/charts.js"></script>
 <script src="js/views.js"></script>
+<script src="js/desk.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

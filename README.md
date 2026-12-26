@@ -1,4 +1,4 @@
-# Northline Apex Enterprise `v5.5` (Future Admiral edition)
+# Northline Apex Enterprise `v6.1` (Future Admiral edition)
 
 Binance-first institutional crypto terminal: a backtest-ranked multi-strategy signal engine, a secured web
 terminal (TradingView + order book + risk desk), Discord alerts, **Binance DEMO** execution, and a free 24/7
@@ -7,11 +7,23 @@ static dashboard for your phone. Live real-money trading is **not implemented on
 > Research and education tool. Signals are statistical candidates, not advice, and past or synthetic results
 > prove the machinery, not an edge. Read [docs/VALIDATION.md](docs/VALIDATION.md) before trusting anything.
 
+## Auto Paper Desk (new in 6.1): trades by itself, paper money only
+A simulated 1,000 USDT account that opens, manages and closes **long and short** positions on 5m / 15m / 30m / 1h candles without you,
+logs every decision, and shows the result on a dashboard (Auto Desk tab, also on the cloud page).
+
+* **Ranker.** Each fresh signal gets `p` (win probability: backtest win rate shrunk toward its timeframe baseline, then updated by the desk's own
+  results), `E[PnL] = p*TP$ - (1-p)*SL$ - costs`, and `score = E[PnL] / (margin x expected minutes)`. Negative edge never trades; the rest are funded best-first.
+* **Two tiers.** `strict` = passed the engine's backtest gates. `explore` = promising but unvalidated: traded at a quarter of the risk and labelled, so live results can prove or kill it.
+* **Risk.** 0.75 % risk per trade, <=5x leverage, max 6 positions, 60 % margin cap, 3 % daily-loss stop, 20 % drawdown stop, intraday time stop, fees + slippage on every fill.
+* **Where it runs (pick ONE):** `start_desk.bat` on your PC, `python -m unified serve --desk`, the **Auto Paper Desk** GitHub workflow (set variable `DESK_ENABLED=true`; needs a public repo or paid minutes), or `docker compose --profile desk up -d`.
+* **Honest about results.** The video dashboards this was inspired by show unverifiable profits. This desk shows its own measured numbers, a confidence interval against break-even, and "collecting data" until it has 20 closed trades. It is not a money machine; short timeframes are cost-sensitive and many days of paper trading may show no edge at all.
+
 ## Quick start (60 seconds)
 
 | You want | Windows | macOS / Linux |
 |---|---|---|
 | Real terminal | double-click `start_terminal.bat` | `./start_terminal.sh` |
+| Terminal + Auto Paper Desk | `start_desk.bat` | `./start_desk.sh` |
 | Offline preview (synthetic data) | `start_demo.bat` | `./start_demo.sh` |
 | Phone access over the internet | `start_cloudflare_tunnel.bat` | `./start_tunnel.sh` |
 
@@ -38,7 +50,7 @@ streaks, per-strategy) · **Accuracy Lab** · **Risk Desk** (fee- and leverage-a
 pooled multiple-testing guard **with a significance (t-stat) gate** · risk caps · daily-loss halt · Binance demo brackets.
 
 **Operations**: failover data providers (Binance CDN → Bybit → Binance futures) with stale-on-error caching,
-Discord briefings, GitHub Actions scanner, Cloudflare Pages snapshot, Docker, audit log, `doctor` command.
+Discord briefings (quiet by default: `heartbeat = "signals"`), GitHub Actions scanner, Cloudflare Pages snapshot, Docker, audit log, `doctor` command.
 
 ## Run modes
 
@@ -58,10 +70,10 @@ neutralised, audit log. Details and the threat model: [SECURITY.md](SECURITY.md)
 ## Project layout
 
 ```
-src/unified/   engine, tracking.py (outcome tracking), shadow.py (idea lab), journal.py (manual trades), data, web.py, security.py, analytics.py, cloud.py, cli.py
+src/unified/   engine, desk.py (auto paper desk), tracking.py (outcome tracking), shadow.py (idea lab), journal.py (manual trades), data, web.py, security.py, analytics.py, cloud.py, cli.py
 src/unified/ui/  index.html, css/app.css, js/{theme,core,charts,views,app}.js
 config/config.toml   universe, gates, backtest costs, execution caps, [cloud]
-tests/         150+ tests (engine, security, HTTP end-to-end, cloud build)
+tests/         200+ tests (engine, security, HTTP end-to-end, cloud build)
 tools/         ui_smoke.mjs (jsdom UI test), calibrate_fdr.py (false-discovery check)
 docs/          ARCHITECTURE, API, VALIDATION, SETUP_URDU, CLOUD_DEPLOY_URDU
 ```

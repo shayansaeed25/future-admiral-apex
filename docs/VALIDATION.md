@@ -37,3 +37,13 @@ NOT verified here (no network in the build environment):
 * `accuracy_report()` compares live results with break-even (`(1+c)/(rr+1)`, about 36 % for 2R) and with each strategy's pooled backtest win rate using 90 % Wilson
   intervals; verdicts need 20+ closed trades. These are still small samples: an interval that touches break-even means "not proven", not "bad".
 * Screener Tier A/B ideas were never backtested; they are shadow-tracked and reported separately. Funding/OI/liquidity values mix venues (Binance, Bybit, Hyperliquid, Kraken) and are estimates.
+
+
+## Auto Paper Desk (6.1)
+* Verified (synthetic, offline): the desk's accounting identity (`start + realised + unrealised = equity`) at every checkpoint of a 2-day replay, that no risk limit (positions, margin, risk per trade, one position per coin,
+  hold time) is ever exceeded, that a candle is evaluated once, that opposite signals cancel, that negative-EV candidates never trade, daily/drawdown halts, and that a provider outage never corrupts state.
+* NOT verified: profitability. On synthetic data with built-in trends some combinations make money by construction; that says nothing about real markets. Real 5m-1h results are dominated by costs: a 2R target needs about
+  36 % wins just to break even after 12 bps of round-trip cost, funding and spikes in slippage are not modelled, and `explore` combinations are selected on the same history that ranks them.
+* The profit screenshots in the videos you shared (hundreds of thousands of dollars, 66-67 % win rates) cannot be checked from a video and should be treated as marketing. Their ideas that are sound and implemented here:
+  expected value per trade, ranking by capital turnover, probability shrinkage toward a baseline. Their Polymarket "Up/Down" strategies (pair ladders, settlement-floor hedging) trade binary contracts and need Polymarket's order book; they are not part of this Binance-style desk.
+* Use `unified desk replay` (needs internet) for an indicative run on recent real candles, then let the desk run forward for at least a few hundred trades before believing any number.

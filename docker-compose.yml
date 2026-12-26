@@ -25,3 +25,14 @@ services:
     tmpfs: ["/tmp"]
     security_opt: ["no-new-privileges:true"]
     cap_drop: [ALL]
+
+  desk:                              # docker compose --profile desk up -d   (autonomous PAPER desk, no web UI)
+    profiles: ["desk"]
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    command: ["python", "-m", "unified", "desk", "run"]
+    volumes:
+      - ./state:/data
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]

@@ -28,10 +28,12 @@ def _clean(obj: Any) -> Any:
 def build_cloud_site(app, out_dir: str | Path = "site") -> dict:
     out = Path(out_dir)
     from .web import UI_DIR
-    if out.exists():  # remove stale UI files from older builds, keep nothing else
+    if out.exists():  # remove stale UI files from older builds; data/desk.json belongs to the desk worker and is kept
         for child in out.iterdir():
-            if child.name in ("css", "js", "data", "assets") and child.is_dir():
+            if child.name in ("css", "js", "assets") and child.is_dir():
                 shutil.rmtree(child)
+        for stale in ("snapshot.json", "signals.csv"):
+            (out / "data" / stale).unlink(missing_ok=True)
     shutil.copytree(UI_DIR, out, dirs_exist_ok=True)
     (out / "data").mkdir(parents=True, exist_ok=True)
 
@@ -72,7 +74,7 @@ def build_cloud_site(app, out_dir: str | Path = "site") -> dict:
         "correlation": section("correlation", lambda: app.correlation("1h", True)),
         "analytics": analytics,
         "accuracy": accuracy,
-        "autodesk": section("autodesk", app.autodesk_state),
+        "desk": section("desk", app.desk_view),
     }
     (out / "data" / "snapshot.json").write_text(json.dumps(_clean(snap), separators=(",", ":")), encoding="utf-8")
     book = app.store.read("signals.json", {"open": [], "history": []})

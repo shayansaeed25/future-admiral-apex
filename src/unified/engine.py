@@ -1,10 +1,9 @@
-"""Scan pipeline: data -> (re)rank -> track open signals -> new signals -> Discord -> demo orders."""
+"""Scan pipeline: data -> (re)rank -> track open signals -> confluence scoring -> Discord -> demo orders."""
 from __future__ import annotations
 
 import logging
 import time
 from collections import Counter
-from dataclasses import asdict
 from datetime import datetime, timezone
 from typing import Callable
 
@@ -30,7 +29,6 @@ class Engine:
         self.cfg, self.store, self.feed, self.discord, self.executor = cfg, store, feed, discord, executor
         self.now_fn = now_fn or (lambda: datetime.now(timezone.utc))
 
-    # ---- ranking ------------------------------------------------------------------------
     def _rank(self, data: dict[tuple[str, str], Bars], now: datetime) -> dict:
         strategies = get_strategies(self.cfg.universe.get("strategies") or None)
         cards = [ranking.evaluate(b, s, self.cfg.backtest, self.cfg.gates)
@@ -52,7 +50,6 @@ class Engine:
             return board, True
         return board, False
 
-    # ---- tracker --------------------------------------------------------------------------
     def _resolve(self, s: Signal, bars: Bars) -> bool:
         return tracking.resolve(s, bars, self.cfg.backtest, int(self.cfg.live.get("signal_expiry_bars", 48)))
 
@@ -60,8 +57,9 @@ class Engine:
         now_ms = now_ms if now_ms is not None else int(self.now_fn().timestamp() * 1000)
         closed: list[Signal] = []
         still = []
+        known = {f for f in Signal.__dataclass_fields__}
         for raw in book["open"]:
-            s = Signal(**raw)
+            s = Signal(**{k: v for k, v in raw.items() if k in known})
             bars = tracking.tracking_bars(self.feed, s, now_ms, data.get((s.symbol, s.tf)))
             if bars is None:
                 errors.append(f"tracker {s.symbol}: no candles available")
@@ -94,7 +92,49 @@ class Engine:
         return bool(a and a["n"] >= int(live_cfg.get("live_gate_min_trades", 8))
                     and a["wins"] / a["n"] < float(live_cfg.get("live_gate_min_win_rate", 0.30)))
 
-    # ---- main -----------------------------------------------------------------------------
+    def _confluence_score(self, bars: Bars, side_n: int, allp: dict, data: dict[tuple[str, str], Bars], btc_bias: int) -> int:
+        i = len(bars) - 1
+        pts = 35
+        if allp.get("wilson", 0) >= 0.45:
+            pts += 10
+        elif allp.get("wilson", 0) >= 0.38:
+            pts += 6
+        if allp.get("pf", 0) >= 1.5:
+            pts += 10
+        elif allp.get("pf", 0) >= 1.25:
+            pts += 5
+        e20, e50 = ix.ema(bars.c, 20)[i], ix.ema(bars.c, 50)[i]
+        if np.isfinite(e20) and np.isfinite(e50):
+            if (side_n == 1 and bars.c[i] > e20 > e50) or (side_n == -1 and bars.c[i] < e20 < e50):
+                pts += 12
+            elif (side_n == 1 and bars.c[i] < e50) or (side_n == -1 and bars.c[i] > e50):
+                pts -= 6
+        htf = data.get((bars.symbol, "4h"))
+        if htf is not None and len(htf) >= 55:
+            he20, he50 = ix.ema(htf.c, 20)[-1], ix.ema(htf.c, 50)[-1]
+            if np.isfinite(he20) and np.isfinite(he50):
+                if (side_n == 1 and htf.c[-1] > he20 > he50) or (side_n == -1 and htf.c[-1] < he20 < he50):
+                    pts += 12
+                elif (side_n == 1 and htf.c[-1] < he50) or (side_n == -1 and htf.c[-1] > he50):
+                    pts -= 8
+        if len(bars) > 22:
+            vavg = float(np.mean(bars.v[-21:-1]))
+            if vavg > 0:
+                vr = float(bars.v[i] / vavg)
+                if 1.15 <= vr <= 4.2:
+                    pts += 10
+                elif vr > 4.5:
+                    pts -= 8
+        r = ix.rsi(bars.c, 14)[i]
+        if np.isfinite(r):
+            if (side_n == 1 and 40 <= r <= 68) or (side_n == -1 and 32 <= r <= 60):
+                pts += 6
+            elif (side_n == 1 and r >= 76) or (side_n == -1 and r <= 24):
+                pts -= 8
+        if btc_bias != 0:
+            pts += 5 if btc_bias == side_n else -5
+        return int(max(0, min(100, pts)))
+
     def run(self, force_rank: bool = False, dry_run: bool = False) -> dict:
         t0 = time.time()
         now = self.now_fn()
@@ -126,12 +166,25 @@ class Engine:
             if reranked and not dry_run:
                 self.discord.leaderboard(board, live)
 
+            btc_bias = 0
+            btc_b = data.get(("BTCUSDT", "4h")) or data.get(("BTCUSDT", "1h"))
+            if btc_b is not None and len(btc_b) >= 55:
+                be20, be50 = ix.ema(btc_b.c, 20)[-1], ix.ema(btc_b.c, 50)[-1]
+                if np.isfinite(be20) and np.isfinite(be50):
+                    btc_bias = 1 if (btc_b.c[-1] > be20 > be50) else (-1 if (btc_b.c[-1] < be20 < be50) else 0)
+
             prices = self.feed.prices(sorted({c["symbol"] for c in board["selected"]}))
             new: list[Signal] = []
             engine_open = [r for r in book["open"] if not is_manual(r)]     # manual desk trades never consume engine slots
             open_syms = {r["symbol"] for r in engine_open}
             sides = Counter(r["side"] for r in engine_open)
-            history_recent = {h["symbol"]: h["created_ms"] for h in book["history"] if not is_manual(h)}
+            history_recent: dict[str, int] = {}
+            for h in book["history"]:
+                sym_h = h.get("symbol")
+                ts_h = int(h.get("created_ms") or 0)
+                if sym_h and not is_manual(h) and ts_h > history_recent.get(sym_h, 0):
+                    history_recent[sym_h] = ts_h
+
             for c in board["selected"]:
                 if len(new) >= int(live_cfg.get("max_signals_per_run", 3)):
                     skipped["run cap"] += 1
@@ -169,18 +222,32 @@ class Engine:
                 if sides[side] + sum(n.side == side for n in new) >= int(live_cfg.get("max_same_side", 4)):
                     skipped["same-side cap"] += 1
                     continue
-                a_arr = ix.atr(bars.h, bars.l, bars.c)
-                a = float(a_arr[i])
+                a = float(ix.atr(bars.h, bars.l, bars.c)[i])
+                if not np.isfinite(a) or a <= 0:
+                    skipped["invalid atr"] += 1
+                    continue
                 price = float(prices.get(c["symbol"], bars.c[i]))
+                if not np.isfinite(price) or price <= 0:
+                    skipped["invalid price"] += 1
+                    continue
                 if (price - bars.c[i]) * side_n > float(live_cfg.get("stale_atr", 0.5)) * a:
                     skipped["price ran away"] += 1
                     continue
                 risk = self.cfg.backtest.atr_mult * a
+                stop = price - side_n * risk
+                tp = price + side_n * self.cfg.backtest.rr * risk
+                tp1 = price + side_n * min(1.2, self.cfg.backtest.rr * 0.6) * risk
+                if stop <= 0 or tp <= 0 or (side_n == 1 and not (stop < price < tp)) or (side_n == -1 and not (tp < price < stop)):
+                    skipped["invalid levels"] += 1
+                    continue
                 allp = c["all"]
-                grade = "A" if allp["wilson"] >= 0.45 and allp["pf"] >= 1.5 else "B"
+                conf = self._confluence_score(bars, side_n, allp, data, btc_bias)
+                grade = "A+" if (conf >= 78 and allp["wilson"] >= 0.45 and allp["pf"] >= 1.5) else (
+                    "A" if (allp["wilson"] >= 0.45 and allp["pf"] >= 1.5) else "B"
+                )
                 new.append(Signal(
                     key=key, symbol=c["symbol"], tf=c["tf"], strategy=c["strategy"], origin=c["origin"], side=side,
-                    entry=price, stop=price - side_n * risk, tp=price + side_n * self.cfg.backtest.rr * risk,
+                    entry=price, stop=stop, tp=tp, tp1=tp1, confluence=conf,
                     atr=a, bar_ts=int(bars.ts[i]), grade=grade, win_rate=allp["win_rate"], wilson=allp["wilson"],
                     profit_factor=allp["pf"], trades=allp["n"], created_ms=now_ms))
 
@@ -241,6 +308,10 @@ class Engine:
             runs = self.store.read("runs.json", [])
             runs.append(lite)
             self.store.write("runs.json", runs[-200:])
-            mode = str(self.cfg.live.get("heartbeat", "always"))
-            if mode == "always" or (mode == "signals" and run.get("signals")) or run.get("status") == "error":
+            mode = str(self.cfg.live.get("heartbeat", "signals"))
+            day = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+            daily_due = mode == "daily" and self.store.read("heartbeat.json", {}).get("day") != day
+            if mode == "always" or (mode in ("signals", "daily") and run.get("signals")) or daily_due or run.get("status") == "error":
                 self.discord.heartbeat(run)
+                if daily_due:
+                    self.store.write("heartbeat.json", {"day": day})

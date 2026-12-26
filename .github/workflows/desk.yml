@@ -1,0 +1,50 @@
+name: Auto Paper Desk (24/7, paper money)
+
+# Runs the autonomous PAPER desk for ~5h50m per job (one cycle a minute) and publishes its state + dashboard data.
+# Disabled until you add the repository VARIABLE  DESK_ENABLED = true  (Settings -> Secrets and variables -> Actions -> Variables).
+# Cost warning: this uses ~43,000 runner-minutes a month. That is free for PUBLIC repositories only; a private repository on the
+# free plan gets 2,000 minutes. Prefer your PC (start_desk.bat) or a small VPS (docker compose --profile desk up -d) if yours is private.
+on:
+  schedule:
+    - cron: "5 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unified-desk
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    if: ${{ vars.DESK_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run the desk (tick every minute, publish every 15 minutes)
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PYTHONPATH: src
+        run: |
+          git config user.name "northline-apex-bot"
+          git config user.email "northline-bot@users.noreply.github.com"
+          publish() {
+            [ -f state/desk_log.jsonl ] && tail -n 300 state/desk_log.jsonl > /tmp/dl && mv /tmp/dl state/desk_log.jsonl
+            git add state/desk.json state/desk_log.jsonl docs/data/desk.json 2>/dev/null || true
+            git diff --cached --quiet || { git commit -q -m "desk: $(date -u +%FT%TZ)" && git pull --rebase --autostash -q && git push -q; } || true
+          }
+          end=$(( $(date +%s) + 350*60 )); n=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            python -m unified desk tick --export docs/data/desk.json || true
+            n=$((n+1))
+            [ $((n % 15)) -eq 0 ] && publish
+            sleep 50
+          done
+          publish

@@ -51,10 +51,16 @@ class StopHitInsideFirstCandle(unittest.TestCase):
         # equivalent 1h candles (what the old tracker used)
         self.hourly = bars("1h", T0 - 2 * H, 10, H, l=(2, 96.0), h=(3, 104.0))
 
-    def test_old_resolution_records_the_wrong_outcome(self):
+    def test_same_timeframe_fallback_keeps_the_creation_candle(self):
         s = signal(self.created)
         self.assertTrue(tracking.resolve(s, self.hourly, CFG.backtest, 48))
-        self.assertEqual(s.status, "tp")             # documents the bug: the real sequence was stop first
+        self.assertEqual(s.status, "sl")             # the old rule skipped this candle and reported a +1.9R win
+
+    def test_strictly_later_candles_alone_would_have_misreported(self):
+        later_only = bars("1h", T0 + H, 8, H, h=(1, 104.0))          # what the pre-5.5 tracker effectively looked at
+        s = signal(self.created)
+        tracking.resolve(s, later_only, CFG.backtest, 48)
+        self.assertEqual(s.status, "tp")
 
     def test_fine_resolution_records_the_stop(self):
         s = signal(self.created)

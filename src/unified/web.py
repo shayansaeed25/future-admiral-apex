@@ -27,9 +27,9 @@ import requests
 
 from . import __version__
 from . import agents as agents_mod
-from . import autodesk as autodesk_mod
 from . import analytics as an
 from . import config as cfg_mod
+from . import desk as desk_mod
 from . import journal
 from . import shadow as shadow_mod
 from . import deeppocket as dp_mod
@@ -167,6 +167,8 @@ class TerminalApp:
         self._post_lock = threading.Lock()
         self._last_post = 0.0
         self.auto_scan_minutes = 0
+        self._desk_thread: threading.Thread | None = None
+        self._desk_stop = threading.Event()
         self._shared_feed: Feed | None = None
         self._demo_feed = None
         if demo_data:
@@ -234,6 +236,7 @@ class TerminalApp:
         return {
             "version": __version__, "mode": self.mode, "python": platform.python_version(), "platform": platform.system(),
             "uptime_s": int(time.time() - self.started), "scan_busy": self._scan_busy, "auto_scan_minutes": self.auto_scan_minutes,
+            "desk_worker": bool(self._desk_thread and self._desk_thread.is_alive()),
             "readonly": self.guard.readonly, "auth_required": self.guard.auth_required,
             "provider_health": provider_health(), "cache": self.cache.stats(), "state_files": files,
             "last_scan": runs[-1] if runs else None, "env_file_present": self.env_path.is_file(),
@@ -530,15 +533,69 @@ class TerminalApp:
         """Populate the (isolated) demo store so the preview UI has content. Idempotent."""
         if not self.store.read("leaderboard.json", None):
             from .synth import FakeFeed
-            ff = FakeFeed(dp_mod.WATCHLIST_20[:8])
-        Engine(self.cfg, self.store, ff, self._quiet_discord(), None).run(force_rank=True)
-        try:
-            autodesk_mod.AutoDesk(self.cfg, self.store, ff, None, demo_data=True).tick(force_open=True)
-        except Exception:  # noqa: BLE001
-            pass
+            Engine(self.cfg, self.store, FakeFeed(dp_mod.WATCHLIST_20[:8]), self._quiet_discord(), None).run(force_rank=True)
         book = self.store.read("signals.json", {"history": []})
         if not any((h.get("meta") or {}).get("synthetic") for h in book.get("history", [])):
             self._seed_demo_history()
+        desk_mod.seed_demo(self.cfg, self.store)
+
+    # ---- Auto Paper Desk
+    def _desk(self) -> "desk_mod.Desk":
+        return desk_mod.Desk(self.cfg, self.store, self._feed(), Discord(self.cfg.discord_webhook) if self.cfg.discord_webhook else None)
+
+    def desk_view(self) -> dict:
+        d = desk_mod.Desk(self.cfg, self.store, None)
+        now = int(time.time() * 1000)
+        st = d.load(now)
+        v = desk_mod.build_view(st, d.dc, d.log.tail(160), now, d.log.count())
+        v["synthetic"] = bool(self.demo_data or st.get("synthetic"))
+        v["worker"] = {"in_process": bool(self._desk_thread and self._desk_thread.is_alive()), "readonly": self.guard.readonly}
+        return v
+
+    def desk_tick(self, force_rank: bool = False) -> dict:
+        if self.demo_data:
+            raise HttpError(400, "The demo desk is a recorded synthetic replay; start the real terminal to trade live (paper).")
+        try:
+            return self._desk().tick(force_rank=force_rank)
+        except RuntimeError as exc:
+            raise HttpError(409, self.safe(exc)) from None
+
+    def desk_control(self, body: dict) -> dict:
+        action = str(body.get("action") or "")
+        if self.demo_data:
+            raise HttpError(400, "Demo desk is read-only.")
+        d = desk_mod.Desk(self.cfg, self.store, None)
+        if action == "reset":
+            if body.get("confirm") is not True:
+                raise HttpError(400, "Reset erases the paper account and its history. Send confirm=true.")
+            d.reset()
+        elif action in ("pause", "resume"):
+            d.control(action)
+        else:
+            raise HttpError(400, "action must be pause, resume or reset")
+        return {"ok": True, "detail": f"Desk {action} done."}
+
+    def start_desk_worker(self, seconds: int | None = None) -> bool:
+        """Run the desk inside this process (every tick_seconds). For a PC that stays on; the cloud uses desk.yml instead."""
+        if self.demo_data or self.guard.readonly or (self._desk_thread and self._desk_thread.is_alive()):
+            return False
+        every = int(seconds or desk_mod.DeskConfig.from_settings(self.cfg).tick_seconds)
+        self._desk_stop.clear()
+
+        def loop() -> None:
+            while not self._desk_stop.is_set():
+                try:
+                    self._desk().tick()
+                except Exception as exc:  # noqa: BLE001
+                    log.warning("desk worker tick failed: %s", exc)
+                self._desk_stop.wait(every)
+
+        self._desk_thread = threading.Thread(target=loop, daemon=True, name="apex-desk")
+        self._desk_thread.start()
+        return True
+
+    def stop_desk_worker(self) -> None:
+        self._desk_stop.set()
 
     def _seed_demo_history(self) -> None:
         """SYNTHETIC closed trades (demo mode only) so Portfolio / Accuracy Lab have something to draw. Flagged in meta."""
@@ -634,6 +691,7 @@ class TerminalApp:
         side = "SHORT" if str(body.get("side", "LONG")).upper() == "SHORT" else "LONG"
         entry, sl = to_float(body.get("entry"), "entry", lo=1e-12), to_float(body.get("sl"), "sl", lo=1e-12)
         tp1, tp2 = to_float(body.get("tp1"), "tp1", 0.0, lo=0), to_float(body.get("tp2"), "tp2", 0.0, lo=0)
+        self._validate_levels(side, entry, sl, tp2 or tp1 or None)
         rr = to_float(body.get("rr"), "rr", 0.0, lo=0, hi=1000)
         risk_usd, pos_usd = to_float(body.get("risk_usd"), "risk_usd", 0.0, lo=0), to_float(body.get("pos_usd"), "pos_usd", 0.0, lo=0)
         lev = to_float(body.get("leverage"), "leverage", 1.0, lo=1, hi=125)
@@ -697,33 +755,6 @@ class TerminalApp:
         self.cache.clear()
         return {"ok": True, "updated": changed, "env_status": self.overview()["env_status"]}
 
-    # ---- Autonomous Paper/Demo Quant Desk (v7.0)
-    def _autodesk(self) -> autodesk_mod.AutoDesk:
-        d = None if self.demo_data else Discord(self.cfg.discord_webhook)
-        return autodesk_mod.AutoDesk(self.cfg, self.store, self._feed(), d, demo_data=self.demo_data)
-
-    def autodesk_state(self) -> dict:
-        return self._autodesk().get_state(live_mtm=True)
-
-    def autodesk_tick(self, force_open: bool = False) -> dict:
-        return self._autodesk().tick(force_open=force_open)
-
-    def autodesk_config(self, body: dict) -> dict:
-        return self._autodesk().update_config(body or {})
-
-    def autodesk_close(self, body: dict) -> dict:
-        pid = clean_text((body or {}).get("id") or "", 100)
-        if not pid:
-            raise HttpError(400, "Missing position id.")
-        try:
-            return self._autodesk().close_manual_position(pid)
-        except KeyError:
-            raise HttpError(404, "Open position not found.") from None
-
-    def autodesk_reset(self, body: dict) -> dict:
-        eq = to_float((body or {}).get("initial_equity"), "initial_equity", 1000.0, lo=50.0, hi=1_000_000.0)
-        return self._autodesk().reset_wallet(eq)
-
     # ---- routing
     def api_get(self, path: str, q: Callable[[str, str | None], str | None]) -> dict | Raw:
         force = (q("refresh", "0") or "0") in ("1", "true", "yes")
@@ -740,9 +771,9 @@ class TerminalApp:
             "/api/derivatives": lambda: self.derivatives_liquidity(force),
             "/api/analytics": lambda: self.analytics(q("scope", "engine") or "engine"),
             "/api/accuracy": self.accuracy,
+            "/api/desk": self.desk_view,
             "/api/correlation": lambda: self.correlation(q("tf", "1h") or "1h", force),
             "/api/export.csv": self.export_csv,
-            "/api/autodesk": self.autodesk_state,
             "/api/audit": lambda: {"entries": self.audit.tail(60)},
         }
         fn = routes.get(path)
@@ -785,14 +816,10 @@ class TerminalApp:
             return audited("discord_briefing", self.send_discord_briefing)
         if path == "/api/selftest":
             return audited("selftest", self.run_selftest)
-        if path == "/api/autodesk/tick":
-            return audited("autodesk_tick", lambda: self.autodesk_tick(bool(body.get("force_open", True))))
-        if path == "/api/autodesk/config":
-            return audited("autodesk_config", lambda: self.autodesk_config(body))
-        if path == "/api/autodesk/close":
-            return audited("autodesk_close", lambda: self.autodesk_close(body), str(body.get("id", ""))[:30])
-        if path == "/api/autodesk/reset":
-            return audited("autodesk_reset", lambda: self.autodesk_reset(body), str(body.get("initial_equity", 1000)))
+        if path == "/api/desk/tick":
+            return audited("desk_tick", lambda: {"ok": True, **self.desk_tick(bool(body.get("force_rank")))}, "manual tick")
+        if path == "/api/desk/control":
+            return audited("desk_control", lambda: self.desk_control(body), str(body.get("action", ""))[:12])
         if path == "/api/auth/verify":
             return {"ok": True}
         raise HttpError(404, "Not found.")
@@ -866,18 +893,22 @@ def make_handler(app: TerminalApp):
             self._send(status, json.dumps(_clean(payload), separators=(",", ":")).encode("utf-8"), "application/json; charset=utf-8")
 
         def _read_json(self) -> dict:
+            self._body_read = True
             try:
                 length = int(self.headers.get("Content-Length", "0") or 0)
             except ValueError:
                 raise HttpError(400, "Bad Content-Length.") from None
             if length > MAX_JSON_BYTES:
+                if length <= 262_144:
+                    try:
+                        self.rfile.read(length)
+                    except Exception:  # noqa: BLE001
+                        pass
                 raise HttpError(413, "Request body too large.")
             if length <= 0:
                 return {}
             try:
-                raw_body = self.rfile.read(length)
-                self._body_read = True
-                data = json.loads(raw_body.decode("utf-8"))
+                data = json.loads(self.rfile.read(length).decode("utf-8"))
             except (ValueError, UnicodeDecodeError):
                 raise HttpError(400, "Body must be valid JSON.") from None
             if not isinstance(data, dict):
@@ -949,7 +980,7 @@ def make_handler(app: TerminalApp):
         def _deny(self) -> None:
             try:
                 cl = int(self.headers.get("Content-Length", "0") or 0)
-                if 0 < cl <= 262_144:
+                if 0 < cl <= MAX_JSON_BYTES:
                     self.rfile.read(cl)
             except Exception:  # noqa: BLE001
                 pass
@@ -983,7 +1014,8 @@ def create_server(cfg: Settings, host: str = "127.0.0.1", port: int = 43123, dem
 
 
 def serve(cfg: Settings, host: str = "127.0.0.1", port: int = 43123, open_browser: bool = False, demo_data: bool = False,
-          token: str = "", readonly: bool = False, extra_hosts: tuple[str, ...] = (), config_path: str | Path = "config/config.toml") -> None:
+          token: str = "", readonly: bool = False, extra_hosts: tuple[str, ...] = (), config_path: str | Path = "config/config.toml",
+          desk_worker: bool = False) -> None:
     server, app = create_server(cfg, host, port, demo_data, token, readonly, extra_hosts, config_path)
     url = f"http://{host}:{server.server_address[1]}"
     print(f"Northline Apex {__version__} running at {url}", flush=True)
@@ -995,6 +1027,9 @@ def serve(cfg: Settings, host: str = "127.0.0.1", port: int = 43123, open_browse
         target = url + (f"/#token={urllib.parse.quote(token)}" if token and is_loopback(host) else "")
         threading.Timer(0.8, lambda: webbrowser.open(target)).start()
     try:
+        if desk_worker or bool((cfg.raw.get("desk", {}) or {}).get("auto_run", False)):
+            if app.start_desk_worker():
+                print(f"  Auto Paper Desk running inside this terminal (tick every {desk_mod.DeskConfig.from_settings(cfg).tick_seconds}s, paper money only)", flush=True)
         mins = int(cfg.live.get("auto_scan_minutes", 0) or 0)
         if app.start_auto_scan(mins):
             print(f"  background auto-scan every {mins} min (config [live] auto_scan_minutes; 0 = off)", flush=True)
@@ -1003,4 +1038,5 @@ def serve(cfg: Settings, host: str = "127.0.0.1", port: int = 43123, open_browse
         print(f"\nShutting down Northline Apex {__version__}...", flush=True)
     finally:
         app.stop_auto_scan()
+        app.stop_desk_worker()
         server.server_close()
