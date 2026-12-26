@@ -17061,6 +17061,44 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 13.98453239,
+   "bar_ts": 1798232400000,
+   "closed_ms": 1798254900000,
+   "created_ms": 1798236054386,
+   "entry": 1587.63,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|LONG|1798232400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 67,
+    "regime": 26.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "result_r": -1.0908220571542466,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 1566.653201415,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1629.58359717,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -17363,44 +17401,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 13.98453239,
-   "bar_ts": 1798232400000,
-   "closed_ms": null,
-   "created_ms": 1798236054386,
-   "entry": 1587.63,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ETHUSDT|1h|LONG|1798232400000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 67,
-    "regime": 26.1,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 1566.653201415,
-   "strategy": "idea_tier_B",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1629.58359717,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 416.78972149,
    "bar_ts": 1798232400000,
    "closed_ms": null,
@@ -17555,10 +17555,8 @@
   "IDEA|DOTUSDT|1h|LONG|1798081200000|B": 1798084854535,
   "IDEA|DOTUSDT|1h|LONG|1798120800000|B": 1798126244204,
   "IDEA|DOTUSDT|1h|LONG|1798153200000|B": 1798156854200,
-  "IDEA|DOTUSDT|1h|SHORT|1797991200000|B": 1797994868186,
   "IDEA|DOTUSDT|1h|SHORT|1798131600000|B": 1798135255294,
   "IDEA|DOTUSDT|1h|SHORT|1798138800000|B": 1798142465784,
-  "IDEA|ETHUSDT|1h|LONG|1797991200000|B": 1797994868186,
   "IDEA|ETHUSDT|1h|LONG|1798045200000|B": 1798048852509,
   "IDEA|ETHUSDT|1h|LONG|1798095600000|A": 1798101040514,
   "IDEA|ETHUSDT|1h|LONG|1798149600000|B": 1798153253270,
@@ -17574,11 +17572,9 @@
   "IDEA|LINKUSDT|1h|SHORT|1798142400000|B": 1798146049250,
   "IDEA|LTCUSDT|1h|LONG|1798045200000|B": 1798048852509,
   "IDEA|LTCUSDT|1h|LONG|1798124400000|B": 1798128056327,
-  "IDEA|LTCUSDT|1h|SHORT|1797991200000|B": 1797994868186,
   "IDEA|LTCUSDT|1h|SHORT|1798117200000|A": 1798120853413,
   "IDEA|LTCUSDT|1h|SHORT|1798120800000|A": 1798126244204,
   "IDEA|LTCUSDT|1h|SHORT|1798228800000|B": 1798232464287,
-  "IDEA|SOLUSDT|1h|LONG|1797991200000|B": 1797994868186,
   "IDEA|SOLUSDT|1h|LONG|1798120800000|A": 1798126244204,
   "IDEA|SOLUSDT|1h|LONG|1798142400000|B": 1798146049250,
   "IDEA|SOLUSDT|1h|LONG|1798236000000|B": 1798239665300,
