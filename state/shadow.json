@@ -17606,6 +17606,49 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.2898564782158915,
+   "bar_ts": 1798340400000,
+   "closed_ms": 1798362900000,
+   "confluence": 0,
+   "created_ms": 1798344051720,
+   "entry": 41.81,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LTCUSDT|1h|SHORT|1798340400000|B",
+   "meta": {
+    "families": [
+     "momentum",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 65,
+    "regime": -3.6,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.1153950403519608,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 42.24478471732384,
+   "strategy": "idea_tier_B",
+   "symbol": "LTCUSDT",
+   "tf": "1h",
+   "tp": 40.94043056535233,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -18140,49 +18183,6 @@
    "symbol": "AVAXUSDT",
    "tf": "1h",
    "tp": 5.855876750913582,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.2898564782158915,
-   "bar_ts": 1798340400000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798344051720,
-   "entry": 41.81,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|LTCUSDT|1h|SHORT|1798340400000|B",
-   "meta": {
-    "families": [
-     "momentum",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 65,
-    "regime": -3.6,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "macd_cross",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 42.24478471732384,
-   "strategy": "idea_tier_B",
-   "symbol": "LTCUSDT",
-   "tf": "1h",
-   "tp": 40.94043056535233,
    "tp1": null,
    "trades": 0,
    "wilson": 0.0,
