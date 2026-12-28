@@ -19642,6 +19642,47 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.04883499276327724,
+   "bar_ts": 1798452000000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798457463808,
+   "entry": 5.572,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1798452000000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 63,
+    "regime": -29.2,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 5.498747510855084,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.718504978289832,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -19649,9 +19690,9 @@
   "IDEA|ADAUSDT|1h|SHORT|1798412400000|A": 1798416055631,
   "IDEA|AVAXUSDT|1h|LONG|1798264800000|B": 1798268450453,
   "IDEA|AVAXUSDT|1h|LONG|1798290000000|B": 1798295441859,
+  "IDEA|AVAXUSDT|1h|LONG|1798452000000|B": 1798457463808,
   "IDEA|AVAXUSDT|1h|SHORT|1798254000000|B": 1798257662863,
   "IDEA|AVAXUSDT|1h|SHORT|1798423200000|B": 1798426855336,
-  "IDEA|BCHUSDT|1h|LONG|1798192800000|B": 1798196459909,
   "IDEA|BCHUSDT|1h|LONG|1798225200000|B": 1798228871525,
   "IDEA|BCHUSDT|1h|LONG|1798272000000|B": 1798275647853,
   "IDEA|BCHUSDT|1h|LONG|1798275600000|B": 1798281044629,
