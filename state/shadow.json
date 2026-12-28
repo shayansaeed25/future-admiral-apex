@@ -19381,6 +19381,47 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 13.203961521614572,
+   "bar_ts": 1798466400000,
+   "closed_ms": 1798492500000,
+   "confluence": 0,
+   "created_ms": 1798470054070,
+   "entry": 1539.73,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|SHORT|1798466400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 73,
+    "regime": -25.0,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.0932889722515167,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 1559.535942282422,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1500.1181154351564,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -19850,47 +19891,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 13.203961521614572,
-   "bar_ts": 1798466400000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798470054070,
-   "entry": 1539.73,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|ETHUSDT|1h|SHORT|1798466400000|B",
-   "meta": {
-    "families": [
-     "trend"
-    ],
-    "idea": true,
-    "quality": 73,
-    "regime": -25.0,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "admiral_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 1559.535942282422,
-   "strategy": "idea_tier_B",
-   "symbol": "ETHUSDT",
-   "tf": "1h",
-   "tp": 1500.1181154351564,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 0.0065047761717694835,
    "bar_ts": 1798470000000,
    "closed_ms": null,
@@ -20061,7 +20061,6 @@
   "IDEA|LINKUSDT|1h|SHORT|1798437600000|B": 1798441250861,
   "IDEA|LTCUSDT|1h|LONG|1798362000000|A": 1798365653303,
   "IDEA|LTCUSDT|1h|LONG|1798459200000|B": 1798462858667,
-  "IDEA|LTCUSDT|1h|SHORT|1798228800000|B": 1798232464287,
   "IDEA|LTCUSDT|1h|SHORT|1798254000000|B": 1798257662863,
   "IDEA|LTCUSDT|1h|SHORT|1798340400000|B": 1798344051720,
   "IDEA|LTCUSDT|1h|SHORT|1798376400000|A": 1798380063033,
