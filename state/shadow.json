@@ -19422,6 +19422,47 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.0065047761717694835,
+   "bar_ts": 1798470000000,
+   "closed_ms": 1798498800000,
+   "confluence": 0,
+   "created_ms": 1798473651957,
+   "entry": 0.7605,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|XRPUSDT|1h|SHORT|1798470000000|B",
+   "meta": {
+    "families": [
+     "breakout"
+    ],
+    "idea": true,
+    "quality": 77,
+    "regime": -25.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.0935312736263598,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 0.7702571642576542,
+   "strategy": "idea_tier_B",
+   "symbol": "XRPUSDT",
+   "tf": "1h",
+   "tp": 0.7409856714846915,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -19885,47 +19926,6 @@
    "symbol": "BCHUSDT",
    "tf": "1h",
    "tp": 176.69766783855593,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.0065047761717694835,
-   "bar_ts": 1798470000000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798473651957,
-   "entry": 0.7605,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|XRPUSDT|1h|SHORT|1798470000000|B",
-   "meta": {
-    "families": [
-     "breakout"
-    ],
-    "idea": true,
-    "quality": 77,
-    "regime": -25.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 0.7702571642576542,
-   "strategy": "idea_tier_B",
-   "symbol": "XRPUSDT",
-   "tf": "1h",
-   "tp": 0.7409856714846915,
    "tp1": null,
    "trades": 0,
    "wilson": 0.0,
