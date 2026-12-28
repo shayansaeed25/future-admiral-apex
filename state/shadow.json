@@ -18868,13 +18868,12 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.52289087,
    "bar_ts": 1798250400000,
-   "closed_ms": null,
+   "closed_ms": 1798427700000,
+   "confluence": 0,
    "created_ms": 1798254054712,
    "entry": 60.56,
    "executed": false,
@@ -18898,18 +18897,23 @@
    "order_info": {},
    "origin": "Screener",
    "profit_factor": 0.0,
-   "result_r": null,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": 1.7305433796029699,
    "side": "SHORT",
-   "status": "open",
+   "status": "expired",
    "stop": 61.344336305,
    "strategy": "idea_tier_B",
    "symbol": "SOLUSDT",
    "tf": "1h",
    "tp": 58.99132739,
+   "tp1": null,
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.00613186,
    "bar_ts": 1798268400000,
@@ -19297,6 +19301,51 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.5360603491026342,
+   "bar_ts": 1798423200000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798428649316,
+   "entry": 59.11,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|SOLUSDT|1h|SHORT|1798423200000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 81,
+    "regime": -16.1,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "bollinger_breakout",
+     "donchian_breakout",
+     "admiral_breakout",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 59.914090523653954,
+   "strategy": "idea_tier_A",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 57.5018189526921,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -19351,6 +19400,7 @@
   "IDEA|SOLUSDT|1h|LONG|1798358400000|B": 1798362063400,
   "IDEA|SOLUSDT|1h|LONG|1798390800000|A": 1798394450109,
   "IDEA|SOLUSDT|1h|SHORT|1798250400000|B": 1798254054712,
+  "IDEA|SOLUSDT|1h|SHORT|1798423200000|A": 1798428649316,
   "IDEA|XRPUSDT|1h|LONG|1798189200000|B": 1798194646617,
   "IDEA|XRPUSDT|1h|LONG|1798221600000|B": 1798225254446,
   "IDEA|XRPUSDT|1h|LONG|1798290000000|B": 1798293654475,
