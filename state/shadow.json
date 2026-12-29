@@ -20915,6 +20915,49 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.49530228544604116,
+   "bar_ts": 1798567200000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798570855929,
+   "entry": 59.2,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|SOLUSDT|1h|LONG|1798567200000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 57,
+    "regime": -41.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 58.45704657183094,
+   "strategy": "idea_tier_B",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 60.68590685633813,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -20971,6 +21014,7 @@
   "IDEA|SOLUSDT|1h|LONG|1798358400000|B": 1798362063400,
   "IDEA|SOLUSDT|1h|LONG|1798390800000|A": 1798394450109,
   "IDEA|SOLUSDT|1h|LONG|1798498800000|B": 1798502465389,
+  "IDEA|SOLUSDT|1h|LONG|1798567200000|B": 1798570855929,
   "IDEA|SOLUSDT|1h|SHORT|1798423200000|A": 1798428649316,
   "IDEA|SOLUSDT|1h|SHORT|1798527600000|B": 1798531255373,
   "IDEA|XRPUSDT|1h|LONG|1798354800000|B": 1798358471323,
