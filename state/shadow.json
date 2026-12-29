@@ -20704,11 +20704,53 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.0004386748708344155,
+   "bar_ts": 1798545600000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798549257391,
+   "entry": 0.04643,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|LONG|1798545600000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 61,
+    "regime": -24.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 0.04577198769374838,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04774602461250325,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
   "IDEA|ADAUSDT|1h|LONG|1798513200000|B": 1798516867898,
-  "IDEA|ADAUSDT|1h|SHORT|1798286400000|B": 1798290051534,
   "IDEA|ADAUSDT|1h|SHORT|1798412400000|A": 1798416055631,
   "IDEA|ADAUSDT|1h|SHORT|1798527600000|B": 1798531255373,
   "IDEA|AVAXUSDT|1h|LONG|1798290000000|B": 1798295441859,
@@ -20729,6 +20771,7 @@
   "IDEA|BTCUSDT|1h|LONG|1798498800000|B": 1798502465389,
   "IDEA|BTCUSDT|1h|SHORT|1798376400000|B": 1798381846855,
   "IDEA|BTCUSDT|1h|SHORT|1798419600000|B": 1798423274130,
+  "IDEA|DOGEUSDT|1h|LONG|1798545600000|B": 1798549257391,
   "IDEA|DOGEUSDT|1h|SHORT|1798376400000|A": 1798380063033,
   "IDEA|DOGEUSDT|1h|SHORT|1798401600000|B": 1798405247160,
   "IDEA|DOGEUSDT|1h|SHORT|1798426800000|A": 1798432250099,
