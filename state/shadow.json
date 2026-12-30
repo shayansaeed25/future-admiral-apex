@@ -21219,6 +21219,52 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.045764662882598076,
+   "bar_ts": 1798617600000,
+   "closed_ms": 1798650900000,
+   "confluence": 0,
+   "created_ms": 1798621253438,
+   "entry": 5.619,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|LONG|1798617600000|B",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 70,
+    "regime": -5.0,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "ema_cross",
+     "bollinger_breakout",
+     "supertrend_flip",
+     "donchian_breakout"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.098224256814296,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 5.550353005676103,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.756293988647794,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -21646,52 +21692,6 @@
    "symbol": "ADAUSDT",
    "tf": "1h",
    "tp": 0.12800510660696965,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.045764662882598076,
-   "bar_ts": 1798617600000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798621253438,
-   "entry": 5.619,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|AVAXUSDT|1h|LONG|1798617600000|B",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 70,
-    "regime": -5.0,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "ema_cross",
-     "bollinger_breakout",
-     "supertrend_flip",
-     "donchian_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 5.550353005676103,
-   "strategy": "idea_tier_B",
-   "symbol": "AVAXUSDT",
-   "tf": "1h",
-   "tp": 5.756293988647794,
    "tp1": null,
    "trades": 0,
    "wilson": 0.0,
