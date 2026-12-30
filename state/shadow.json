@@ -20830,13 +20830,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 0.4709277495685725,
    "bar_ts": 1798527600000,
-   "closed_ms": null,
+   "closed_ms": 1798611300000,
    "confluence": 0,
    "created_ms": 1798531255373,
    "entry": 59.65,
@@ -20861,9 +20859,9 @@
    "profit_factor": 0.0,
    "regime_label": "",
    "regime_score": null,
-   "result_r": null,
+   "result_r": -1.1013318922992268,
    "side": "SHORT",
-   "status": "open",
+   "status": "sl",
    "stop": 60.35639162435286,
    "strategy": "idea_tier_B",
    "symbol": "SOLUSDT",
@@ -20873,7 +20871,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.001175053667335405,
    "bar_ts": 1798527600000,
