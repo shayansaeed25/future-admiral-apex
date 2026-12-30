@@ -20365,13 +20365,11 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  }
- ],
- "open": [
+  },
   {
    "atr": 405.34508046659795,
    "bar_ts": 1798419600000,
-   "closed_ms": null,
+   "closed_ms": 1798596900000,
    "confluence": 0,
    "created_ms": 1798423274130,
    "entry": 48812.09,
@@ -20401,9 +20399,9 @@
    "profit_factor": 0.0,
    "regime_label": "",
    "regime_score": null,
-   "result_r": null,
+   "result_r": 0.8960850367672418,
    "side": "SHORT",
-   "status": "open",
+   "status": "expired",
    "stop": 49420.10762069989,
    "strategy": "idea_tier_B",
    "symbol": "BTCUSDT",
@@ -20413,7 +20411,9 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
-  },
+  }
+ ],
+ "open": [
   {
    "atr": 0.005548151252671141,
    "bar_ts": 1798437600000,
@@ -20958,6 +20958,48 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 312.21343828782443,
+   "bar_ts": 1798592400000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798597845393,
+   "entry": 48180.91,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BTCUSDT|1h|SHORT|1798592400000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 65,
+    "regime": -34.0,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 48649.23015743174,
+   "strategy": "idea_tier_B",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 47244.26968513653,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -20983,6 +21025,7 @@
   "IDEA|BTCUSDT|1h|LONG|1798498800000|B": 1798502465389,
   "IDEA|BTCUSDT|1h|SHORT|1798376400000|B": 1798381846855,
   "IDEA|BTCUSDT|1h|SHORT|1798419600000|B": 1798423274130,
+  "IDEA|BTCUSDT|1h|SHORT|1798592400000|B": 1798597845393,
   "IDEA|DOGEUSDT|1h|LONG|1798545600000|B": 1798549257391,
   "IDEA|DOGEUSDT|1h|SHORT|1798376400000|A": 1798380063033,
   "IDEA|DOGEUSDT|1h|SHORT|1798401600000|B": 1798405247160,
