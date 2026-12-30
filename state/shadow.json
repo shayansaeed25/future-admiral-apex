@@ -21002,6 +21002,49 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.5008439174631613,
+   "bar_ts": 1798614000000,
+   "closed_ms": 1798622100000,
+   "confluence": 0,
+   "created_ms": 1798617656404,
+   "entry": 60.05,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|SOLUSDT|1h|SHORT|1798614000000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 57,
+    "regime": -8.2,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.0959181060705072,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 60.80126587619474,
+   "strategy": "idea_tier_B",
+   "symbol": "SOLUSDT",
+   "tf": "1h",
+   "tp": 58.54746824761051,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -21435,49 +21478,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.5008439174631613,
-   "bar_ts": 1798614000000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798617656404,
-   "entry": 60.05,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|SOLUSDT|1h|SHORT|1798614000000|B",
-   "meta": {
-    "families": [
-     "oscillator",
-     "smc"
-    ],
-    "idea": true,
-    "quality": 57,
-    "regime": -8.2,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "bollinger_reversion",
-     "smc_liquidity_sweep"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 60.80126587619474,
-   "strategy": "idea_tier_B",
-   "symbol": "SOLUSDT",
-   "tf": "1h",
-   "tp": 58.54746824761051,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 0.5214980866262987,
    "bar_ts": 1798617600000,
    "closed_ms": null,
@@ -21630,7 +21630,6 @@
   "IDEA|LTCUSDT|1h|SHORT|1798437600000|B": 1798441250861,
   "IDEA|LTCUSDT|1h|SHORT|1798473600000|B": 1798477253988,
   "IDEA|LTCUSDT|1h|SHORT|1798563600000|B": 1798567252268,
-  "IDEA|SOLUSDT|1h|LONG|1798358400000|B": 1798362063400,
   "IDEA|SOLUSDT|1h|LONG|1798390800000|A": 1798394450109,
   "IDEA|SOLUSDT|1h|LONG|1798498800000|B": 1798502465389,
   "IDEA|SOLUSDT|1h|LONG|1798567200000|B": 1798570855929,
