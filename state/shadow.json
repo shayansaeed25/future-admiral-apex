@@ -21653,6 +21653,92 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.044122448290549,
+   "bar_ts": 1798628400000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798632054484,
+   "entry": 5.611,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|SHORT|1798628400000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 66,
+    "regime": -5.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 5.677183672435823,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.478632655128353,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.0011520232307890672,
+   "bar_ts": 1798628400000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798632054484,
+   "entry": 0.1248,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ADAUSDT|1h|SHORT|1798628400000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 62,
+    "regime": -5.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.1265280348461836,
+   "strategy": "idea_tier_B",
+   "symbol": "ADAUSDT",
+   "tf": "1h",
+   "tp": 0.1213439303076328,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -21660,11 +21746,13 @@
   "IDEA|ADAUSDT|1h|LONG|1798606800000|B": 1798610454551,
   "IDEA|ADAUSDT|1h|SHORT|1798412400000|A": 1798416055631,
   "IDEA|ADAUSDT|1h|SHORT|1798527600000|B": 1798531255373,
+  "IDEA|ADAUSDT|1h|SHORT|1798628400000|B": 1798632054484,
   "IDEA|AVAXUSDT|1h|LONG|1798452000000|B": 1798457463808,
   "IDEA|AVAXUSDT|1h|LONG|1798617600000|B": 1798621253438,
   "IDEA|AVAXUSDT|1h|SHORT|1798423200000|B": 1798426855336,
   "IDEA|AVAXUSDT|1h|SHORT|1798563600000|A": 1798569067811,
   "IDEA|AVAXUSDT|1h|SHORT|1798603200000|B": 1798608659010,
+  "IDEA|AVAXUSDT|1h|SHORT|1798628400000|B": 1798632054484,
   "IDEA|BCHUSDT|1h|LONG|1798390800000|A": 1798394450109,
   "IDEA|BCHUSDT|1h|LONG|1798506000000|B": 1798509654481,
   "IDEA|BCHUSDT|1h|LONG|1798531200000|B": 1798534853053,
