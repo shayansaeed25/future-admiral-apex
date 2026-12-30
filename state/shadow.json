@@ -21656,6 +21656,92 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 370.55693985186457,
+   "bar_ts": 1798653600000,
+   "closed_ms": 1798667100000,
+   "confluence": 0,
+   "created_ms": 1798657263726,
+   "entry": 48335.29,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|BTCUSDT|1h|SHORT|1798653600000|A",
+   "meta": {
+    "families": [
+     "momentum",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 85,
+    "regime": -28.4,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "macd_cross",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.104351660544957,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 48891.1254097778,
+   "strategy": "idea_tier_A",
+   "symbol": "BTCUSDT",
+   "tf": "1h",
+   "tp": 47223.61918044441,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 1.6384915686566999,
+   "bar_ts": 1798653600000,
+   "closed_ms": 1798667100000,
+   "confluence": 0,
+   "created_ms": 1798657263726,
+   "entry": 180.4,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BCHUSDT|1h|SHORT|1798653600000|B",
+   "meta": {
+    "families": [
+     "momentum",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 62,
+    "regime": -28.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "macd_cross",
+     "supertrend_flip"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.0880810147337647,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 182.85773735298505,
+   "strategy": "idea_tier_B",
+   "symbol": "BCHUSDT",
+   "tf": "1h",
+   "tp": 175.4845252940299,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -21989,92 +22075,6 @@
    "symbol": "ADAUSDT",
    "tf": "1h",
    "tp": 0.11990718972213668,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 370.55693985186457,
-   "bar_ts": 1798653600000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798657263726,
-   "entry": 48335.29,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|BTCUSDT|1h|SHORT|1798653600000|A",
-   "meta": {
-    "families": [
-     "momentum",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 85,
-    "regime": -28.4,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "macd_cross",
-     "smc_ema20_pullback"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 48891.1254097778,
-   "strategy": "idea_tier_A",
-   "symbol": "BTCUSDT",
-   "tf": "1h",
-   "tp": 47223.61918044441,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 1.6384915686566999,
-   "bar_ts": 1798653600000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798657263726,
-   "entry": 180.4,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BCHUSDT|1h|SHORT|1798653600000|B",
-   "meta": {
-    "families": [
-     "momentum",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 62,
-    "regime": -28.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "macd_cross",
-     "supertrend_flip"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 182.85773735298505,
-   "strategy": "idea_tier_B",
-   "symbol": "BCHUSDT",
-   "tf": "1h",
-   "tp": 175.4845252940299,
    "tp1": null,
    "trades": 0,
    "wilson": 0.0,
