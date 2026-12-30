@@ -20411,6 +20411,47 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 3.113831970965149,
+   "bar_ts": 1798462800000,
+   "closed_ms": 1798604100000,
+   "confluence": 0,
+   "created_ms": 1798466455287,
+   "entry": 458.6,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|BNBUSDT|1h|LONG|1798462800000|B",
+   "meta": {
+    "families": [
+     "oscillator"
+    ],
+    "idea": true,
+    "quality": 57,
+    "regime": -24.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "rsi_reversion"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.1178226710435775,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 453.9292520435523,
+   "strategy": "idea_tier_B",
+   "symbol": "BNBUSDT",
+   "tf": "1h",
+   "tp": 467.94149591289545,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -20450,47 +20491,6 @@
    "symbol": "DOTUSDT",
    "tf": "1h",
    "tp": 0.5083555462419866,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 3.113831970965149,
-   "bar_ts": 1798462800000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798466455287,
-   "entry": 458.6,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|BNBUSDT|1h|LONG|1798462800000|B",
-   "meta": {
-    "families": [
-     "oscillator"
-    ],
-    "idea": true,
-    "quality": 57,
-    "regime": -24.3,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "rsi_reversion"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 453.9292520435523,
-   "strategy": "idea_tier_B",
-   "symbol": "BNBUSDT",
-   "tf": "1h",
-   "tp": 467.94149591289545,
    "tp1": null,
    "trades": 0,
    "wilson": 0.0,
@@ -21049,7 +21049,6 @@
   "IDEA|LINKUSDT|1h|SHORT|1798538400000|B": 1798542058722,
   "IDEA|LTCUSDT|1h|LONG|1798362000000|A": 1798365653303,
   "IDEA|LTCUSDT|1h|LONG|1798459200000|B": 1798462858667,
-  "IDEA|LTCUSDT|1h|SHORT|1798340400000|B": 1798344051720,
   "IDEA|LTCUSDT|1h|SHORT|1798376400000|A": 1798380063033,
   "IDEA|LTCUSDT|1h|SHORT|1798437600000|B": 1798441250861,
   "IDEA|LTCUSDT|1h|SHORT|1798473600000|B": 1798477253988,
