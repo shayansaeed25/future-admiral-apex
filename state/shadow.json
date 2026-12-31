@@ -23131,6 +23131,49 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.0005524105709442051,
+   "bar_ts": 1798682400000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798686052756,
+   "entry": 0.04792,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOGEUSDT|1h|SHORT|1798682400000|B",
+   "meta": {
+    "families": [
+     "oscillator",
+     "smc"
+    ],
+    "idea": true,
+    "quality": 56,
+    "regime": 23.1,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "bollinger_reversion",
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.04874861585641631,
+   "strategy": "idea_tier_B",
+   "symbol": "DOGEUSDT",
+   "tf": "1h",
+   "tp": 0.04626276828716738,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -23184,6 +23227,7 @@
   "IDEA|DOGEUSDT|1h|SHORT|1798538400000|A": 1798542058722,
   "IDEA|DOGEUSDT|1h|SHORT|1798639200000|B": 1798642854104,
   "IDEA|DOGEUSDT|1h|SHORT|1798653600000|A": 1798659047634,
+  "IDEA|DOGEUSDT|1h|SHORT|1798682400000|B": 1798686052756,
   "IDEA|DOTUSDT|1h|LONG|1798513200000|B": 1798516867898,
   "IDEA|DOTUSDT|1h|LONG|1798606800000|B": 1798610454551,
   "IDEA|DOTUSDT|1h|LONG|1798668000000|B": 1798671655324,
