@@ -23341,6 +23341,48 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.08310737548534185,
+   "bar_ts": 1798714800000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798718456297,
+   "entry": 7.724,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|LINKUSDT|1h|LONG|1798714800000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 71,
+    "regime": 23.2,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "admiral_pullback",
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 7.5993389367719875,
+   "strategy": "idea_tier_B",
+   "symbol": "LINKUSDT",
+   "tf": "1h",
+   "tp": 7.973322126456026,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -23407,6 +23449,7 @@
   "IDEA|LINKUSDT|1h|LONG|1798513200000|B": 1798516867898,
   "IDEA|LINKUSDT|1h|LONG|1798671600000|B": 1798675258000,
   "IDEA|LINKUSDT|1h|LONG|1798675200000|A": 1798680648295,
+  "IDEA|LINKUSDT|1h|LONG|1798714800000|B": 1798718456297,
   "IDEA|LINKUSDT|1h|SHORT|1798538400000|B": 1798542058722,
   "IDEA|LTCUSDT|1h|LONG|1798459200000|B": 1798462858667,
   "IDEA|LTCUSDT|1h|LONG|1798675200000|B": 1798678852178,
