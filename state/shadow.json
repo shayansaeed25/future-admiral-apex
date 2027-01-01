@@ -24029,6 +24029,88 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 12.515772316332185,
+   "bar_ts": 1798783200000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798786863938,
+   "entry": 1602.93,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ETHUSDT|1h|LONG|1798783200000|B",
+   "meta": {
+    "families": [
+     "trend"
+    ],
+    "idea": true,
+    "quality": 59,
+    "regime": -23.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_ema20_pullback"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 1584.1563415255018,
+   "strategy": "idea_tier_B",
+   "symbol": "ETHUSDT",
+   "tf": "1h",
+   "tp": 1640.4773169489965,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
+  },
+  {
+   "atr": 0.0057696047167055346,
+   "bar_ts": 1798783200000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798786863938,
+   "entry": 0.531,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|DOTUSDT|1h|LONG|1798783200000|B",
+   "meta": {
+    "families": [
+     "smc"
+    ],
+    "idea": true,
+    "quality": 57,
+    "regime": -23.5,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "LONG",
+   "status": "open",
+   "stop": 0.5223455929249418,
+   "strategy": "idea_tier_B",
+   "symbol": "DOTUSDT",
+   "tf": "1h",
+   "tp": 0.5483088141501167,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -24083,12 +24165,14 @@
   "IDEA|DOTUSDT|1h|LONG|1798606800000|B": 1798610454551,
   "IDEA|DOTUSDT|1h|LONG|1798668000000|B": 1798671655324,
   "IDEA|DOTUSDT|1h|LONG|1798675200000|A": 1798680648295,
+  "IDEA|DOTUSDT|1h|LONG|1798783200000|B": 1798786863938,
   "IDEA|DOTUSDT|1h|SHORT|1798621200000|B": 1798624851172,
   "IDEA|DOTUSDT|1h|SHORT|1798657200000|B": 1798660870026,
   "IDEA|DOTUSDT|1h|SHORT|1798729200000|A": 1798732850645,
   "IDEA|ETHUSDT|1h|LONG|1798606800000|B": 1798610454551,
   "IDEA|ETHUSDT|1h|LONG|1798668000000|B": 1798671655324,
   "IDEA|ETHUSDT|1h|LONG|1798675200000|A": 1798678852178,
+  "IDEA|ETHUSDT|1h|LONG|1798783200000|B": 1798786863938,
   "IDEA|ETHUSDT|1h|SHORT|1798527600000|B": 1798531255373,
   "IDEA|ETHUSDT|1h|SHORT|1798603200000|B": 1798608659010,
   "IDEA|ETHUSDT|1h|SHORT|1798729200000|B": 1798732850645,
