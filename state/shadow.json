@@ -23642,6 +23642,47 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.04198608540139931,
+   "bar_ts": 1798801200000,
+   "closed_ms": 1798809300000,
+   "confluence": 0,
+   "created_ms": 1798804848193,
+   "entry": 5.614,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|AVAXUSDT|1h|SHORT|1798801200000|B",
+   "meta": {
+    "families": [
+     "smc"
+    ],
+    "idea": true,
+    "quality": 58,
+    "regime": -32.4,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.1069687720839607,
+   "side": "SHORT",
+   "status": "sl",
+   "stop": 5.676979128102099,
+   "strategy": "idea_tier_B",
+   "symbol": "AVAXUSDT",
+   "tf": "1h",
+   "tp": 5.488041743795802,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -24200,47 +24241,6 @@
    "win_rate": 0.0
   },
   {
-   "atr": 0.04198608540139931,
-   "bar_ts": 1798801200000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798804848193,
-   "entry": 5.614,
-   "executed": false,
-   "grade": "B",
-   "key": "IDEA|AVAXUSDT|1h|SHORT|1798801200000|B",
-   "meta": {
-    "families": [
-     "smc"
-    ],
-    "idea": true,
-    "quality": 58,
-    "regime": -32.4,
-    "regime_known": true,
-    "tier": "B",
-    "triggers": [
-     "smc_liquidity_sweep"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "SHORT",
-   "status": "open",
-   "stop": 5.676979128102099,
-   "strategy": "idea_tier_B",
-   "symbol": "AVAXUSDT",
-   "tf": "1h",
-   "tp": 5.488041743795802,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 0.0013502771141887515,
    "bar_ts": 1798804800000,
    "closed_ms": null,
@@ -24322,7 +24322,6 @@
   "IDEA|BTCUSDT|1h|SHORT|1798603200000|B": 1798608659010,
   "IDEA|BTCUSDT|1h|SHORT|1798653600000|A": 1798657263726,
   "IDEA|BTCUSDT|1h|SHORT|1798729200000|A": 1798732850645,
-  "IDEA|DOGEUSDT|1h|LONG|1798545600000|B": 1798549257391,
   "IDEA|DOGEUSDT|1h|LONG|1798606800000|B": 1798610454551,
   "IDEA|DOGEUSDT|1h|LONG|1798675200000|B": 1798678852178,
   "IDEA|DOGEUSDT|1h|SHORT|1798639200000|B": 1798642854104,
