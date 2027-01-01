@@ -24239,6 +24239,47 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.0013502771141887515,
+   "bar_ts": 1798804800000,
+   "closed_ms": null,
+   "confluence": 0,
+   "created_ms": 1798808448377,
+   "entry": 0.1285,
+   "executed": false,
+   "grade": "B",
+   "key": "IDEA|ADAUSDT|1h|SHORT|1798804800000|B",
+   "meta": {
+    "families": [
+     "smc"
+    ],
+    "idea": true,
+    "quality": 61,
+    "regime": -33.3,
+    "regime_known": true,
+    "tier": "B",
+    "triggers": [
+     "smc_liquidity_sweep"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": null,
+   "side": "SHORT",
+   "status": "open",
+   "stop": 0.13052541567128312,
+   "strategy": "idea_tier_B",
+   "symbol": "ADAUSDT",
+   "tf": "1h",
+   "tp": 0.12444916865743375,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "seen": {
@@ -24250,6 +24291,7 @@
   "IDEA|ADAUSDT|1h|SHORT|1798650000000|B": 1798653655467,
   "IDEA|ADAUSDT|1h|SHORT|1798664400000|B": 1798669848730,
   "IDEA|ADAUSDT|1h|SHORT|1798729200000|A": 1798732850645,
+  "IDEA|ADAUSDT|1h|SHORT|1798804800000|B": 1798808448377,
   "IDEA|AVAXUSDT|1h|LONG|1798617600000|B": 1798621253438,
   "IDEA|AVAXUSDT|1h|LONG|1798671600000|B": 1798675258000,
   "IDEA|AVAXUSDT|1h|LONG|1798675200000|A": 1798680648295,
