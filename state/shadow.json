@@ -1,48 +1,6 @@
 {
  "history": [
   {
-   "atr": 2.38783825,
-   "bar_ts": 1796817600000,
-   "closed_ms": 1796833800000,
-   "created_ms": 1796823050894,
-   "entry": 191.6,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|BCHUSDT|1h|LONG|1796817600000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 89,
-    "regime": 9.9,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "bollinger_breakout",
-     "supertrend_flip",
-     "donchian_breakout",
-     "admiral_breakout"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "result_r": -1.0641919527003139,
-   "side": "LONG",
-   "status": "sl",
-   "stop": 188.018242625,
-   "strategy": "idea_tier_A",
-   "symbol": "BCHUSDT",
-   "tf": "1h",
-   "tp": 198.76351474999998,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
    "atr": 19.3562665,
    "bar_ts": 1796824800000,
    "closed_ms": 1796838300000,
@@ -23820,6 +23778,52 @@
    "trades": 0,
    "wilson": 0.0,
    "win_rate": 0.0
+  },
+  {
+   "atr": 0.0013742841476225645,
+   "bar_ts": 1798797600000,
+   "closed_ms": 1798835400000,
+   "confluence": 0,
+   "created_ms": 1798801247296,
+   "entry": 0.1289,
+   "executed": false,
+   "grade": "A",
+   "key": "IDEA|ADAUSDT|1h|LONG|1798797600000|A",
+   "meta": {
+    "families": [
+     "breakout",
+     "smc",
+     "trend"
+    ],
+    "idea": true,
+    "quality": 87,
+    "regime": -17.3,
+    "regime_known": true,
+    "tier": "A",
+    "triggers": [
+     "ema_cross",
+     "bollinger_breakout",
+     "supertrend_flip",
+     "smc_cvd_breakdown"
+    ]
+   },
+   "order_info": {},
+   "origin": "Screener",
+   "profit_factor": 0.0,
+   "regime_label": "",
+   "regime_score": null,
+   "result_r": -1.0750354285744996,
+   "side": "LONG",
+   "status": "sl",
+   "stop": 0.12683857377856614,
+   "strategy": "idea_tier_A",
+   "symbol": "ADAUSDT",
+   "tf": "1h",
+   "tp": 0.13302285244286768,
+   "tp1": null,
+   "trades": 0,
+   "wilson": 0.0,
+   "win_rate": 0.0
   }
  ],
  "open": [
@@ -24236,52 +24240,6 @@
    "symbol": "SOLUSDT",
    "tf": "1h",
    "tp": 62.22011563858923,
-   "tp1": null,
-   "trades": 0,
-   "wilson": 0.0,
-   "win_rate": 0.0
-  },
-  {
-   "atr": 0.0013742841476225645,
-   "bar_ts": 1798797600000,
-   "closed_ms": null,
-   "confluence": 0,
-   "created_ms": 1798801247296,
-   "entry": 0.1289,
-   "executed": false,
-   "grade": "A",
-   "key": "IDEA|ADAUSDT|1h|LONG|1798797600000|A",
-   "meta": {
-    "families": [
-     "breakout",
-     "smc",
-     "trend"
-    ],
-    "idea": true,
-    "quality": 87,
-    "regime": -17.3,
-    "regime_known": true,
-    "tier": "A",
-    "triggers": [
-     "ema_cross",
-     "bollinger_breakout",
-     "supertrend_flip",
-     "smc_cvd_breakdown"
-    ]
-   },
-   "order_info": {},
-   "origin": "Screener",
-   "profit_factor": 0.0,
-   "regime_label": "",
-   "regime_score": null,
-   "result_r": null,
-   "side": "LONG",
-   "status": "open",
-   "stop": 0.12683857377856614,
-   "strategy": "idea_tier_A",
-   "symbol": "ADAUSDT",
-   "tf": "1h",
-   "tp": 0.13302285244286768,
    "tp1": null,
    "trades": 0,
    "wilson": 0.0,
